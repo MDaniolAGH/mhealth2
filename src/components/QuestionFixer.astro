@@ -1,0 +1,103 @@
+---
+/**
+ * "Fix the interview question", after Rob Fitzpatrick's The Mom Test: each
+ * bad question breaks one rule. The student names the rule, then sees a
+ * better question about the person's past behaviour. English and Polish.
+ */
+import { langOf } from '../i18n/ui';
+const lang = langOf(Astro);
+
+type Kind = 'future' | 'leading' | 'generic' | 'pitch';
+type Q = { bad: string; kind: Kind; who: string; better: string; why: string };
+const copy = {
+	en: {
+		kicker: 'Fix the interview question', oq: '“', cq: '”',
+		intro: 'Each question below breaks one rule. Name the rule, then compare with a better question.',
+		kinds: { future: 'Asks about the future or a “what if”', leading: 'Leading: suggests the answer', generic: 'Generic: “usually”, “ever”, “in general”', pitch: 'Pitches your idea' },
+		to: 'To',
+		better: 'Better',
+		right: 'Right.', wrong: 'Not quite. It is mainly:',
+		score: 'Right on the first try: {n} of {t}.',
+		rules: '<b>The three rules</b> (Fitzpatrick, <i>The Mom Test</i>): talk about their life, not your idea; ask about specific things in the past, not opinions about the future; talk less and listen more.',
+		qs: [
+			{ who: 'a patient', bad: 'Would you use an app that reminds you about fasting before surgery?', kind: 'future', better: 'Tell me about the last time you prepared for an operation. How did you find out what to do, and when?', why: 'People are kind and optimistic about their future selves. “Would you use” collects polite yeses. What they did last time is a fact.' },
+			{ who: 'a nurse', bad: 'Don’t you think patients forget their instructions far too often?', kind: 'leading', better: 'What happened the last time a patient arrived unprepared? What did you do then?', why: 'The question tells her what you want to hear. A story about the last case shows how often, how bad, and what it costs her.' },
+			{ who: 'the finance director', bad: 'How much would you pay for an app like this?', kind: 'future', better: 'How do you account for a cancelled operation? Have you paid for anything before to reduce cancellations?', why: 'A price for something that does not exist is a guess. How the cost is counted, and what they already pay for, is evidence of a budget.' },
+			{ who: 'a nurse', bad: 'Do patients usually read the leaflets you give them?', kind: 'generic', better: 'Think of yesterday’s list. How many patients had read the leaflet? How do you know?', why: '“Usually” invites an average she has never measured. A concrete day gives you a number and how she knows it.' },
+			{ who: 'an anaesthesiologist', bad: 'Our app sends smart, personalised reminders and tracks compliance. What do you think?', kind: 'pitch', better: 'What do you check on the morning of surgery to decide a patient is ready? Where does it go wrong?', why: 'Once you pitch, people judge your idea, usually kindly. Ask about their work, and keep your solution out of the room until you have to.' },
+			{ who: 'a patient', bad: 'Would it help if the app told you which medicines to stop before surgery?', kind: 'future', better: 'Before your last operation, who told you about your medicines, and how?', why: 'It is hypothetical and it sells a feature. That feature is also clinical advice, which could make the app a medical device. Find out who decides today.' },
+		] as Q[],
+	},
+	pl: {
+		kicker: 'Popraw pytanie do wywiadu', oq: '„', cq: '”',
+		intro: 'Każde z tych pytań łamie jedną zasadę. Nazwij ją, a potem porównaj z lepszym pytaniem.',
+		kinds: { future: 'Pyta o przyszłość albo „co by było, gdyby”', leading: 'Sugeruje odpowiedź', generic: 'Ogólnikowe: „zwykle”, „kiedykolwiek”, „w ogóle”', pitch: 'Sprzedaje twój pomysł' },
+		to: 'Do',
+		better: 'Lepiej',
+		right: 'Dobrze.', wrong: 'Niezupełnie. Przede wszystkim:',
+		score: 'Dobrze za pierwszym razem: {n} z {t}.',
+		rules: '<b>Trzy zasady</b> (Fitzpatrick, <i>The Mom Test</i>): rozmawiaj o ich życiu, a nie o swoim pomyśle; pytaj o konkretne sytuacje z przeszłości, a nie o opinie na temat przyszłości; mów mniej, słuchaj więcej.',
+		qs: [
+			{ who: 'pacjenta', bad: 'Czy korzystałby pan z aplikacji, która przypomina o byciu na czczo przed operacją?', kind: 'future', better: 'Proszę opowiedzieć, jak przygotowywał się pan do ostatniej operacji. Skąd pan wiedział, co i kiedy zrobić?', why: 'Ludzie są uprzejmi i optymistycznie patrzą na siebie w przyszłości. „Czy korzystałby pan” zbiera grzeczne „tak”. To, co zrobili ostatnio, jest faktem.' },
+			{ who: 'pielęgniarki', bad: 'Nie uważa pani, że pacjenci zdecydowanie za często zapominają o instrukcjach?', kind: 'leading', better: 'Co się stało ostatnim razem, gdy pacjent przyszedł nieprzygotowany? Co pani wtedy zrobiła?', why: 'Pytanie mówi jej, co chcesz usłyszeć. Historia ostatniego przypadku pokazuje, jak często to się zdarza, jak bardzo przeszkadza i ile ją kosztuje.' },
+			{ who: 'dyrektora finansowego', bad: 'Ile zapłaciłby pan za taką aplikację?', kind: 'future', better: 'Jak liczycie koszt odwołanej operacji? Czy płaciliście już kiedyś za coś, co miało zmniejszyć liczbę odwołań?', why: 'Cena czegoś, co nie istnieje, to zgadywanie. To, jak liczą koszt i za co już płacą, świadczy o tym, czy jest na to budżet.' },
+			{ who: 'pielęgniarki', bad: 'Czy pacjenci zwykle czytają ulotki, które im pani daje?', kind: 'generic', better: 'Proszę pomyśleć o wczorajszej liście. Ilu pacjentów przeczytało ulotkę? Skąd pani to wie?', why: '„Zwykle” zaprasza do podania średniej, której nikt nie zmierzył. Konkretny dzień daje liczbę i wiedzę o tym, skąd się wzięła.' },
+			{ who: 'anestezjologa', bad: 'Nasza aplikacja wysyła inteligentne, spersonalizowane przypomnienia i monitoruje, czy pacjent się do nich stosuje. Co pan o tym sądzi?', kind: 'pitch', better: 'Co pan sprawdza rano w dniu operacji, żeby uznać, że pacjent jest gotowy? Gdzie najczęściej coś się nie zgadza?', why: 'Gdy zaczynasz sprzedawać, ludzie oceniają twój pomysł, zwykle życzliwie. Pytaj o ich pracę, a swoje rozwiązanie zostaw na później.' },
+			{ who: 'pacjentki', bad: 'Czy pomogłoby, gdyby aplikacja mówiła, które leki odstawić przed operacją?', kind: 'future', better: 'Kto przed ostatnią operacją powiedział pani o lekach i w jaki sposób?', why: 'To pytanie hipotetyczne i do tego sprzedaje funkcję. Ta funkcja jest poradą kliniczną, która może zrobić z aplikacji wyrób medyczny. Dowiedz się, kto o tym decyduje dziś.' },
+		] as Q[],
+	},
+}[lang];
+const kinds = ['future', 'leading', 'generic', 'pitch'] as const;
+---
+
+<div class="biz-widget qfix not-content" data-tpl={copy.score}>
+	<div class="biz-head"><p class="biz-kicker">{copy.kicker}</p><span class="qfix__score" aria-live="polite"></span></div>
+	<p class="biz-intro">{copy.intro}</p>
+	<ol class="qfix__list">
+		{
+			copy.qs.map((q) => (
+				<li class="qfix__item" data-kind={q.kind}>
+					<p class="qfix__bad"><span class="qfix__who">{copy.to} {q.who}:</span> {copy.oq}{q.bad}{copy.cq}</p>
+					<div class="qfix__kinds" role="group">
+						{kinds.map((k) => <button type="button" class="qfix__kind" data-k={k}>{copy.kinds[k]}</button>)}
+					</div>
+					<div class="qfix__fix" hidden>
+						<p class="qfix__verdict"></p>
+						<p class="qfix__better"><b>{copy.better}:</b> {copy.oq}{q.better}{copy.cq}</p>
+						<p class="qfix__why">{q.why}</p>
+					</div>
+				</li>
+			))
+		}
+	</ol>
+	<p class="qfix__rules" set:html={copy.rules} />
+	<template class="qfix__t" data-right={copy.right} data-wrong={copy.wrong} data-kinds={JSON.stringify(copy.kinds)}></template>
+</div>
+
+<script>
+	document.querySelectorAll<HTMLElement>('.qfix').forEach((box) => {
+		const t = box.querySelector<HTMLElement>('.qfix__t')!;
+		const kinds = JSON.parse(t.dataset.kinds!);
+		const items = Array.from(box.querySelectorAll<HTMLElement>('.qfix__item'));
+		const score = box.querySelector<HTMLElement>('.qfix__score')!;
+		let right = 0, done = 0;
+		items.forEach((it) => {
+			it.querySelectorAll<HTMLButtonElement>('.qfix__kind').forEach((b) =>
+				b.addEventListener('click', () => {
+					if (it.classList.contains('is-done')) return;
+					const ok = b.dataset.k === it.dataset.kind;
+					it.classList.add('is-done', ok ? 'is-ok' : 'is-wrong');
+					b.classList.add('is-picked');
+					it.querySelector(`.qfix__kind[data-k="${it.dataset.kind}"]`)!.classList.add('is-truth');
+					it.querySelectorAll<HTMLButtonElement>('.qfix__kind').forEach((x) => (x.disabled = true));
+					const v = it.querySelector<HTMLElement>('.qfix__verdict')!;
+					v.textContent = ok ? '✓ ' + t.dataset.right : '✗ ' + t.dataset.wrong + ' ' + kinds[it.dataset.kind!].toLowerCase() + '.';
+					it.querySelector<HTMLElement>('.qfix__fix')!.hidden = false;
+					done++;
+					if (ok) right++;
+					if (done === items.length) score.textContent = String(box.dataset.tpl).replace('{n}', String(right)).replace('{t}', String(items.length));
+				}),
+			);
+		});
+	});
+</script>

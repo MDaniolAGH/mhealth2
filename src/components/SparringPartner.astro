@@ -1,0 +1,187 @@
+---
+/**
+ * "AI as a sparring partner": the same idea sent to a chatbot with four
+ * different prompts. The first one invites flattery (sycophancy); the others
+ * make the model argue against the idea, play a sceptical buyer, or map the
+ * alternatives. Replies are illustrative, written for the course.
+ * English and Polish.
+ */
+import { langOf } from '../i18n/ui';
+const lang = langOf(Astro);
+
+type Mark = { text: string; note?: string };
+type Mode = { key: string; label: string; prompt: string; reply: (string | Mark)[][]; take: string; tone: 'fail' | 'tool' };
+const copy = {
+	en: {
+		kicker: 'AI as a sparring partner',
+		idea: 'Your idea',
+		ideaText: 'An app that sends patients their hospital’s pre-op instructions and reminders, so fewer planned operations are cancelled on the day.',
+		prompt: 'Your prompt',
+		reply: 'The chatbot’s reply',
+		copyBtn: 'Copy prompt', copied: 'Copied',
+		take: 'What to take from it',
+		note: 'Illustrative replies written for the course, in the style real chatbots answer. Try the prompts yourself and compare.',
+		modes: [
+			{
+				key: 'cheer', label: '“Is it a good idea?”', tone: 'fail',
+				prompt: 'I have an idea for an app that sends patients their pre-op instructions and reminders, so fewer operations get cancelled. Is it a good idea?',
+				reply: [
+					[{ text: 'This is a fantastic idea!', note: 'Flattery: it agrees before it knows anything.' }, ' ', { text: 'Day-of-surgery cancellations are a well-known and costly problem,', note: 'Sounds like a fact. No source, no number, no scope.' }, ' and a mobile app is a natural way to solve it.'],
+					[{ text: 'Patients will love the reminders, and hospitals will save a lot of money.', note: 'Two predictions about people it has never met.' }],
+					['To make it even better, you could add ', { text: 'AI-powered personalised medication guidance, a chatbot, and integration with wearables', note: 'Feature creep. Personalised medication advice could also make the app a medical device.' }, '. Good luck, this could really help patients!'],
+				],
+				take: 'You learned nothing you did not believe already. Models are trained to please the person asking, so a question that reveals what you hope to hear gets agreement. Researchers call this sycophancy.',
+			},
+			{
+				key: 'premortem', label: 'Pre-mortem', tone: 'tool',
+				prompt: 'Imagine it is 2028 and this app has failed. List the six most likely reasons, most likely first. For each, say what evidence we could look for today that would warn us.',
+				reply: [
+					['1. ', { text: 'The cause was wrong.' }, ' Most cancellations had clinical or organisational reasons, not unprepared patients. ', { text: 'Look for: the hospital’s cancellation log, counted by reason.' }],
+					['2. ', { text: 'Patients never opened it.' }, ' A one-off need, many older patients, one more app to install. ', { text: 'Look for: how patients get instructions today, and whether they read them.' }],
+					['3. ', { text: 'Nobody paid.' }, ' The savings were real but did not show up in anyone’s budget. ', { text: 'Look for: how finance counts the cost of a cancelled operation.' }],
+					['4. ', { text: 'Nurses kept phoning anyway.' }, ' The app added work instead of replacing it. ', { text: 'Look for: a day in the pre-op clinic, step by step.' }],
+					['5. ', { text: 'Procurement took longer than the runway.' }, ' Public hospitals buy through tenders. ', { text: 'Look for: how this hospital bought its last software.' }],
+					['6. ', { text: 'It became a medical device by accident.' }, ' Personalised medication advice crossed the line. ', { text: 'Look for: the intended purpose in four lines (Part 1).' }],
+				],
+				take: 'Asking it to argue that the idea has already failed turns the model’s fluency into a list of risks, each with something you can check. Gary Klein’s pre-mortem works the same way with people.',
+			},
+			{
+				key: 'buyer', label: 'Sceptical buyer', tone: 'tool',
+				prompt: 'You are the finance director of a public hospital. I am going to pitch you this app. Before I start, ask me the five questions you would need answered before paying anything. Do not be polite.',
+				reply: [
+					['1. How many operations did we cancel last year ', { text: 'because of the patient’s preparation' }, ', not for other reasons? Show me our numbers, not a journal’s.'],
+					['2. What does one cancelled operation cost ', { text: 'us' }, '? Who pays for the empty slot: my budget, or nobody’s?'],
+					['3. Who in my hospital has to change how they work, and ', { text: 'have they said yes' }, '?'],
+					['4. Where is the patient data stored, ', { text: 'who is the processor' }, ', and what does my data protection officer say?'],
+					['5. Have you run this anywhere? ', { text: 'What changed, measured how?' }],
+				],
+				take: 'A role prompt gives you the buyer’s questions before the meeting. The answers still have to come from the real hospital. The model can only guess what this director cares about.',
+			},
+			{
+				key: 'landscape', label: 'Map the alternatives', tone: 'tool',
+				prompt: 'List what patients and hospitals do today to prepare patients for planned surgery, grouped as: no technology, existing hospital systems, generic apps, specialised products. Mark anything you are not sure exists.',
+				reply: [
+					[{ text: 'No technology:' }, ' a printed leaflet at the pre-op visit; a nurse phones the day before; the patient asks family.'],
+					[{ text: 'Existing hospital systems:' }, ' SMS reminders from the hospital information system; a patient portal; e-mail with a PDF.'],
+					[{ text: 'Generic apps:' }, ' phone calendar and reminders; messaging apps the family already uses.'],
+					[{ text: 'Specialised products:' }, ' perioperative patient-engagement platforms exist in several countries. ', { text: 'I am not certain of current product names or which are sold in Poland.', note: 'Good: it says what it does not know. Open every name it gives you anyway; models invent products.' }],
+				],
+				take: 'Your real competition is often a leaflet and a phone call: free, familiar and already paid for. The model is good at listing categories. You check that the products exist and see what they really do.',
+			},
+		] as Mode[],
+	},
+	pl: {
+		kicker: 'AI jako sparingpartner',
+		idea: 'Twój pomysł',
+		ideaText: 'Aplikacja, która wysyła pacjentom szpitalne instrukcje przed operacją i przypomnienia, żeby mniej planowych zabiegów odwoływano w dniu operacji.',
+		prompt: 'Twój prompt',
+		reply: 'Odpowiedź chatbota',
+		copyBtn: 'Kopiuj prompt', copied: 'Skopiowano',
+		take: 'Co z tego wynika',
+		note: 'Przykładowe odpowiedzi napisane na potrzeby kursu, w stylu, w jakim odpowiadają prawdziwe chatboty. Wypróbuj te prompty sam i porównaj.',
+		modes: [
+			{
+				key: 'cheer', label: '„Czy to dobry pomysł?”', tone: 'fail',
+				prompt: 'Mam pomysł na aplikację, która wysyła pacjentom instrukcje przed operacją i przypomnienia, żeby mniej operacji było odwoływanych. Czy to dobry pomysł?',
+				reply: [
+					[{ text: 'To fantastyczny pomysł!', note: 'Pochlebstwo: zgadza się, zanim cokolwiek wie.' }, ' ', { text: 'Odwoływanie operacji w dniu zabiegu to dobrze znany i kosztowny problem,', note: 'Brzmi jak fakt. Bez źródła, bez liczby, bez zakresu.' }, ' a aplikacja mobilna to naturalny sposób, żeby go rozwiązać.'],
+					[{ text: 'Pacjenci pokochają przypomnienia, a szpitale dużo zaoszczędzą.', note: 'Dwie prognozy o ludziach, których nigdy nie spotkał.' }],
+					['Żeby było jeszcze lepiej, możesz dodać ', { text: 'spersonalizowane zalecenia dotyczące leków oparte na AI, chatbota i integrację z urządzeniami ubieralnymi', note: 'Rozrost funkcji. Spersonalizowane zalecenia dotyczące leków mogą też zrobić z aplikacji wyrób medyczny.' }, '. Powodzenia, to może naprawdę pomóc pacjentom!'],
+				],
+				take: 'Nie dowiedziałeś się niczego, w co wcześniej nie wierzyłeś. Modele są trenowane tak, żeby zadowolić pytającego, więc pytanie, które zdradza, co chcesz usłyszeć, dostaje przytaknięcie. Badacze nazywają to sykofancją.',
+			},
+			{
+				key: 'premortem', label: 'Pre-mortem', tone: 'tool',
+				prompt: 'Wyobraź sobie, że jest rok 2028 i ta aplikacja poniosła porażkę. Wypisz sześć najbardziej prawdopodobnych przyczyn, od najbardziej prawdopodobnej. Przy każdej napisz, jakich sygnałów możemy szukać już dziś, żeby się w porę zorientować.',
+				reply: [
+					['1. ', { text: 'Przyczyna była inna.' }, ' Większość odwołań miała powody medyczne albo organizacyjne, a nie nieprzygotowanych pacjentów. ', { text: 'Szukaj: szpitalnego rejestru odwołań, policzonego według przyczyn.' }],
+					['2. ', { text: 'Pacjenci jej nie otwierali.' }, ' Jednorazowa potrzeba, wielu starszych pacjentów, kolejna aplikacja do zainstalowania. ', { text: 'Szukaj: jak pacjenci dostają dziś instrukcje i czy je czytają.' }],
+					['3. ', { text: 'Nikt nie zapłacił.' }, ' Oszczędności były prawdziwe, ale nie pojawiły się w niczyim budżecie. ', { text: 'Szukaj: jak dział finansowy liczy koszt odwołanej operacji.' }],
+					['4. ', { text: 'Pielęgniarki i tak dzwoniły.' }, ' Aplikacja dodała pracy, zamiast ją zastąpić. ', { text: 'Szukaj: jak krok po kroku wygląda dzień w poradni przedoperacyjnej.' }],
+					['5. ', { text: 'Zakup trwał dłużej, niż starczyło pieniędzy.' }, ' Szpitale publiczne kupują w przetargach. ', { text: 'Szukaj: jak ten szpital kupił ostatnie oprogramowanie.' }],
+					['6. ', { text: 'Przypadkiem stała się wyrobem medycznym.' }, ' Spersonalizowane zalecenia dotyczące leków przekroczyły granicę. ', { text: 'Szukaj: intended purpose w czterech linijkach (Część 1).' }],
+				],
+				take: 'Gdy każesz modelowi uzasadnić, że pomysł już upadł, jego elokwencja zamienia się w listę ryzyk, a przy każdym jest coś do sprawdzenia. Tak samo działa pre-mortem Gary’ego Kleina z ludźmi.',
+			},
+			{
+				key: 'buyer', label: 'Sceptyczny kupujący', tone: 'tool',
+				prompt: 'Jesteś dyrektorem finansowym szpitala publicznego. Za chwilę przedstawię ci tę aplikację. Zanim zacznę, zadaj mi pięć pytań, na które musisz znać odpowiedź, zanim cokolwiek zapłacisz. Nie bądź uprzejmy.',
+				reply: [
+					['1. Ile operacji odwołaliśmy w zeszłym roku ', { text: 'z powodu przygotowania pacjenta' }, ', a nie z innych przyczyn? Pokaż nasze liczby, a nie dane z czasopisma.'],
+					['2. Ile kosztuje ', { text: 'nas' }, ' jedna odwołana operacja? Kto płaci za pusty termin: mój budżet czy nikt?'],
+					['3. Kto w szpitalu musi zmienić sposób pracy i ', { text: 'czy już się zgodził' }, '?'],
+					['4. Gdzie są przechowywane dane pacjentów, ', { text: 'kto jest podmiotem przetwarzającym' }, ' i co mówi nasz inspektor ochrony danych?'],
+					['5. Czy to już gdzieś działało? ', { text: 'Co się zmieniło i jak to zmierzono?' }],
+				],
+				take: 'Prompt z rolą daje ci pytania kupującego przed spotkaniem. Odpowiedzi i tak muszą przyjść z prawdziwego szpitala. Model może tylko zgadywać, na czym zależy temu dyrektorowi.',
+			},
+			{
+				key: 'landscape', label: 'Mapa alternatyw', tone: 'tool',
+				prompt: 'Wypisz, co dziś robią pacjenci i szpitale, żeby przygotować pacjenta do planowej operacji. Pogrupuj: bez technologii, istniejące systemy szpitalne, aplikacje ogólne, produkty specjalistyczne. Zaznacz wszystko, czego istnienia nie jesteś pewien.',
+				reply: [
+					[{ text: 'Bez technologii:' }, ' drukowana ulotka na wizycie przedoperacyjnej; pielęgniarka dzwoni dzień wcześniej; pacjent pyta rodzinę.'],
+					[{ text: 'Istniejące systemy szpitalne:' }, ' SMS-y z systemu szpitalnego; portal pacjenta; e-mail z PDF-em.'],
+					[{ text: 'Aplikacje ogólne:' }, ' kalendarz i przypomnienia w telefonie; komunikatory, których rodzina już używa.'],
+					[{ text: 'Produkty specjalistyczne:' }, ' platformy do angażowania pacjentów przed i po operacji istnieją w kilku krajach. ', { text: 'Nie jestem pewien aktualnych nazw produktów ani tego, które są sprzedawane w Polsce.', note: 'Dobrze: mówi, czego nie wie. Mimo to otwórz każdą nazwę, którą poda; modele wymyślają produkty.' }],
+				],
+				take: 'Prawdziwą konkurencją jest często ulotka i telefon: darmowe, znane i już opłacone. Model dobrze wypisuje kategorie. Ty sprawdzasz, czy produkty istnieją i co naprawdę robią.',
+			},
+		] as Mode[],
+	},
+}[lang];
+const notesOf = (m: Mode) => m.reply.flat().flatMap((p) => (typeof p !== 'string' && p.note ? [p.note] : []));
+---
+
+<div class="biz-widget spar not-content">
+	<p class="biz-kicker">{copy.kicker}</p>
+	<div class="spar__idea"><b>{copy.idea}:</b> {copy.ideaText}</div>
+	<div class="spar__tabs" role="tablist">
+		{copy.modes.map((m, k) => <button type="button" role="tab" class={`spar__tab is-${m.tone}`} aria-selected={k === 0 ? 'true' : 'false'} data-k={k}>{m.label}</button>)}
+	</div>
+	{
+		copy.modes.map((m, k) => (
+			<div class="spar__panel" role="tabpanel" data-k={k} hidden={k !== 0}>
+				<div class="spar__row is-you">
+					<p class="spar__label">{copy.prompt}</p>
+					<p class="spar__bubble is-you">{m.prompt}</p>
+					<button type="button" class="spar__copy" data-text={m.prompt} data-done={copy.copied}>{copy.copyBtn}</button>
+				</div>
+				<div class="spar__row is-ai">
+					<p class="spar__label">{copy.reply}</p>
+					<div class={`spar__bubble is-ai is-${m.tone}`}>
+						{m.reply.map((para) => (
+							<p>{para.map((part) => (typeof part === 'string' ? part : part.note ? <mark class="spar__mark">{part.text}<sup>{notesOf(m).indexOf(part.note) + 1}</sup></mark> : <b>{part.text}</b>))}</p>
+						))}
+					</div>
+					{notesOf(m).length > 0 && <ol class={`spar__notes is-${m.tone}`}>{notesOf(m).map((n) => <li>{n}</li>)}</ol>}
+				</div>
+				<p class={`spar__take is-${m.tone}`}><b>{copy.take}:</b> {m.take}</p>
+			</div>
+		))
+	}
+	<p class="spar__fine">{copy.note}</p>
+</div>
+
+<script>
+	document.querySelectorAll<HTMLElement>('.spar').forEach((box) => {
+		const tabs = Array.from(box.querySelectorAll<HTMLButtonElement>('.spar__tab'));
+		const panels = Array.from(box.querySelectorAll<HTMLElement>('.spar__panel'));
+		const show = (k: number) => {
+			tabs.forEach((t, i) => t.setAttribute('aria-selected', i === k ? 'true' : 'false'));
+			panels.forEach((p, i) => (p.hidden = i !== k));
+		};
+		tabs.forEach((t, i) => t.addEventListener('click', () => show(i)));
+		box.querySelectorAll<HTMLButtonElement>('.spar__copy').forEach((b) => {
+			const label = b.textContent;
+			b.addEventListener('click', async () => {
+				try {
+					await navigator.clipboard.writeText(b.dataset.text || '');
+					b.textContent = '✓ ' + b.dataset.done;
+					setTimeout(() => (b.textContent = label), 1500);
+				} catch {
+					/* clipboard blocked: leave the label */
+				}
+			});
+		});
+	});
+</script>

@@ -1,0 +1,318 @@
+---
+title: AI in product discovery
+description: 'From an idea to evidence, with AI as a sparring partner: problem first, desk and market research, interviews, who pays, the business model on one page, the riskiest assumption, and when to stop.'
+---
+
+import Banner from '../../../components/Banner.astro';
+import Sorter from '../../../components/Sorter.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Predict from '../../../components/Predict.astro';
+import Tldr from '../../../components/Tldr.astro';
+import AtWork from '../../../components/AtWork.astro';
+import Done from '../../../components/Done.astro';
+import Scene from '../../../components/Scene.astro';
+import Checklist from '../../../components/Checklist.astro';
+import SparringPartner from '../../../components/SparringPartner.astro';
+import MarketSizer from '../../../components/MarketSizer.astro';
+import QuestionFixer from '../../../components/QuestionFixer.astro';
+import WhoPays from '../../../components/WhoPays.astro';
+import LeanCanvas from '../../../components/LeanCanvas.astro';
+import AssumptionMap from '../../../components/AssumptionMap.astro';
+
+<Banner
+	eyebrow="Extra · before Part 1"
+	title="AI in product discovery, in 25 minutes"
+	sub="Most products fail because nobody needed them, not because the code was bad. AI makes ideas and documents cheap. Evidence that someone needs the product, and will pay for it, is still expensive. This page is about getting it."
+	stats={[
+		{ value: '3', label: 'different people in health care: who uses it, who buys it, who pays' },
+		{ value: '0', label: 'lines of code needed to test most risky assumptions' },
+		{ value: '1', label: 'riskiest assumption to test first, instead of ten features to build' },
+	]}
+/>
+
+<Tldr minutes={25} items={["Start from a problem someone has today, not from an app.", "AI is good at drafts, lists and counter-arguments; it is bad at facts, numbers and telling you no.", "Evidence comes from what people did and what someone pays. Test the riskiest assumption first, as cheaply as you can."]} />
+
+Parts 1–3 start when a client has already asked for something. This page is about the step before: you have an idea, or you have noticed a problem, and nobody has asked you for anything yet. It follows one fictional idea from a single message to a decision to continue or stop. At every step it shows what AI does well and where it misleads you.
+
+## The idea: "Ready for surgery"
+
+<Scene
+	title="Thursday, 21:30: a message from Magda"
+	messages={[
+		{ who: 'other', name: 'Magda', text: 'Two operations cancelled again today. One patient had breakfast, the other didn’t stop his blood thinner 😩 You do apps, right? Someone should make an app for this.' },
+		{ who: 'you', name: 'You', text: 'Sounds like a real problem. Can I ask you a few questions next week? Not about apps, about how it happens.' },
+		{ who: 'other', name: 'Magda', text: 'Sure. Bring coffee ☕' },
+	]}
+/>
+
+In an hour a chatbot could give you a name, a logo, a feature list and a pitch deck. None of it would tell you whether the problem is common, who would pay to solve it, or whether a hospital would let you near its patients. Those answers are the subject of this page.
+
+| Who | In this story |
+|---|---|
+| 🩺 **Magda**, a nurse in a hospital's pre-op clinic | noticed the problem; prepares patients for planned operations |
+| 💉 **Dr Wróbel**, anaesthesiologist | decides on the morning whether a patient is ready |
+| 💼 **Piotr**, the hospital's finance director | would have to pay |
+| 🧓 **Mrs Halina**, 71, waiting for a knee replacement | would have to use it |
+| 🤖 **A chatbot** | fast, fluent, eager to please |
+
+All of them are fictional, and so are the hospital and its numbers.
+
+## 1. Problem first, not an app
+
+"An app for pre-op reminders" is a solution. Before you can judge it, write down the problem it is meant to solve: who has it, what goes wrong, when, what it costs, and what people do about it today.
+
+```text title="Problem statement, first version"
+Who        patients waiting for planned surgery, and the pre-op nurses
+What       some arrive unprepared: they ate, took a medicine, or forgot documents
+When       on the morning of the operation
+Cost       the operation is cancelled and the slot is often lost;
+           nurses phone every patient the day before to prevent it
+Today      a paper leaflet at the pre-op visit, a phone call, sometimes an SMS
+Evidence   one nurse's story, so far
+```
+
+The last line matters most. At this point the whole statement is a hypothesis.
+
+Clayton Christensen's *jobs to be done* gives a useful way to think about this: people "hire" a product to make progress in their situation. Magda's job is *make sure tomorrow's list goes ahead*. Mrs Halina's job is *get through the operation without trouble*. Neither of them has the job *use an app*. If a phone call does the job well enough, the phone call is your competitor.
+
+<Sorter
+	title="A problem, or a solution in disguise?"
+	intro="A solution in disguise names the answer before the question. Sort each sentence."
+	bins={[
+		{ key: 'problem', label: 'Problem', tone: 'client' },
+		{ key: 'solution', label: 'Solution in disguise', tone: 'agent' },
+	]}
+	items={[
+		{ text: 'Patients need an app with pre-op reminders.', bin: 'solution', why: 'It names the answer. Ask instead: what goes wrong for them without it?' },
+		{ text: 'Some planned operations are cancelled on the day because the patient ate breakfast.', bin: 'problem', why: 'Who, what and when, and you can count it.' },
+		{ text: 'The hospital needs a digital perioperative platform.', bin: 'solution', why: 'A product category, not a problem. Nobody wakes up needing a platform.' },
+		{ text: 'Nurses spend part of each afternoon phoning tomorrow’s patients.', bin: 'problem', why: 'A cost in time that you can observe and measure.' },
+		{ text: 'Older patients lose the paper leaflet between the pre-op visit and the operation.', bin: 'problem', why: 'A problem, though still a guess until you hear it from patients or see it happen.' },
+		{ text: 'Patients need an AI assistant to answer their questions before surgery.', bin: 'solution', why: 'A technology looking for a use. Which questions? Who answers them today?' },
+	]}
+/>
+
+AI is useful here to **widen** your thinking, before you narrow it:
+
+```text title="Prompt: widen before you narrow"
+Here is my problem statement. List ten different ways to solve this problem,
+including at least four without new software. Then list five reasons why the
+problem might not be worth solving. Do not recommend anything.
+```
+
+## 2. AI as a sparring partner
+
+A chatbot will happily develop any idea you give it. That is the danger. Models are tuned on human ratings, and people tend to rate agreement highly. A 2023 study by Sharma and colleagues found that five widely used assistants tend to tell users what matches their views, even when it is wrong. This is called **sycophancy**. If your question shows what you hope to hear, you will probably hear it.
+
+<Predict id="disc-cheer" question="You ask a chatbot: &quot;Is my app idea good?&quot; It answers: &quot;What a fantastic idea!&quot;. What have you learned about the idea?">
+
+Nothing. The answer reflects the question, not the hospital. Turn the model against the idea instead. Ask it to imagine the idea has failed and explain why, to play a sceptical buyer, or to list what people already do instead. Each of these gives you something you can check.
+
+</Predict>
+
+<SparringPartner />
+
+The second tab is Gary Klein's **pre-mortem**: imagine the project has already failed and explain why. Klein uses it with teams before a project starts. With a model, it turns fluent text into a list of risks you can check.
+
+**Good uses of AI at this stage:**
+- lists of alternatives;
+- counter-arguments;
+- the questions a buyer would ask;
+- search terms in English and Polish;
+- a first draft of a canvas to tear apart.
+
+**Bad uses:**
+- facts and numbers;
+- names of competitors you have not opened;
+- predictions of what people will do;
+- the decision whether to continue.
+
+## 3. Desk research: what is already known
+
+Before you talk to anyone, find out what is already known. Is the problem described in the literature? What instructions does the hospital give today? Who already sells something similar? Which rules apply? Which public data exists? Research tools with web search can save you hours here. Treat everything they return as a **lead, not a fact**. Open the source, and check who measured it, where and when. It is the same rule as in the rest of the course: no number without a source you have opened (see [hallucinations](../how-llms-work/#6-hallucinations-and-uneven-abilities)).
+
+| Question | Where to look | How AI helps |
+|---|---|---|
+| Is the problem known? | PubMed, Google Scholar, hospital reports | search terms; summaries of papers **you have opened** |
+| What do people do today? | the hospital itself, patient forums | a list of alternatives to check |
+| Who sells something similar? | product websites, app stores, the public procurement platform e-Zamówienia | candidate names; you open each website |
+| Which rules apply? | MDR, GDPR, the hospital's procedures | explaining terms; Part 3 has the actual process |
+| How big is it? | NFZ statistics, Statistics Poland (GUS), the hospital's own data | the arithmetic, never the inputs |
+
+Market size is often presented as TAM, SAM and SOM: the total market, the part you could serve, and the part you could realistically win soon. AI is very good at filling in the first one with a big number. Investors and hospitals care about the third one, and you can only reach it **bottom-up**, starting from one customer.
+
+<MarketSizer />
+
+Look at the default values. The middle estimate says the app pays for itself almost five times over. But no input has a source, and the range goes from losing money to paying back dozens of times. The arithmetic is the easy part. The real work is finding where each input comes from.
+
+## 4. Talk to people: past behaviour, not opinions
+
+Desk research tells you what is written down. Interviews tell you what actually happens. Rob Fitzpatrick's *The Mom Test* is a short book about one problem: people are kind, so when you ask about your idea, they lie to protect your feelings. The fix is to ask about their life and about specific things that happened in the past. Do not ask about your idea or about the future.
+
+<QuestionFixer />
+
+Talk to every role from section 5: patients, nurses, anaesthesiologists, the people who would pay, and the people who could block you (IT, the data protection officer). Teresa Torres recommends interviewing customers continuously, in small weekly conversations rather than one big study. Keep going until you stop hearing new things.
+
+<Scene
+	title="Next Tuesday, 15:10: coffee with Magda"
+	messages={[
+		{ who: 'you', name: 'You', text: 'Tell me about the last operation that was cancelled because of the patient. What happened?' },
+		{ who: 'other', name: 'Magda', text: 'Last Tuesday. He did stop eating on time. But his GP had told him to keep taking a medicine, and we had told him to stop it. Two different instructions, and he followed the GP.' },
+		{ who: 'you', name: 'You', text: 'How often is it conflicting instructions, and how often is it forgetting?' },
+		{ who: 'other', name: 'Magda', text: 'Honestly? I don’t know. And to be fair, most cancellations here are because there’s no bed after the operation, not because of the patients.' },
+	]}
+/>
+
+One conversation changed two things. The problem may be **conflicting instructions**, not forgetting, and a reminder app would not fix that. And the biggest cause of cancellations may have nothing to do with patients. Both are worth more than a hundred polite "yes, I would use it".
+
+**Access and ethics.** Talking to staff about their work is an ordinary part of discovery. To talk to patients in a hospital, you need the hospital's permission. If you collect data for research, you may also need a bioethics committee. Keep notes without names or health details you do not need. Never paste interview notes that contain personal or health data into a chatbot. The course rule applies here too: only synthetic data goes into AI tools.
+
+| | AI helps | Your job |
+|---|---|---|
+| Before | drafting the interview guide; checking your questions against the Mom Test; rehearsing with a role-play | choosing whom to ask, and getting access |
+| During | nothing | listening, and asking about the last time it happened |
+| After | grouping anonymised notes, if the tool is allowed for them | linking every insight to a quote; noticing what surprised you |
+
+**Synthetic users** are chatbots asked to role-play your customers. They are useful for rehearsing an interview. They are not evidence. When Nielsen Norman Group compared synthetic users with its own studies of real people, the AI answers were too shallow to be useful. Synthetic users also tend to give the most common answer and miss the unusual ones, which is often where the insight is. See also the synthetic users in [Part 1](../../product/decision-and-facts/).
+
+## 5. Who uses it, who buys it, who pays
+
+In a consumer app one person downloads it, decides it is worth it, and pays. In health care these are often three different people, and others can block the purchase without paying anything: the anaesthesiologist who owns the clinical instructions, the IT department, the data protection officer. A business model has to say who pays, and why it is worth it **to them**.
+
+<WhoPays />
+
+Reimbursement rules differ by country and change over time, so check the current ones. Germany's DiGA directory (BfArM) and the NICE evidence standards framework for digital health technologies in England are good examples of what payers ask for.
+
+## 6. The business model on one page
+
+Ash Maurya's **Lean Canvas** puts a business model on one page in nine boxes. It is an adaptation of Osterwalder and Pigneur's Business Model Canvas for products that do not exist yet. A chatbot can fill one in for you in ten seconds. That is exactly the problem: it looks finished, so it feels true. Switch between the chatbot's first draft and the checked version, and click the boxes.
+
+<LeanCanvas />
+
+If you use AI to draft a canvas, give it your notes and forbid it to fill the gaps:
+
+```text title="Prompt: a canvas from your notes only"
+Fill in a Lean Canvas using only the interview notes below. Where the notes
+say nothing, write "unknown" instead of guessing. After each box, mark it as
+evidence (with the note it comes from), assumption, or unknown.
+```
+
+## 7. Does it make sense? Test the riskiest assumption first
+
+An idea makes sense when it is **desirable** (people want it), **viable** (someone pays enough), and **feasible** (you can build and run it). In health care it must also be **allowed**: the regulations, ethics and the hospital's rules must permit it. Every box of the canvas hides assumptions about these four. You cannot test them all at once, and you do not need to. David Bland and Alexander Osterwalder suggest mapping them: how bad would it be if this were wrong, and how much evidence do you have today? Start with the assumptions that would kill the idea and have no evidence.
+
+<AssumptionMap />
+
+The cheapest tests rarely need code:
+- data the hospital already has;
+- interviews;
+- a **concierge** test, where you deliver the service by hand to a few people;
+- a **Wizard of Oz** test, where a prototype looks automatic but a person runs it behind the scenes;
+- a clickable prototype;
+- a letter of intent, or a paid pilot.
+
+Some tests that are normal in consumer apps are off-limits when patients and their care are involved.
+
+## 8. Stop, change, or continue
+
+Before each test, write down what result would make you stop. Decide this before you see the data, otherwise every result will look encouraging. Part 3 does the same with a [pilot's success criteria](../../launch/business-case/).
+
+<Quiz
+	question="You agreed in advance: continue only if patient preparation causes at least a fifth of day-of-surgery cancellations. Three months of the log show 4 of 60, and most cancellations were for lack of a bed after surgery. What next?"
+	options={[
+		'Build it anyway, and add bed management to the app',
+		'Stop or change direction here; check another hospital before writing any code',
+		'Ask more nurses until someone says the problem is bigger',
+		'Ask a chatbot whether 4 of 60 is enough',
+	]}
+	answer={1}
+	why={[
+		'Bed management is a different problem, with different buyers and much larger systems. It would be a new idea, and it would need its own discovery.',
+		'',
+		'Looking for the answer you want is how teams talk themselves into building. The log is better evidence than more opinions.',
+		'The threshold was yours to set, and you set it before the data. A model cannot tell you more than the log does.',
+	]}
+	explain="This is a good outcome: three months of looking cost almost nothing, and building would have cost a semester. Another hospital might show a different picture, and Magda's point about conflicting instructions might be a better problem."
+/>
+
+<Quiz
+	question="You ask a chatbot to role-play 20 patients waiting for surgery. 18 of them say they would love the app. What does this tell you?"
+	options={[
+		'That 90% of patients will use it',
+		'That patients want it, but you should still check the price',
+		'Nothing about real patients; it is useful only for rehearsing your interview',
+		'That the remaining two patients need a different version',
+	]}
+	answer={2}
+	why={[
+		'The “patients” are one model writing plausible text. There is no population behind the percentage.',
+		'There is no evidence of wanting yet, only text that sounds like it.',
+		'',
+		'They are not people with different needs; they are random variation in the generated text.',
+	]}
+	explain="Synthetic users repeat the most common pattern and miss the unusual cases. Use them to practise your questions, then go and ask Mrs Halina."
+/>
+
+<Quiz
+	question="A research assistant tells you that cancelled operations cost Polish hospitals a large, precise-looking sum every year, and it adds a citation. What do you do?"
+	options={[
+		'Use it in your pitch, since it has a citation',
+		'Open the citation and check who measured what, where and when; if you cannot find it, drop the number',
+		'Round it down to be safe, and use it',
+		'Ask the assistant whether it is sure',
+	]}
+	answer={1}
+	why={[
+		'Models produce citations that look right and do not exist, or that say something else.',
+		'',
+		'A rounded invented number is still invented.',
+		'It will usually say yes. Confidence is not evidence.',
+	]}
+	explain="Even if the source is real, a national figure does not tell you what one hospital loses. For a pitch, the hospital's own numbers are worth more."
+/>
+
+<Checklist
+	id="discovery-gate"
+	title="Before you write a line of code"
+	items={[
+		'I can state the problem without naming a solution.',
+		'I have heard about it, as things that actually happened, from several people in each role.',
+		'I know who uses it, who buys it and who pays, and the payer has said more than “nice idea”.',
+		'Every number in my estimate has a source I opened, or is marked as an assumption.',
+		'I know my riskiest assumption and the cheapest test for it, and I set the stop criterion before testing.',
+		'I have written the intended purpose in four lines and know whether the app might be a medical device.',
+		'No real patient data has gone into any AI tool.',
+	]}
+/>
+
+## From here to Part 1
+
+When a hospital agrees to a pilot, it becomes your **client**, and the rest of the course takes over. [Part 1](../../product/overview/) starts from the client's brief: the decision, the facts, the intended purpose, user stories, and a one-page recommendation. [Part 2](../../ai-sdlc/overview/) builds it with an agent. [Part 3](../../launch/overview/) covers the route to market: medical device or not, data and security, release, the business case and the pilot.
+
+## What this means for you
+
+- **Problems before solutions.** Write who, what, when, what it costs, and what people do today.
+- **AI widens, people narrow.** Use models for alternatives, counter-arguments and drafts. Use people and data for decisions.
+- **Never ask a model whether your idea is good.** Ask it to explain why the idea failed.
+- **Numbers come from sources.** Size the market bottom-up from one customer.
+- **Past behaviour beats opinions.** Ask what happened last time, never "would you".
+- **In health care, three roles.** Know who uses it, who buys it and who pays before you build.
+- **Test the riskiest assumption first, cheaply, with the stop criterion fixed in advance.** Stopping early is a good result.
+
+<AtWork>"How would you validate this idea?" is a common question in product interviews. Answering with the riskiest assumption and a cheap test, rather than a list of features, shows that you think like someone who owns the outcome.</AtWork>
+
+**Read more:**
+- Eric Ries, *The Lean Startup* (2011).
+- Ash Maurya, *Running Lean*, 3rd ed. (2022).
+- Alexander Osterwalder and Yves Pigneur, *Business Model Generation* (2010).
+- David J. Bland and Alexander Osterwalder, *Testing Business Ideas* (2019).
+- Rob Fitzpatrick, *The Mom Test* (2013).
+- Teresa Torres, *Continuous Discovery Habits* (2021).
+- Clayton M. Christensen et al., "Know Your Customers' 'Jobs to Be Done'", *Harvard Business Review* (2016).
+- Gary Klein, "Performing a Project Premortem", *Harvard Business Review* (2007).
+- Mrinank Sharma et al., [*Towards Understanding Sycophancy in Language Models*](https://arxiv.org/abs/2310.13548) (2023).
+- Nielsen Norman Group, [*Synthetic Users*](https://www.nngroup.com/articles/synthetic-users/).
+- BfArM, [DiGA](https://www.bfarm.de/EN/Medical-devices/Tasks/DiGA-and-DiPA/Digital-Health-Applications/_node.html).
+- NICE, [*Evidence standards framework for digital health technologies*](https://www.nice.org.uk/corporate/ecd7).
+
+<Done />

@@ -1,0 +1,85 @@
+---
+/**
+ * "Who uses it, who buys it, who pays?": pick a revenue model for "Ready for
+ * surgery" and see who fills each role, who must say yes, what evidence they
+ * need, how long the sale takes, and how well it fits the idea.
+ * English and Polish.
+ */
+import { langOf } from '../i18n/ui';
+const lang = langOf(Astro);
+
+type Model = { key: string; label: string; uses: string; buys: string; pays: string; yes: string[]; evidence: string[]; cycle: number; cycleText: string; fit: 'good' | 'weak' | 'no'; verdict: string };
+const copy = {
+	en: {
+		kicker: 'Who uses it, who buys it, who pays?',
+		intro: 'In consumer apps one person does all three. In health they are often three different people. Pick a revenue model.',
+		roles: { uses: 'Uses it', buys: 'Decides to buy', pays: 'Pays' },
+		yes: 'Must say yes',
+		evidence: 'Evidence they will ask for',
+		cycle: 'How long the sale takes',
+		fit: { good: 'Good fit', weak: 'Weak fit', no: 'Does not fit' },
+		models: [
+			{ key: 'patient', label: 'Patient pays in the app store', uses: 'Patient', buys: 'Patient', pays: 'Patient', yes: ['each patient, one by one'], evidence: ['app store ratings', 'a clear benefit the patient feels'], cycle: 1, cycleText: 'Minutes per patient, but you must reach every patient before their operation', fit: 'weak', verdict: 'The cost of a cancelled operation falls on the hospital, not on the patient. A one-off need is a weak reason to pay, and you would have to market to every patient separately.' },
+			{ key: 'licence', label: 'Hospital buys a yearly licence', uses: 'Patient and nurses', buys: 'Hospital director, through procurement', pays: 'Hospital budget', yes: ['director', 'head of anaesthesia', 'pre-op nurses', 'IT department', 'data protection officer', 'procurement'], evidence: ['fewer cancellations in a pilot', 'cost per prevented cancellation', 'GDPR and security documents', 'works with or without the hospital system'], cycle: 3, cycleText: 'Months to over a year: public hospitals buy through tenders', fit: 'good', verdict: 'The one who saves money pays. The price for that: a long sale, many people who must agree, and a pilot before any contract.' },
+			{ key: 'usage', label: 'Hospital pays per prepared patient', uses: 'Patient and nurses', buys: 'Head of the surgical ward or the director', pays: 'Hospital budget', yes: ['head of the ward', 'pre-op nurses', 'finance', 'data protection officer'], evidence: ['a reliable count of prepared patients', 'fewer cancellations per 100 operations'], cycle: 2, cycleText: 'Weeks to months for a pilot; a long contract still needs procurement', fit: 'good', verdict: 'The price grows with the value, which makes a pilot easier to agree. Fixed yearly budgets in public hospitals can make it harder to keep.' },
+			{ key: 'payer', label: 'Public payer or insurer reimburses', uses: 'Patient', buys: 'Doctor prescribes', pays: 'Public payer or health insurer', yes: ['the payer’s assessment body', 'prescribing doctors'], evidence: ['CE marking as a medical device', 'a study showing a positive effect on care'], cycle: 4, cycleText: 'Years, and only where a reimbursement pathway exists', fit: 'no', verdict: 'Germany’s DiGA pathway, for example, pays only for apps that are CE-marked medical devices and show a positive effect on care. “Ready for surgery” is designed not to be a medical device, so this door is closed unless you change the product.' },
+			{ key: 'sponsor', label: 'A pharma or medtech company sponsors it', uses: 'Patient', buys: 'Sponsor’s marketing department', pays: 'Sponsor', yes: ['sponsor', 'the hospital, which must accept the sponsor’s app'], evidence: ['reach: how many patients see it', 'compliance with advertising rules'], cycle: 2, cycleText: 'Fast to sign, slow to trust', fit: 'weak', verdict: 'Money comes quickly, but the hospital and patients may not trust content paid for by a company with something to sell, and advertising rules for medicines are strict. Your incentives stop matching the patient’s.' },
+		] as Model[],
+	},
+	pl: {
+		kicker: 'Kto używa, kto kupuje, kto płaci?',
+		intro: 'W aplikacjach konsumenckich to jedna osoba. W ochronie zdrowia to często trzy różne osoby. Wybierz model przychodu.',
+		roles: { uses: 'Używa', buys: 'Decyduje o zakupie', pays: 'Płaci' },
+		yes: 'Musi się zgodzić',
+		evidence: 'Jakich dowodów zażąda',
+		cycle: 'Jak długo trwa sprzedaż',
+		fit: { good: 'Dobre dopasowanie', weak: 'Słabe dopasowanie', no: 'Nie pasuje' },
+		models: [
+			{ key: 'patient', label: 'Pacjent płaci w sklepie z aplikacjami', uses: 'Pacjent', buys: 'Pacjent', pays: 'Pacjent', yes: ['każdy pacjent z osobna'], evidence: ['oceny w sklepie', 'wyraźna korzyść, którą pacjent odczuwa'], cycle: 1, cycleText: 'Minuty na pacjenta, ale musisz dotrzeć do każdego przed jego operacją', fit: 'weak', verdict: 'Koszt odwołanej operacji ponosi szpital, a nie pacjent. Jednorazowa potrzeba to słaby powód, żeby płacić, a do każdego pacjenta trzeba by docierać osobno.' },
+			{ key: 'licence', label: 'Szpital kupuje roczną licencję', uses: 'Pacjent i pielęgniarki', buys: 'Dyrektor szpitala, w trybie zamówień publicznych', pays: 'Budżet szpitala', yes: ['dyrektor', 'kierownik anestezjologii', 'pielęgniarki z poradni przedoperacyjnej', 'dział IT', 'inspektor ochrony danych', 'dział zamówień publicznych'], evidence: ['mniej odwołań w pilotażu', 'koszt jednego odwołania, któremu zapobiegnięto', 'dokumenty RODO i bezpieczeństwa', 'działa z systemem szpitalnym albo bez niego'], cycle: 3, cycleText: 'Od kilku miesięcy do ponad roku: szpitale publiczne kupują w przetargach', fit: 'good', verdict: 'Płaci ten, kto oszczędza. Cena za to: długa sprzedaż, wiele osób, które muszą się zgodzić, i pilotaż przed jakąkolwiek umową.' },
+			{ key: 'usage', label: 'Szpital płaci za każdego przygotowanego pacjenta', uses: 'Pacjent i pielęgniarki', buys: 'Ordynator oddziału chirurgii albo dyrektor', pays: 'Budżet szpitala', yes: ['ordynator', 'pielęgniarki z poradni przedoperacyjnej', 'dział finansowy', 'inspektor ochrony danych'], evidence: ['wiarygodne liczenie przygotowanych pacjentów', 'mniej odwołań na 100 operacji'], cycle: 2, cycleText: 'Od tygodni do miesięcy na pilotaż; dłuższa umowa i tak wymaga zamówienia publicznego', fit: 'good', verdict: 'Cena rośnie razem z wartością, więc łatwiej uzgodnić pilotaż. Stałe roczne budżety szpitali publicznych mogą utrudnić utrzymanie takiej umowy.' },
+			{ key: 'payer', label: 'Refundacja przez płatnika publicznego lub ubezpieczyciela', uses: 'Pacjent', buys: 'Lekarz przepisuje', pays: 'Płatnik publiczny lub ubezpieczyciel', yes: ['instytucja oceniająca u płatnika', 'lekarze, którzy przepisują'], evidence: ['oznakowanie CE jako wyrobu medycznego', 'badanie pokazujące pozytywny wpływ na opiekę'], cycle: 4, cycleText: 'Lata, i tylko tam, gdzie istnieje ścieżka refundacji', fit: 'no', verdict: 'Na przykład niemiecka ścieżka DiGA finansuje tylko aplikacje, które są wyrobami medycznymi z oznakowaniem CE i wykazują pozytywny wpływ na opiekę. „Gotowi do operacji” celowo nie jest wyrobem medycznym, więc te drzwi są zamknięte, chyba że zmienisz produkt.' },
+			{ key: 'sponsor', label: 'Sponsoruje firma farmaceutyczna lub medtech', uses: 'Pacjent', buys: 'Dział marketingu sponsora', pays: 'Sponsor', yes: ['sponsor', 'szpital, który musi zaakceptować aplikację sponsora'], evidence: ['zasięg: ilu pacjentów ją zobaczy', 'zgodność z przepisami o reklamie'], cycle: 2, cycleText: 'Szybko się podpisuje, wolno zdobywa zaufanie', fit: 'weak', verdict: 'Pieniądze przychodzą szybko, ale szpital i pacjenci mogą nie ufać treściom opłaconym przez firmę, która ma coś do sprzedania, a przepisy o reklamie leków są surowe. Twoje interesy przestają się pokrywać z interesem pacjenta.' },
+		] as Model[],
+	},
+}[lang];
+---
+
+<div class="biz-widget whopays not-content">
+	<p class="biz-kicker">{copy.kicker}</p>
+	<p class="biz-intro">{copy.intro}</p>
+	<div class="whopays__models" role="tablist">
+		{copy.models.map((m, k) => <button type="button" role="tab" class={`whopays__model is-${m.fit}`} aria-selected={k === 1 ? 'true' : 'false'} data-k={k}>{m.label}</button>)}
+	</div>
+	{
+		copy.models.map((m, k) => (
+			<div class="whopays__panel" role="tabpanel" data-k={k} hidden={k !== 1}>
+				<div class="whopays__roles">
+					<div class="whopays__role is-uses"><span>👤</span><small>{copy.roles.uses}</small><b>{m.uses}</b></div>
+					<div class="whopays__role is-buys"><span>✍️</span><small>{copy.roles.buys}</small><b>{m.buys}</b></div>
+					<div class="whopays__role is-pays"><span>💳</span><small>{copy.roles.pays}</small><b>{m.pays}</b></div>
+				</div>
+				<div class="whopays__grid">
+					<div><p class="whopays__label">{copy.yes}</p><ul class="whopays__chips">{m.yes.map((y) => <li>{y}</li>)}</ul></div>
+					<div><p class="whopays__label">{copy.evidence}</p><ul class="whopays__list">{m.evidence.map((y) => <li>{y}</li>)}</ul></div>
+				</div>
+				<p class="whopays__label">{copy.cycle}</p>
+				<div class="whopays__cycle"><span class="whopays__bar">{[1, 2, 3, 4].map((n) => <i class={n <= m.cycle ? 'is-on' : ''} />)}</span><span>{m.cycleText}</span></div>
+				<p class={`whopays__verdict is-${m.fit}`}><b>{copy.fit[m.fit]}.</b> {m.verdict}</p>
+			</div>
+		))
+	}
+</div>
+
+<script>
+	document.querySelectorAll<HTMLElement>('.whopays').forEach((box) => {
+		const tabs = Array.from(box.querySelectorAll<HTMLButtonElement>('.whopays__model'));
+		const panels = Array.from(box.querySelectorAll<HTMLElement>('.whopays__panel'));
+		tabs.forEach((t, i) =>
+			t.addEventListener('click', () => {
+				tabs.forEach((x, j) => x.setAttribute('aria-selected', j === i ? 'true' : 'false'));
+				panels.forEach((p, j) => (p.hidden = j !== i));
+			}),
+		);
+	});
+</script>

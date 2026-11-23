@@ -44,7 +44,7 @@ export default defineConfig({
 			],
 			editLink: { baseUrl: 'https://github.com/MDaniolAGH/mhealth2/edit/main/' },
 			lastUpdated: true,
-			customCss: ['./src/styles/theme.css', './src/styles/sdlc.css', './src/styles/learn.css', './src/styles/biz.css', './src/styles/llm.css'],
+			customCss: ['./src/styles/theme.css', './src/styles/sdlc.css', './src/styles/learn.css', './src/styles/biz.css', './src/styles/llm.css', './src/styles/ideation.css'],
 			sidebar: [
 				{ label: 'Start here', translations: { pl: 'Zacznij tutaj' }, link: '/' },
 				{
@@ -90,7 +90,13 @@ export default defineConfig({
 						{ label: '5. After launch', translations: { pl: '5. Po wprowadzeniu' }, slug: 'launch/after-launch' },
 					],
 				},
-				{ label: 'Extra: how LLMs work', translations: { pl: 'Dodatek: jak działają LLM-y' }, slug: 'extra/how-llms-work' },
+				{
+					label: 'Extras', translations: { pl: 'Dodatki' },
+					items: [
+						{ label: 'How LLMs work', translations: { pl: 'Jak działają LLM-y' }, slug: 'extra/how-llms-work' },
+						{ label: 'AI in product discovery', translations: { pl: 'AI w odkrywaniu produktu' }, slug: 'extra/product-discovery' },
+					],
+				},
 				{ label: 'Glossary', translations: { pl: 'Słowniczek' }, slug: 'glossary' },
 				{ label: 'Sources', translations: { pl: 'Źródła' }, slug: 'ai-sdlc/sources' },
 			],

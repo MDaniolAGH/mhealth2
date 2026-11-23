@@ -1,0 +1,320 @@
+---
+title: AI w odkrywaniu produktu
+description: 'Od pomysłu do dowodów, z AI jako sparingpartnerem: najpierw problem, desk research i wielkość rynku, wywiady, kto płaci, model biznesowy na jednej stronie, najbardziej ryzykowne założenie i moment, w którym trzeba się zatrzymać.'
+---
+
+import Banner from '../../../../components/Banner.astro';
+import Sorter from '../../../../components/Sorter.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import Predict from '../../../../components/Predict.astro';
+import Tldr from '../../../../components/Tldr.astro';
+import AtWork from '../../../../components/AtWork.astro';
+import Done from '../../../../components/Done.astro';
+import Scene from '../../../../components/Scene.astro';
+import Checklist from '../../../../components/Checklist.astro';
+import SparringPartner from '../../../../components/SparringPartner.astro';
+import MarketSizer from '../../../../components/MarketSizer.astro';
+import QuestionFixer from '../../../../components/QuestionFixer.astro';
+import WhoPays from '../../../../components/WhoPays.astro';
+import LeanCanvas from '../../../../components/LeanCanvas.astro';
+import AssumptionMap from '../../../../components/AssumptionMap.astro';
+
+<Banner
+	eyebrow="Dodatek · przed Częścią 1"
+	title="AI w odkrywaniu produktu, w 25 minut"
+	sub="Większość produktów upada, bo nikt ich nie potrzebował, a nie dlatego, że kod był zły. AI sprawia, że pomysły i dokumenty są tanie. Dowód, że ktoś potrzebuje produktu i za niego zapłaci, wciąż jest drogi. Ta strona mówi, jak go zdobyć."
+	stats={[
+		{ value: '3', label: 'różne osoby w ochronie zdrowia: kto używa, kto kupuje, kto płaci' },
+		{ value: '0', label: 'linijek kodu potrzeba, żeby sprawdzić większość ryzykownych założeń' },
+		{ value: '1', label: 'najbardziej ryzykowne założenie do sprawdzenia, zamiast dziesięciu funkcji do zbudowania' },
+	]}
+/>
+
+<Tldr minutes={25} items={["Zacznij od problemu, który ktoś ma dziś, a nie od aplikacji.", "AI dobrze radzi sobie ze szkicami, listami i kontrargumentami, a źle z faktami, liczbami i mówieniem „nie”.", "Dowodem jest to, co ludzie zrobili, i to, za co ktoś płaci. Najpierw sprawdź najbardziej ryzykowne założenie, jak najtaniej."]} />
+
+Części 1–3 zaczynają się wtedy, gdy klient już o coś poprosił. Ta strona dotyczy etapu wcześniejszego: masz pomysł albo zauważyłeś problem, a nikt jeszcze niczego od ciebie nie chce. Prowadzi jeden fikcyjny pomysł od pojedynczej wiadomości do decyzji, czy iść dalej, czy się zatrzymać. Na każdym kroku pokazuje, w czym AI pomaga, a w czym wprowadza w błąd.
+
+## Pomysł: „Gotowi do operacji”
+
+<Scene
+	title="Czwartek, 21:30: wiadomość od Magdy"
+	messages={[
+		{ who: 'other', name: 'Magda', text: 'Dziś znowu dwie odwołane operacje. Jeden pacjent zjadł śniadanie, drugi nie odstawił leku przeciwkrzepliwego 😩 Ty robisz aplikacje, nie? Ktoś powinien zrobić na to apkę.' },
+		{ who: 'you', name: 'Ty', text: 'Brzmi jak prawdziwy problem. Mogę cię w przyszłym tygodniu o kilka rzeczy zapytać? Nie o aplikacje, tylko o to, jak to się dzieje.' },
+		{ who: 'other', name: 'Magda', text: 'Jasne. Przynieś kawę ☕' },
+	]}
+/>
+
+W godzinę chatbot dałby ci nazwę, logo, listę funkcji i prezentację dla inwestorów. Nic z tego nie powie ci jednak, czy problem jest częsty, kto zapłaci za jego rozwiązanie ani czy szpital w ogóle dopuści cię do swoich pacjentów. Właśnie o tych odpowiedziach jest ta strona.
+
+| Kto | W tej historii |
+|---|---|
+| 🩺 **Magda**, pielęgniarka w szpitalnej poradni przedoperacyjnej | zauważyła problem; przygotowuje pacjentów do planowych operacji |
+| 💉 **Dr Wróbel**, anestezjolog | rano decyduje, czy pacjent jest gotowy |
+| 💼 **Piotr**, dyrektor finansowy szpitala | musiałby zapłacić |
+| 🧓 **Pani Halina**, 71 lat, czeka na endoprotezę kolana | musiałaby z tego korzystać |
+| 🤖 **Chatbot** | szybki, elokwentny, chętny, by zadowolić |
+
+Wszystkie te osoby są fikcyjne, podobnie jak szpital i jego liczby.
+
+## 1. Najpierw problem, nie aplikacja
+
+„Aplikacja z przypomnieniami przed operacją” to rozwiązanie. Zanim zaczniesz je oceniać, zapisz problem, który ma rozwiązać: kogo dotyczy, co idzie nie tak, kiedy, ile to kosztuje i co ludzie robią z tym dziś.
+
+```text title="Opis problemu, pierwsza wersja"
+Kto        pacjenci czekający na planową operację i pielęgniarki z poradni
+Co         część przychodzi nieprzygotowana: zjedli, wzięli lek albo nie mają dokumentów
+Kiedy      rano w dniu operacji
+Koszt      operację się odwołuje, a termin często przepada;
+           żeby temu zapobiec, pielęgniarki dzwonią dzień wcześniej do każdego pacjenta
+Dziś       papierowa ulotka na wizycie przedoperacyjnej, telefon, czasem SMS
+Dowody     na razie historia jednej pielęgniarki
+```
+
+Najważniejsza jest ostatnia linijka. Na tym etapie cały opis to hipoteza.
+
+Przydaje się tu podejście *jobs to be done* Claytona Christensena: ludzie „zatrudniają” produkt, żeby zrobić postęp w swojej sytuacji. Zadanie Magdy to *dopilnować, żeby jutrzejsza lista operacji się odbyła*. Zadanie pani Haliny to *przejść przez operację bez kłopotów*. Żadna z nich nie ma zadania *korzystać z aplikacji*. Jeśli telefon wystarczająco dobrze wykonuje to zadanie, to właśnie telefon jest twoją konkurencją.
+
+<Sorter
+	title="Problem czy przebrane rozwiązanie?"
+	intro="Przebrane rozwiązanie podaje odpowiedź, zanim padło pytanie. Przyporządkuj każde zdanie."
+	bins={[
+		{ key: 'problem', label: 'Problem', tone: 'client' },
+		{ key: 'solution', label: 'Przebrane rozwiązanie', tone: 'agent' },
+	]}
+	items={[
+		{ text: 'Pacjenci potrzebują aplikacji z przypomnieniami przed operacją.', bin: 'solution', why: 'Podaje odpowiedź. Zapytaj raczej: co idzie nie tak, gdy jej nie ma?' },
+		{ text: 'Część planowych operacji odwołuje się w dniu zabiegu, bo pacjent zjadł śniadanie.', bin: 'problem', why: 'Kto, co i kiedy, a do tego da się to policzyć.' },
+		{ text: 'Szpital potrzebuje cyfrowej platformy okołooperacyjnej.', bin: 'solution', why: 'Kategoria produktu, a nie problem. Nikt nie budzi się z potrzebą platformy.' },
+		{ text: 'Pielęgniarki co popołudnie spędzają część czasu na telefonach do jutrzejszych pacjentów.', bin: 'problem', why: 'Koszt w czasie, który można zaobserwować i zmierzyć.' },
+		{ text: 'Starsi pacjenci gubią papierową ulotkę między wizytą przedoperacyjną a operacją.', bin: 'problem', why: 'To problem, choć wciąż tylko przypuszczenie, dopóki nie usłyszysz tego od pacjentów albo tego nie zobaczysz.' },
+		{ text: 'Pacjenci potrzebują asystenta AI, który odpowie na ich pytania przed operacją.', bin: 'solution', why: 'Technologia szuka zastosowania. Jakie pytania? Kto dziś na nie odpowiada?' },
+	]}
+/>
+
+Na tym etapie AI przydaje się, żeby **poszerzyć** myślenie, zanim zaczniesz je zawężać:
+
+```text title="Prompt: najpierw poszerz, potem zawężaj"
+Oto mój opis problemu. Wypisz dziesięć różnych sposobów rozwiązania tego
+problemu, w tym co najmniej cztery bez nowego oprogramowania. Potem wypisz
+pięć powodów, dla których ten problem może nie być wart rozwiązywania.
+Niczego nie rekomenduj.
+```
+
+## 2. AI jako sparingpartner
+
+Chatbot chętnie rozwinie każdy pomysł, który mu podasz. I właśnie w tym tkwi niebezpieczeństwo. Modele są dostrajane na podstawie ocen ludzi, a ludzie zwykle wysoko oceniają przytakiwanie. W badaniu Sharmy i współpracowników z 2023 roku pięciu popularnych asystentów miało skłonność do mówienia użytkownikom tego, co zgadza się z ich poglądami, nawet gdy było to nieprawdą. Nazywa się to **sykofancją**. Jeśli z pytania widać, co chcesz usłyszeć, najpewniej to usłyszysz.
+
+<Predict id="disc-cheer" question="Pytasz chatbota: „Czy mój pomysł na aplikację jest dobry?”. Odpowiada: „Co za fantastyczny pomysł!”. Czego dowiedziałeś się o pomyśle?">
+
+Niczego. Odpowiedź odbija pytanie, a nie sytuację w szpitalu. Zamiast tego obróć model przeciwko pomysłowi. Poproś, żeby wyobraził sobie, że pomysł już upadł, i wyjaśnił dlaczego, żeby zagrał sceptycznego kupującego albo żeby wypisał, co ludzie robią zamiast tego. Każda z tych odpowiedzi daje ci coś, co możesz sprawdzić.
+
+</Predict>
+
+<SparringPartner />
+
+Druga zakładka to **pre-mortem** Gary’ego Kleina: wyobraź sobie, że projekt już upadł, i wyjaśnij dlaczego. Klein stosuje tę metodę z zespołami przed startem projektu. W przypadku modelu zamienia gładki tekst w listę ryzyk, które da się sprawdzić.
+
+**Do czego warto użyć AI na tym etapie:**
+- listy alternatyw;
+- kontrargumenty;
+- pytania, które zadałby kupujący;
+- hasła do wyszukiwania po polsku i po angielsku;
+- pierwszy szkic canvasu do rozebrania na części.
+
+**Do czego nie:**
+- fakty i liczby;
+- nazwy konkurentów, których stron nie otworzyłeś;
+- przewidywanie, co zrobią ludzie;
+- decyzja, czy iść dalej.
+
+## 3. Desk research: co już wiadomo
+
+Zanim z kimkolwiek porozmawiasz, sprawdź, co już wiadomo. Czy problem jest opisany w literaturze? Jakie instrukcje szpital daje dziś? Kto już sprzedaje coś podobnego? Jakie przepisy mają zastosowanie? Jakie dane publiczne istnieją? Narzędzia badawcze z wyszukiwaniem w sieci mogą tu zaoszczędzić wiele godzin. Wszystko, co zwracają, traktuj jako **trop, a nie fakt**. Otwórz źródło i sprawdź, kto to zmierzył, gdzie i kiedy. To ta sama zasada co w całym kursie: żadnej liczby bez źródła, które otworzyłeś (zobacz [halucynacje](../how-llms-work/#6-halucynacje-i-nierówne-umiejętności)).
+
+| Pytanie | Gdzie szukać | Jak pomaga AI |
+|---|---|---|
+| Czy problem jest znany? | PubMed, Google Scholar, raporty szpitali | hasła do wyszukiwania; streszczenia artykułów, **które otworzyłeś** |
+| Co ludzie robią dziś? | sam szpital, fora pacjentów | lista alternatyw do sprawdzenia |
+| Kto sprzedaje coś podobnego? | strony produktów, sklepy z aplikacjami, platforma e-Zamówienia | kandydaci; każdą stronę otwierasz sam |
+| Jakie przepisy mają zastosowanie? | MDR, RODO, procedury szpitala | wyjaśnianie pojęć; właściwy proces opisuje Część 3 |
+| Jak duży jest problem? | statystyki NFZ, GUS, dane samego szpitala | rachunki, ale nigdy dane wejściowe |
+
+Wielkość rynku często podaje się jako TAM, SAM i SOM: cały rynek, ta jego część, którą mógłbyś obsłużyć, i ta, którą realnie zdobędziesz w najbliższym czasie. AI świetnie wypełnia pierwszą z nich dużą liczbą. Inwestorów i szpitale interesuje trzecia, a do niej dojdziesz tylko **od dołu**, zaczynając od jednego klienta.
+
+<MarketSizer />
+
+Spójrz na wartości domyślne. Środkowy szacunek mówi, że aplikacja zwraca się prawie pięciokrotnie. Ale żadna dana wejściowa nie ma źródła, a zakres sięga od straty po zwrot kilkudziesięciokrotny. Rachunki to łatwa część. Prawdziwa praca polega na ustaleniu, skąd bierze się każda liczba.
+
+## 4. Rozmawiaj z ludźmi: o tym, co zrobili, a nie o opiniach
+
+Desk research mówi ci, co jest zapisane. Wywiady mówią, co dzieje się naprawdę. *The Mom Test* Roba Fitzpatricka to krótka książka o jednym problemie: ludzie są uprzejmi, więc gdy pytasz o swój pomysł, kłamią, żeby nie zrobić ci przykrości. Rozwiązanie: pytaj o ich życie i o konkretne sytuacje z przeszłości. Nie pytaj o swój pomysł ani o przyszłość.
+
+<QuestionFixer />
+
+Porozmawiaj z każdą rolą z sekcji 5: z pacjentami, pielęgniarkami, anestezjologami, z osobami, które miałyby zapłacić, i z tymi, które mogą cię zablokować (IT, inspektor ochrony danych). Teresa Torres zaleca rozmawiać z klientami stale, w krótkich cotygodniowych rozmowach zamiast jednego dużego badania. Rozmawiaj, dopóki nie przestaniesz słyszeć nowych rzeczy.
+
+<Scene
+	title="Następny wtorek, 15:10: kawa z Magdą"
+	messages={[
+		{ who: 'you', name: 'Ty', text: 'Opowiedz o ostatniej operacji, którą odwołano z powodu pacjenta. Co się stało?' },
+		{ who: 'other', name: 'Magda', text: 'W zeszły wtorek. Jeść przestał na czas. Ale lekarz rodzinny kazał mu dalej brać lek, a my kazaliśmy go odstawić. Dwie różne instrukcje i posłuchał lekarza rodzinnego.' },
+		{ who: 'you', name: 'Ty', text: 'Jak często chodzi o sprzeczne instrukcje, a jak często o zapominanie?' },
+		{ who: 'other', name: 'Magda', text: 'Szczerze? Nie wiem. I uczciwie mówiąc, u nas najwięcej operacji odwołuje się dlatego, że nie ma łóżka po zabiegu, a nie przez pacjentów.' },
+	]}
+/>
+
+Jedna rozmowa zmieniła dwie rzeczy. Problemem mogą być **sprzeczne instrukcje**, a nie zapominanie, a tego aplikacja z przypomnieniami nie naprawi. A największa przyczyna odwołań może nie mieć nic wspólnego z pacjentami. Obie informacje są warte więcej niż sto uprzejmych „tak, korzystałbym”.
+
+**Dostęp i etyka.** Rozmowy z personelem o ich pracy to zwykła część odkrywania produktu. Na rozmowy z pacjentami w szpitalu potrzebujesz zgody szpitala. Jeśli zbierasz dane do badania, możesz potrzebować też zgody komisji bioetycznej. W notatkach nie zapisuj nazwisk ani informacji o zdrowiu, których nie potrzebujesz. Nigdy nie wklejaj do chatbota notatek z wywiadów, które zawierają dane osobowe albo dane o zdrowiu. Obowiązuje tu ta sama zasada co w całym kursie: do narzędzi AI trafiają tylko dane syntetyczne.
+
+| | AI pomaga | Twoja rola |
+|---|---|---|
+| Przed | szkic scenariusza wywiadu; sprawdzenie pytań według Mom Test; próba rozmowy z AI odgrywającym rolę | wybór rozmówców i zdobycie dostępu |
+| W trakcie | w niczym | słuchanie i pytanie o to, jak było ostatnim razem |
+| Po | grupowanie zanonimizowanych notatek, jeśli narzędzie jest do tego dopuszczone | powiązanie każdego wniosku z cytatem; zauważenie, co cię zaskoczyło |
+
+**Syntetyczni użytkownicy** to chatboty, którym kazano odgrywać twoich klientów. Przydają się do przećwiczenia wywiadu, ale nie są dowodem. Gdy Nielsen Norman Group porównała ich z własnymi badaniami prawdziwych ludzi, odpowiedzi AI okazały się zbyt płytkie, żeby się przydać. Syntetyczni użytkownicy zwykle podają najczęstszą odpowiedź i pomijają nietypowe, a w nich często kryje się najważniejszy wniosek. Zobacz też syntetycznych użytkowników w [Części 1](../../product/decision-and-facts/).
+
+## 5. Kto używa, kto kupuje, kto płaci
+
+W aplikacji konsumenckiej ta sama osoba ją pobiera, decyduje, że jest warta swojej ceny, i płaci. W ochronie zdrowia to często trzy różne osoby. Do tego inni mogą zablokować zakup, choć sami nic nie płacą: anestezjolog, do którego należą instrukcje kliniczne, dział IT, inspektor ochrony danych. Model biznesowy musi mówić, kto płaci i dlaczego to się opłaca **właśnie jemu**.
+
+<WhoPays />
+
+Zasady refundacji różnią się między krajami i zmieniają się w czasie, więc sprawdzaj aktualne. Dobrymi przykładami tego, czego wymagają płatnicy, są niemiecki wykaz DiGA (BfArM) i angielskie standardy dowodów NICE dla technologii cyfrowych w ochronie zdrowia.
+
+## 6. Model biznesowy na jednej stronie
+
+**Lean Canvas** Asha Mauryi mieści model biznesowy na jednej stronie, w dziewięciu polach. To odmiana Business Model Canvas Osterwaldera i Pigneura, dostosowana do produktów, które jeszcze nie istnieją. Chatbot wypełni go za ciebie w dziesięć sekund. I to jest właśnie problem: canvas wygląda na gotowy, więc wydaje się prawdziwy. Przełączaj się między pierwszym szkicem chatbota a wersją po sprawdzeniu i klikaj pola.
+
+<LeanCanvas />
+
+Jeśli szkic canvasu robi AI, daj mu swoje notatki i zabroń uzupełniania luk:
+
+```text title="Prompt: canvas tylko z twoich notatek"
+Wypełnij Lean Canvas wyłącznie na podstawie poniższych notatek z wywiadów.
+Tam, gdzie notatki nic nie mówią, wpisz „nieznane” zamiast zgadywać. Przy
+każdym polu zaznacz: dowód (z notatką, z której pochodzi), założenie albo
+nieznane.
+```
+
+## 7. Czy to ma sens? Najpierw najbardziej ryzykowne założenie
+
+Pomysł ma sens, gdy jest **pożądany** (ludzie tego chcą), **opłacalny** (ktoś płaci wystarczająco dużo) i **wykonalny** (da się to zbudować i utrzymać). W ochronie zdrowia musi być też **dozwolony**: przepisy, etyka i zasady szpitala muszą na to pozwalać. Każde pole canvasu kryje założenia dotyczące tych czterech warunków. Nie da się sprawdzić wszystkich naraz i nie ma takiej potrzeby. David Bland i Alexander Osterwalder proponują je zmapować: jak źle będzie, jeśli założenie okaże się błędne, i ile masz dziś na nie dowodów? Zacznij od założeń, które mogą zabić pomysł, a nie mają żadnych dowodów.
+
+<AssumptionMap />
+
+Najtańsze testy rzadko wymagają kodu:
+- dane, które szpital już ma;
+- wywiady;
+- test **concierge**, w którym ręcznie świadczysz usługę kilku osobom;
+- test **Wizard of Oz**, w którym prototyp wygląda na automatyczny, ale za kulisami obsługuje go człowiek;
+- klikalny prototyp;
+- list intencyjny albo płatny pilotaż.
+
+Niektóre testy normalne w aplikacjach konsumenckich są niedopuszczalne, gdy w grę wchodzą pacjenci i ich leczenie.
+
+## 8. Zatrzymać się, zmienić kierunek czy iść dalej
+
+Przed każdym testem zapisz, jaki wynik sprawi, że się zatrzymasz. Zdecyduj o tym, zanim zobaczysz dane, bo inaczej każdy wynik będzie wyglądał zachęcająco. Część 3 robi to samo z [kryteriami sukcesu pilotażu](../../launch/business-case/).
+
+<Quiz
+	question="Ustaliłeś z góry: idziesz dalej tylko wtedy, gdy nieprzygotowanie pacjentów odpowiada za co najmniej jedną piątą odwołań w dniu operacji. Trzy miesiące rejestru pokazują 4 z 60, a najwięcej odwołań było z braku łóżka po zabiegu. Co dalej?"
+	options={[
+		'Budujesz mimo to i dodajesz do aplikacji zarządzanie łóżkami',
+		'Zatrzymujesz się albo zmieniasz kierunek; zanim napiszesz kod, sprawdzasz inny szpital',
+		'Pytasz kolejne pielęgniarki, aż któraś powie, że problem jest większy',
+		'Pytasz chatbota, czy 4 z 60 to wystarczająco dużo',
+	]}
+	answer={1}
+	why={[
+		'Zarządzanie łóżkami to inny problem, z innymi kupującymi i dużo większymi systemami. To byłby nowy pomysł, który wymaga osobnego odkrywania.',
+		'',
+		'Szukanie odpowiedzi, którą chcesz usłyszeć, to sposób, w jaki zespoły przekonują same siebie do budowania. Rejestr jest lepszym dowodem niż kolejne opinie.',
+		'Próg ustaliłeś sam, zanim zobaczyłeś dane. Model nie powie ci więcej niż rejestr.',
+	]}
+	explain="To dobry wynik: trzy miesiące przyglądania się kosztowały prawie nic, a budowanie kosztowałoby semestr. Inny szpital może wyglądać inaczej, a uwaga Magdy o sprzecznych instrukcjach może wskazywać lepszy problem."
+/>
+
+<Quiz
+	question="Prosisz chatbota, żeby odegrał 20 pacjentów czekających na operację. 18 z nich mówi, że aplikacja bardzo by im się spodobała. Co z tego wynika?"
+	options={[
+		'Że 90% pacjentów będzie z niej korzystać',
+		'Że pacjenci jej chcą, ale trzeba jeszcze sprawdzić cenę',
+		'Nic o prawdziwych pacjentach; to przydaje się tylko do przećwiczenia wywiadu',
+		'Że pozostałych dwóch pacjentów potrzebuje innej wersji',
+	]}
+	answer={2}
+	why={[
+		'„Pacjenci” to jeden model piszący wiarygodnie brzmiący tekst. Za tym procentem nie stoi żadna populacja.',
+		'Na razie nie ma dowodu, że ktoś tego chce. Jest tylko tekst, który tak brzmi.',
+		'',
+		'To nie są ludzie o innych potrzebach, tylko losowa zmienność generowanego tekstu.',
+	]}
+	explain="Syntetyczni użytkownicy powtarzają najczęstszy wzorzec i pomijają nietypowe przypadki. Przećwicz na nich pytania, a potem idź zapytać panią Halinę."
+/>
+
+<Quiz
+	question="Asystent badawczy podaje, że odwołane operacje kosztują polskie szpitale co roku dużą, bardzo precyzyjnie wyglądającą kwotę, i dodaje odwołanie do źródła. Co robisz?"
+	options={[
+		'Wstawiasz ją do prezentacji, skoro ma źródło',
+		'Otwierasz źródło i sprawdzasz, kto co zmierzył, gdzie i kiedy; jeśli go nie znajdziesz, rezygnujesz z tej liczby',
+		'Zaokrąglasz ją w dół dla bezpieczeństwa i używasz',
+		'Pytasz asystenta, czy jest pewien',
+	]}
+	answer={1}
+	why={[
+		'Modele tworzą odwołania, które wyglądają poprawnie, a nie istnieją albo mówią coś innego.',
+		'',
+		'Zaokrąglona wymyślona liczba nadal jest wymyślona.',
+		'Zwykle odpowie, że tak. Pewność siebie to nie dowód.',
+	]}
+	explain="Nawet jeśli źródło istnieje, liczba dla całego kraju nie mówi, ile traci jeden szpital. W rozmowie z kupującym więcej znaczą liczby samego szpitala."
+/>
+
+<Checklist
+	id="discovery-gate"
+	title="Zanim napiszesz pierwszą linijkę kodu"
+	items={[
+		'Umiem opisać problem bez nazywania rozwiązania.',
+		'Słyszałem o nim od kilku osób w każdej roli, i to jako o czymś, co naprawdę się wydarzyło.',
+		'Wiem, kto używa, kto kupuje i kto płaci, a płacący powiedział coś więcej niż „fajny pomysł”.',
+		'Każda liczba w moim szacunku ma źródło, które otworzyłem, albo jest oznaczona jako założenie.',
+		'Znam najbardziej ryzykowne założenie i najtańszy test, a kryterium zatrzymania ustaliłem przed testem.',
+		'Zapisałem intended purpose w czterech linijkach i wiem, czy aplikacja może być wyrobem medycznym.',
+		'Żadne prawdziwe dane pacjentów nie trafiły do żadnego narzędzia AI.',
+	]}
+/>
+
+## Stąd do Części 1
+
+Gdy szpital zgodzi się na pilotaż, staje się twoim **klientem** i dalej prowadzi cię reszta kursu. [Część 1](../../product/overview/) zaczyna się od briefu klienta: decyzja, fakty, intended purpose, user stories i jednostronicowa rekomendacja. W [Części 2](../../ai-sdlc/overview/) budujesz to z agentem. [Część 3](../../launch/overview/) prowadzi na rynek: wyrób medyczny czy nie, dane i bezpieczeństwo, release, business case i pilotaż.
+
+## Co to oznacza dla ciebie
+
+- **Problem przed rozwiązaniem.** Zapisz: kto, co, kiedy, ile to kosztuje i co ludzie robią dziś.
+- **AI poszerza, ludzie zawężają.** Modeli używaj do alternatyw, kontrargumentów i szkiców. Decyzje opieraj na ludziach i danych.
+- **Nigdy nie pytaj modelu, czy twój pomysł jest dobry.** Poproś, żeby wyjaśnił, dlaczego pomysł upadł.
+- **Liczby pochodzą ze źródeł.** Wielkość rynku licz od dołu, od jednego klienta.
+- **To, co ludzie zrobili, jest ważniejsze od opinii.** Pytaj, jak było ostatnim razem, nigdy „czy byś…”.
+- **W ochronie zdrowia są trzy role.** Zanim zaczniesz budować, ustal, kto używa, kto kupuje i kto płaci.
+- **Najpierw najbardziej ryzykowne założenie, tanio, z kryterium zatrzymania ustalonym z góry.** Wczesne zatrzymanie to dobry wynik.
+
+<AtWork>„Jak sprawdziłbyś ten pomysł?” to częste pytanie na rozmowach rekrutacyjnych na stanowiska produktowe. Odpowiedź, w której wskazujesz najbardziej ryzykowne założenie i tani test, a nie listę funkcji, pokazuje, że myślisz jak ktoś, kto odpowiada za wynik.</AtWork>
+
+**Do poczytania:**
+- Eric Ries, *The Lean Startup* (2011), polskie wydanie *Metoda Lean Startup*.
+- Ash Maurya, *Running Lean*, wyd. 3 (2022).
+- Alexander Osterwalder i Yves Pigneur, *Business Model Generation* (2010), polskie wydanie *Tworzenie modeli biznesowych. Podręcznik wizjonera*.
+- David J. Bland i Alexander Osterwalder, *Testing Business Ideas* (2019).
+- Rob Fitzpatrick, *The Mom Test* (2013).
+- Teresa Torres, *Continuous Discovery Habits* (2021).
+- Clayton M. Christensen i in., „Know Your Customers’ ‘Jobs to Be Done’”, *Harvard Business Review* (2016).
+- Gary Klein, „Performing a Project Premortem”, *Harvard Business Review* (2007).
+- Mrinank Sharma i in., [*Towards Understanding Sycophancy in Language Models*](https://arxiv.org/abs/2310.13548) (2023).
+- Nielsen Norman Group, [*Synthetic Users*](https://www.nngroup.com/articles/synthetic-users/).
+- BfArM, [DiGA](https://www.bfarm.de/EN/Medical-devices/Tasks/DiGA-and-DiPA/Digital-Health-Applications/_node.html).
+- NICE, [*Evidence standards framework for digital health technologies*](https://www.nice.org.uk/corporate/ecd7).
+
+<Done />

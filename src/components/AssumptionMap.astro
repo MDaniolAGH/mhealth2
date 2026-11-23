@@ -1,0 +1,197 @@
+---
+/**
+ * Assumption map (after Bland & Osterwalder's assumptions mapping): place
+ * each assumption of "Ready for surgery" by how bad it is if wrong and how
+ * much evidence there is today. The top-left quadrant is what to test first;
+ * comparing with ours shows the cheapest test for each, and which tests are
+ * off-limits in health. English and Polish.
+ */
+import { langOf } from '../i18n/ui';
+const lang = langOf(Astro);
+
+type A = { text: string; kind: 'D' | 'V' | 'F' | 'R'; crit: boolean; ev: boolean; why: string; test: string };
+const copy = {
+	en: {
+		kicker: 'Assumption map: what to test first',
+		intro: 'For each assumption, answer two questions. Its number moves on the map.',
+		qCrit: 'If it is wrong…', crit: 'the idea dies', notCrit: 'we adapt',
+		qEv: 'Evidence today?', ev: 'some', noEv: 'none',
+		axisY: 'Matters if wrong', axisX: 'Evidence today',
+		quads: { tl: 'Test first', tr: 'Keep checking', bl: 'Park for now', br: 'Fine for now' },
+		kinds: { D: 'Desirable', V: 'Viable', F: 'Feasible', R: 'Allowed' },
+		compare: 'Compare with ours', again: 'Start again',
+		ours: 'Ours', test: 'Cheapest test',
+		match: '{n} of {t} placed in the same quadrant as ours.',
+		offTitle: 'Tests that are off-limits in health',
+		off: [
+			'A “fake door” for a medical function, such as a button promising to say which medicines to stop. It misleads patients about their care.',
+			'A/B testing two versions of clinical instructions without the clinicians’ approval, and the ethics review a study needs.',
+			'Pasting real patient lists or records into a chatbot to “analyse the problem”.',
+			'A pilot that changes what patients are told without the anaesthesiologist signing off the text.',
+		],
+		items: [
+			{ kind: 'D', text: 'Unprepared patients cause a meaningful share of day-of-surgery cancellations.', crit: true, ev: false, why: 'If the real causes are clinical or organisational, the app solves the wrong problem. So far it is one nurse’s story.', test: 'Count three months of the cancellation log by reason, with the nurse, using totals only and no patient data. A few days, free.' },
+			{ kind: 'D', text: 'Patients, many over 65, will open a link or an app before surgery.', crit: true, ev: false, why: 'If they do not, nothing reaches them. You have no data on this group.', test: 'Concierge test: for two weeks, the nurse sends the usual instructions as a link by SMS to patients who agree, by hand. Count how many open and confirm.' },
+			{ kind: 'V', text: 'The hospital will pay for fewer cancellations.', crit: true, ev: false, why: 'Without a payer there is no business, however useful the app is.', test: 'Ask finance how a cancellation is costed and what they have paid for before. Then ask for a paid pilot or a letter of intent with a price.' },
+			{ kind: 'D', text: 'Nurses will change their routine and stop phoning every patient.', crit: true, ev: false, why: 'If the app adds work instead of replacing it, it will be dropped.', test: 'Shadow a pre-op nurse for a day. Then show a clickable prototype of her list and watch her use it.' },
+			{ kind: 'R', text: 'The app can stay outside medical device rules: it only sends the hospital’s own text.', crit: true, ev: true, why: 'There is some evidence: the four-line purpose and the qualification rules from Part 3. A regulatory expert still has to confirm it.', test: 'Write the intended purpose in four lines and take it to a regulatory expert before you build.' },
+			{ kind: 'F', text: 'We can build a first version in Flutter in one semester.', crit: true, ev: true, why: 'You have built the Mood Tracker, so you have evidence. Keep checking as the scope grows.', test: 'Time-box a thin slice: one instruction, one reminder, one confirmation.' },
+			{ kind: 'D', text: 'Patients prefer a native app to an SMS with a link.', crit: false, ev: false, why: 'A web link may be enough. The decision can wait until you know whether patients open anything.', test: 'Nothing yet. The concierge test above will tell you more.' },
+			{ kind: 'F', text: 'Hospital IT will let us connect to the hospital information system.', crit: false, ev: false, why: 'A first version can work from a list the nurse uploads. Integration matters later, for scale.', test: 'Park it. Ask one question in the IT conversation: how did their last vendor connect?' },
+		] as A[],
+	},
+	pl: {
+		kicker: 'Mapa założeń: co sprawdzić najpierw',
+		intro: 'Przy każdym założeniu odpowiedz na dwa pytania. Jego numer przesunie się na mapie.',
+		qCrit: 'Jeśli jest błędne…', crit: 'pomysł upada', notCrit: 'dostosujemy się',
+		qEv: 'Dowody dziś?', ev: 'są', noEv: 'brak',
+		axisY: 'Waga, jeśli błędne', axisX: 'Dowody dziś',
+		quads: { tl: 'Sprawdź najpierw', tr: 'Sprawdzaj dalej', bl: 'Na razie odłóż', br: 'Na razie w porządku' },
+		kinds: { D: 'Pożądane', V: 'Opłacalne', F: 'Wykonalne', R: 'Dozwolone' },
+		compare: 'Porównaj z naszą mapą', again: 'Od nowa',
+		ours: 'Nasza ocena', test: 'Najtańszy test',
+		match: 'W tej samej ćwiartce co u nas: {n} z {t}.',
+		offTitle: 'Testy niedozwolone w ochronie zdrowia',
+		off: [
+			'„Fałszywe drzwi” do funkcji medycznej, np. przycisk obiecujący informację, które leki odstawić. Wprowadza pacjentów w błąd co do ich leczenia.',
+			'Testy A/B dwóch wersji instrukcji klinicznych bez zgody lekarzy i bez oceny komisji bioetycznej, której wymaga badanie.',
+			'Wklejanie do chatbota prawdziwych list pacjentów albo dokumentacji, żeby „przeanalizować problem”.',
+			'Pilotaż, który zmienia to, co słyszą pacjenci, bez zatwierdzenia tekstu przez anestezjologa.',
+		],
+		items: [
+			{ kind: 'D', text: 'Nieprzygotowani pacjenci odpowiadają za istotną część odwołań w dniu operacji.', crit: true, ev: false, why: 'Jeśli prawdziwe przyczyny są medyczne albo organizacyjne, aplikacja rozwiązuje nie ten problem. Na razie to historia jednej pielęgniarki.', test: 'Policz z pielęgniarką trzy miesiące rejestru odwołań według przyczyn, tylko sumy, bez danych pacjentów. Kilka dni, za darmo.' },
+			{ kind: 'D', text: 'Pacjenci, w tym wielu po 65. roku życia, otworzą link albo aplikację przed operacją.', crit: true, ev: false, why: 'Jeśli nie, nic do nich nie dotrze. Nie masz żadnych danych o tej grupie.', test: 'Test „concierge”: przez dwa tygodnie pielęgniarka ręcznie wysyła zwykłe instrukcje jako link w SMS-ie pacjentom, którzy się zgodzą. Policz, ilu otworzyło i potwierdziło.' },
+			{ kind: 'V', text: 'Szpital zapłaci za mniejszą liczbę odwołań.', crit: true, ev: false, why: 'Bez płatnika nie ma biznesu, nawet jeśli aplikacja jest bardzo przydatna.', test: 'Zapytaj dział finansowy, jak liczy koszt odwołania i za co już płacił. Potem poproś o płatny pilotaż albo list intencyjny z ceną.' },
+			{ kind: 'D', text: 'Pielęgniarki zmienią swoje nawyki i przestaną dzwonić do każdego pacjenta.', crit: true, ev: false, why: 'Jeśli aplikacja dokłada pracy, zamiast ją zastąpić, zostanie porzucona.', test: 'Spędź dzień z pielęgniarką z poradni przedoperacyjnej. Potem pokaż klikalny prototyp jej listy i obserwuj, jak go używa.' },
+			{ kind: 'R', text: 'Aplikacja może pozostać poza przepisami o wyrobach medycznych: wysyła tylko tekst szpitala.', crit: true, ev: true, why: 'Jakieś dowody są: intended purpose w czterech linijkach i zasady kwalifikacji z Części 3. Musi to jednak potwierdzić ekspert od regulacji.', test: 'Zapisz intended purpose w czterech linijkach i zanieś do eksperta od regulacji, zanim zaczniesz budować.' },
+			{ kind: 'F', text: 'Zbudujemy pierwszą wersję we Flutterze w jeden semestr.', crit: true, ev: true, why: 'Zbudowałeś Mood Trackera, więc masz dowód. Sprawdzaj dalej, gdy zakres rośnie.', test: 'Zbuduj w ograniczonym czasie cienki wycinek: jedna instrukcja, jedno przypomnienie, jedno potwierdzenie.' },
+			{ kind: 'D', text: 'Pacjenci wolą natywną aplikację niż SMS z linkiem.', crit: false, ev: false, why: 'Link do strony może wystarczyć. Decyzja może poczekać, aż będzie wiadomo, czy pacjenci w ogóle cokolwiek otwierają.', test: 'Na razie nic. Test „concierge” powie więcej.' },
+			{ kind: 'F', text: 'Dział IT szpitala pozwoli połączyć się z systemem szpitalnym.', crit: false, ev: false, why: 'Pierwsza wersja może działać na liście, którą wgrywa pielęgniarka. Integracja ma znaczenie później, przy skalowaniu.', test: 'Odłóż. W rozmowie z IT zadaj jedno pytanie: jak połączył się ich ostatni dostawca?' },
+		] as A[],
+	},
+}[lang];
+const ours = JSON.stringify(copy.items.map((a) => [a.crit, a.ev]));
+---
+
+<div class="biz-widget amap not-content" data-ours={ours} data-tpl={copy.match}>
+	<p class="biz-kicker">{copy.kicker}</p>
+	<p class="biz-intro">{copy.intro}</p>
+	<div class="amap__layout">
+		<ol class="amap__list">
+			{
+				copy.items.map((a, k) => (
+					<li class="amap__item" data-k={k}>
+						<p class="amap__text"><span class="amap__n">{k + 1}</span><span class={`amap__kind is-${a.kind}`}>{copy.kinds[a.kind]}</span> {a.text}</p>
+						<div class="amap__qs">
+							<span class="amap__pair"><span class="amap__q">{copy.qCrit}</span>
+							<span class="amap__seg" data-axis="crit"><button type="button" data-v="1" aria-pressed="false">{copy.crit}</button><button type="button" data-v="0" aria-pressed="false">{copy.notCrit}</button></span></span>
+							<span class="amap__pair"><span class="amap__q">{copy.qEv}</span>
+							<span class="amap__seg" data-axis="ev"><button type="button" data-v="0" aria-pressed="false">{copy.noEv}</button><button type="button" data-v="1" aria-pressed="false">{copy.ev}</button></span></span>
+						</div>
+						<div class="amap__reveal" hidden>
+							<p><b>{copy.ours}:</b> {a.crit ? copy.crit : copy.notCrit} · {a.ev ? copy.ev : copy.noEv}. {a.why}</p>
+							<p><b>{copy.test}:</b> {a.test}</p>
+						</div>
+					</li>
+				))
+			}
+		</ol>
+		<div class="amap__side">
+			<div class="amap__plot" role="img" aria-label={`${copy.axisY} / ${copy.axisX}`}>
+				<span class="amap__quad is-tl">{copy.quads.tl}</span>
+				<span class="amap__quad is-tr">{copy.quads.tr}</span>
+				<span class="amap__quad is-bl">{copy.quads.bl}</span>
+				<span class="amap__quad is-br">{copy.quads.br}</span>
+				{copy.items.map((_, k) => <span class="amap__dot" data-k={k} hidden>{k + 1}</span>)}
+				{copy.items.map((_, k) => <span class="amap__dot is-ours" data-k={k} hidden>{k + 1}</span>)}
+			</div>
+			<p class="amap__axes">↑ {copy.axisY} · → {copy.axisX}</p>
+			<div class="amap__bar">
+				<button type="button" class="sdlc-btn sdlc-btn--primary" data-act="compare" disabled>{copy.compare}</button>
+				<button type="button" class="sdlc-btn" data-act="again" hidden>{copy.again}</button>
+			</div>
+			<p class="amap__score" aria-live="polite"></p>
+		</div>
+	</div>
+	<div class="amap__off" hidden>
+		<p class="amap__offtitle">⛔ {copy.offTitle}</p>
+		<ul>{copy.off.map((o) => <li>{o}</li>)}</ul>
+	</div>
+</div>
+
+<script>
+	document.querySelectorAll<HTMLElement>('.amap').forEach((box) => {
+		const ours: [boolean, boolean][] = JSON.parse(box.dataset.ours!);
+		const items = Array.from(box.querySelectorAll<HTMLElement>('.amap__item'));
+		const compare = box.querySelector<HTMLButtonElement>('[data-act="compare"]')!;
+		const again = box.querySelector<HTMLButtonElement>('[data-act="again"]')!;
+		const score = box.querySelector<HTMLElement>('.amap__score')!;
+		const off = box.querySelector<HTMLElement>('.amap__off')!;
+		const state: { crit?: boolean; ev?: boolean }[] = items.map(() => ({}));
+		// Fixed slots inside each quadrant so numbers never sit on top of each other.
+		const pos = (crit: boolean, ev: boolean, k: number, shift = 0) => {
+			const col = k % 4, row = Math.floor(k / 4);
+			return { left: (ev ? 55 : 6) + col * 10.5 + shift, top: (crit ? 22 : 72) + row * 13 + shift };
+		};
+		const place = (dot: HTMLElement, crit: boolean, ev: boolean, k: number, shift = 0) => {
+			const p = pos(crit, ev, k, shift);
+			dot.style.left = p.left + '%';
+			dot.style.top = p.top + '%';
+			dot.hidden = false;
+		};
+		const update = () => {
+			items.forEach((it, k) => {
+				const s = state[k];
+				const dot = box.querySelector<HTMLElement>(`.amap__dot:not(.is-ours)[data-k="${k}"]`)!;
+				if (s.crit !== undefined && s.ev !== undefined) place(dot, s.crit, s.ev, k);
+				else dot.hidden = true;
+				it.classList.toggle('is-placed', s.crit !== undefined && s.ev !== undefined);
+			});
+			compare.disabled = state.some((s) => s.crit === undefined || s.ev === undefined);
+		};
+		items.forEach((it, k) =>
+			it.querySelectorAll<HTMLElement>('.amap__seg').forEach((seg) =>
+				seg.querySelectorAll<HTMLButtonElement>('button').forEach((b) =>
+					b.addEventListener('click', () => {
+						if (box.classList.contains('is-compared')) return;
+						seg.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+						(state[k] as Record<string, boolean>)[seg.dataset.axis!] = b.dataset.v === '1';
+						update();
+					}),
+				),
+			),
+		);
+		compare.addEventListener('click', () => {
+			let n = 0;
+			items.forEach((it, k) => {
+				const [c, e] = ours[k];
+				const same = state[k].crit === c && state[k].ev === e;
+				if (same) n++;
+				it.classList.add(same ? 'is-ok' : 'is-diff');
+				it.querySelector<HTMLElement>('.amap__reveal')!.hidden = false;
+				place(box.querySelector<HTMLElement>(`.amap__dot.is-ours[data-k="${k}"]`)!, c, e, k);
+			});
+			box.classList.add('is-compared');
+			score.textContent = String(box.dataset.tpl).replace('{n}', String(n)).replace('{t}', String(items.length));
+			off.hidden = false;
+			compare.hidden = true;
+			again.hidden = false;
+		});
+		again.addEventListener('click', () => {
+			box.classList.remove('is-compared');
+			state.forEach((s) => { delete s.crit; delete s.ev; });
+			items.forEach((it) => {
+				it.classList.remove('is-ok', 'is-diff');
+				it.querySelector<HTMLElement>('.amap__reveal')!.hidden = true;
+				it.querySelectorAll('.amap__seg button').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+			});
+			box.querySelectorAll<HTMLElement>('.amap__dot.is-ours').forEach((d) => (d.hidden = true));
+			score.textContent = '';
+			off.hidden = true;
+			compare.hidden = false;
+			again.hidden = true;
+			update();
+		});
+		update();
+	});
+</script>

@@ -1,0 +1,181 @@
+---
+/**
+ * Bottom-up market sizing for "Ready for surgery": does the app pay for
+ * itself for one hospital, and what could a first region bring? Every input
+ * carries where it came from (a source you opened, your assumption, or a
+ * chatbot without a source). Unsourced inputs widen the result into a range.
+ * The example values are invented and labelled as such. English and Polish.
+ */
+import { langOf } from '../i18n/ui';
+const lang = langOf(Astro);
+
+type Input = { key: string; label: string; unit: string; value: number; step: number; max?: number; pct?: boolean; src: 'src' | 'guess' | 'ai'; where: string };
+const copy = {
+	en: {
+		kicker: 'Market sizing, bottom-up',
+		intro: 'Start from one hospital, not from “the global market”. Change the numbers and say where each one came from.',
+		invented: 'Example values are invented for this exercise. Replace each with a number you can trace.',
+		srcLabels: { src: '📄 Source I opened', guess: '🤔 My assumption', ai: '🤖 AI said, no source' },
+		where: 'Where to look',
+		perHospital: 'One hospital, per year',
+		prevent: 'Cancellations the app could prevent',
+		savings: 'Money the hospital saves',
+		ratio: 'Savings for each 1 PLN of price',
+		region: 'Your first region',
+		revenue: 'Revenue if every hospital buys',
+		evidence: 'Inputs you can trace',
+		range: 'Range from unsourced inputs (±50%)',
+		pays: 'Pays for itself about {r}×. A finance director can say yes to that.',
+		thin: 'Only {r}× the price. Thin: a finance director will hesitate, and your numbers are not proven yet.',
+		loses: 'The hospital pays more than it saves. As it stands, this is not a business.',
+		crosses: 'The middle estimate is {r}×, but the range runs from a loss to a large gain. With these sources you cannot tell yet whether it pays for itself.',
+		aiWarn: 'A number from a chatbot without a source is a guess dressed as a fact. Find the source, or mark it as your assumption.',
+		trap: '<b>The top-down trap.</b> A sentence like “the digital surgery market is worth billions and growing fast” says nothing about whether one hospital will pay for this. Work up from one customer.',
+		inputs: [
+			{ key: 'ops', label: 'Planned operations per year in one hospital', unit: '', value: 8000, step: 500, src: 'guess', where: 'The hospital’s own statistics; NFZ public statistics (statystyki.nfz.gov.pl) for hospitalisations by procedure group.' },
+			{ key: 'cancel', label: 'Share cancelled on the day of surgery', unit: '%', value: 5, step: 0.5, max: 100, pct: true, src: 'ai', where: 'The hospital’s cancellation log. Published studies differ a lot by country and hospital: open the paper and check where and when it was measured.' },
+			{ key: 'prep', label: '… of which the patient was not prepared', unit: '%', value: 30, step: 5, max: 100, pct: true, src: 'guess', where: 'The same log, counted by reason. Only the hospital has this; a nurse’s impression is a start, not a number.' },
+			{ key: 'cost', label: 'Cost to the hospital of one cancelled operation', unit: 'PLN', value: 3000, step: 250, src: 'guess', where: 'The finance department. Ask how they count it: lost revenue, staff time, an empty slot that is refilled or not.' },
+			{ key: 'fix', label: 'Share of those the app could prevent', unit: '%', value: 40, step: 5, max: 100, pct: true, src: 'guess', where: 'Nobody knows before a pilot. Until then it stays an assumption, and you should say so.' },
+			{ key: 'hosp', label: 'Hospitals with planned surgery in your first region', unit: '', value: 20, step: 1, src: 'guess', where: 'Public lists of NFZ contracts by region and service; the regional health office.' },
+			{ key: 'price', label: 'Price per hospital per year', unit: 'PLN', value: 30000, step: 1000, src: 'guess', where: 'What the hospital pays for comparable software; interviews with the people who buy it. Never ask “how much would you pay?”.' },
+		] as Input[],
+	},
+	pl: {
+		kicker: 'Wielkość rynku od dołu',
+		intro: 'Zacznij od jednego szpitala, a nie od „globalnego rynku”. Zmieniaj liczby i zaznacz, skąd pochodzi każda z nich.',
+		invented: 'Przykładowe wartości są wymyślone na potrzeby ćwiczenia. Zastąp każdą liczbą, której pochodzenie możesz wskazać.',
+		srcLabels: { src: '📄 Źródło, które otworzyłem', guess: '🤔 Moje założenie', ai: '🤖 AI tak napisało, bez źródła' },
+		where: 'Gdzie szukać',
+		perHospital: 'Jeden szpital, rocznie',
+		prevent: 'Odwołania, którym aplikacja mogłaby zapobiec',
+		savings: 'Oszczędność szpitala',
+		ratio: 'Oszczędność na każdą 1 zł ceny',
+		region: 'Twój pierwszy region',
+		revenue: 'Przychód, jeśli kupi każdy szpital',
+		evidence: 'Dane wejściowe ze źródłem',
+		range: 'Zakres wynikający z danych bez źródła (±50%)',
+		pays: 'Zwraca się mniej więcej {r}×. Na to dyrektor finansowy może się zgodzić.',
+		thin: 'Tylko {r}× ceny. Cienko: dyrektor finansowy się zawaha, a twoje liczby nie są jeszcze sprawdzone.',
+		loses: 'Szpital płaci więcej, niż oszczędza. W tej postaci to nie jest biznes.',
+		crosses: 'Środkowy szacunek to {r}×, ale zakres sięga od straty do dużego zysku. Przy tych źródłach nie wiesz jeszcze, czy to się zwraca.',
+		aiWarn: 'Liczba od chatbota bez źródła to domysł przebrany za fakt. Znajdź źródło albo oznacz ją jako swoje założenie.',
+		trap: '<b>Pułapka „od góry”.</b> Zdanie w stylu „rynek chirurgii cyfrowej jest wart miliardy i szybko rośnie” nic nie mówi o tym, czy jeden szpital za to zapłaci. Licz od jednego klienta w górę.',
+		inputs: [
+			{ key: 'ops', label: 'Planowe operacje rocznie w jednym szpitalu', unit: '', value: 8000, step: 500, src: 'guess', where: 'Statystyki samego szpitala; publiczne statystyki NFZ (statystyki.nfz.gov.pl) o hospitalizacjach według grup świadczeń.' },
+			{ key: 'cancel', label: 'Odsetek odwołanych w dniu operacji', unit: '%', value: 5, step: 0.5, max: 100, pct: true, src: 'ai', where: 'Szpitalny rejestr odwołań. Opublikowane badania bardzo się różnią w zależności od kraju i szpitala: otwórz artykuł i sprawdź, gdzie i kiedy to zmierzono.' },
+			{ key: 'prep', label: '… z czego pacjent nie był przygotowany', unit: '%', value: 30, step: 5, max: 100, pct: true, src: 'guess', where: 'Ten sam rejestr, policzony według przyczyn. Ma go tylko szpital; wrażenie pielęgniarki to punkt wyjścia, a nie liczba.' },
+			{ key: 'cost', label: 'Koszt jednej odwołanej operacji dla szpitala', unit: 'zł', value: 3000, step: 250, src: 'guess', where: 'Dział finansowy. Zapytaj, jak go liczą: utracony przychód, czas personelu, pusty termin, który da się zapełnić albo nie.' },
+			{ key: 'fix', label: 'Odsetek, któremu aplikacja mogłaby zapobiec', unit: '%', value: 40, step: 5, max: 100, pct: true, src: 'guess', where: 'Przed pilotażem nikt tego nie wie. Do tego czasu to założenie i tak trzeba to nazwać.' },
+			{ key: 'hosp', label: 'Szpitale z planowymi operacjami w pierwszym regionie', unit: '', value: 20, step: 1, src: 'guess', where: 'Publiczne wykazy umów z NFZ według województw i rodzajów świadczeń; oddział wojewódzki NFZ.' },
+			{ key: 'price', label: 'Cena dla szpitala za rok', unit: 'zł', value: 30000, step: 1000, src: 'guess', where: 'Ile szpital płaci za podobne oprogramowanie; rozmowy z osobami, które je kupują. Nigdy nie pytaj „ile byś zapłacił?”.' },
+		] as Input[],
+	},
+}[lang];
+const srcKeys = ['src', 'guess', 'ai'] as const;
+const data = JSON.stringify({ lang, inputs: copy.inputs.map(({ key, pct, src }) => ({ key, pct: !!pct, src })), t: { pays: copy.pays, thin: copy.thin, loses: copy.loses, crosses: copy.crosses }, unit: lang === 'pl' ? 'zł' : 'PLN' });
+---
+
+<div class="biz-widget msz not-content" data-msz={data}>
+	<p class="biz-kicker">{copy.kicker}</p>
+	<p class="biz-intro">{copy.intro} <em>{copy.invented}</em></p>
+	<ol class="msz__inputs">
+		{
+			copy.inputs.map((i) => (
+				<li class="msz__row" data-key={i.key}>
+					<div class="msz__head">
+						<label class="msz__label" for={`msz-${i.key}`}>{i.label}</label>
+						<span class="msz__field">
+							<input id={`msz-${i.key}`} type="number" inputmode="decimal" min="0" max={i.max} step={i.step} value={i.value} />
+							{i.unit && <span class="msz__unit">{i.unit}</span>}
+						</span>
+					</div>
+					<div class="msz__src" role="group" aria-label={i.label}>
+						{srcKeys.map((s) => <button type="button" class={`msz__pill is-${s}`} data-src={s} aria-pressed={i.src === s ? 'true' : 'false'}>{copy.srcLabels[s]}</button>)}
+					</div>
+					<details class="msz__where"><summary>{copy.where}</summary>{i.where}</details>
+				</li>
+			))
+		}
+	</ol>
+	<div class="msz__out" aria-live="polite">
+		<div class="msz__card">
+			<p class="msz__cap">{copy.perHospital}</p>
+			<dl>
+				<dt>{copy.prevent}</dt><dd data-out="prevent"></dd>
+				<dt>{copy.savings}</dt><dd data-out="savings"></dd>
+				<dt>{copy.ratio}</dt><dd data-out="ratio"></dd>
+			</dl>
+		</div>
+		<div class="msz__card">
+			<p class="msz__cap">{copy.region}</p>
+			<dl>
+				<dt>{copy.revenue}</dt><dd data-out="revenue"></dd>
+				<dt>{copy.evidence}</dt><dd><span data-out="evidence"></span><span class="msz__meter"><i data-out="meter"></i></span></dd>
+			</dl>
+		</div>
+	</div>
+	<p class="msz__range"><span>{copy.range}</span></p>
+	<p class="msz__verdict" data-out="verdict"></p>
+	<p class="msz__warn" data-out="ai" hidden>{copy.aiWarn}</p>
+	<p class="msz__trap" set:html={copy.trap} />
+</div>
+
+<script>
+	type Cfg = { lang: string; inputs: { key: string; pct: boolean; src: string }[]; t: Record<string, string>; unit: string };
+	document.querySelectorAll<HTMLElement>('.msz').forEach((box) => {
+		const cfg: Cfg = JSON.parse(box.dataset.msz!);
+		const nf = new Intl.NumberFormat(cfg.lang === 'pl' ? 'pl-PL' : 'en-GB', { maximumFractionDigits: 0 });
+		const nf1 = new Intl.NumberFormat(cfg.lang === 'pl' ? 'pl-PL' : 'en-GB', { maximumFractionDigits: 1 });
+		const out = (k: string) => box.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
+		const rows = cfg.inputs.map((i) => {
+			const row = box.querySelector<HTMLElement>(`.msz__row[data-key="${i.key}"]`)!;
+			return { ...i, row, input: row.querySelector<HTMLInputElement>('input')! };
+		});
+		const span = (lo: number, mid: number, hi: number, fmt: (n: number) => string, unit = '') => {
+			const u = unit ? ' ' + unit : '';
+			return `<b>${fmt(mid)}${u}</b>` + (Math.abs(hi - lo) > 1e-9 ? `<small>${fmt(lo)} – ${fmt(hi)}${u}</small>` : '');
+		};
+		const calc = () => {
+			const v: Record<string, [number, number, number]> = {};
+			rows.forEach((r) => {
+				let x = Math.max(0, parseFloat(r.input.value) || 0);
+				if (r.pct) x = Math.min(100, x) / 100;
+				const sourced = r.src === 'src';
+				const cap = (n: number) => (r.pct ? Math.min(1, n) : n);
+				v[r.key] = sourced ? [x, x, x] : [x * 0.5, x, cap(x * 1.5)];
+				r.row.dataset.src = r.src;
+			});
+			const at = (j: 0 | 1 | 2) => v.ops[j] * v.cancel[j] * v.prep[j] * v.fix[j];
+			const prevent = [at(0), at(1), at(2)];
+			const savings = prevent.map((p, j) => p * v.cost[j]);
+			const ratio = [savings[0] / (v.price[2] || 1), savings[1] / (v.price[1] || 1), savings[2] / (v.price[0] || 1)];
+			const revenue = [v.hosp[0] * v.price[0], v.hosp[1] * v.price[1], v.hosp[2] * v.price[2]];
+			out('prevent').innerHTML = span(prevent[0], prevent[1], prevent[2], (n) => nf.format(n));
+			out('savings').innerHTML = span(savings[0], savings[1], savings[2], (n) => nf.format(n), cfg.unit);
+			out('ratio').innerHTML = span(ratio[0], ratio[1], ratio[2], (n) => nf1.format(n) + '×');
+			out('revenue').innerHTML = span(revenue[0], revenue[1], revenue[2], (n) => nf.format(n), cfg.unit);
+			const n = rows.filter((r) => r.src === 'src').length;
+			out('evidence').textContent = `${n} / ${rows.length}`;
+			out('meter').style.width = `${(100 * n) / rows.length}%`;
+			const r = ratio[1];
+			const unsure = ratio[0] < 1 && ratio[2] >= 1;
+			const tpl = unsure ? cfg.t.crosses : r < 1 ? cfg.t.loses : r < 2 ? cfg.t.thin : cfg.t.pays;
+			const verdict = out('verdict');
+			verdict.textContent = tpl.replace('{r}', nf1.format(r));
+			verdict.dataset.tone = unsure ? 'thin' : r < 1 ? 'bad' : r < 2 ? 'thin' : 'good';
+			out('ai').hidden = !rows.some((x) => x.src === 'ai');
+		};
+		rows.forEach((r) => {
+			r.input.addEventListener('input', calc);
+			r.row.querySelectorAll<HTMLButtonElement>('.msz__pill').forEach((b) =>
+				b.addEventListener('click', () => {
+					r.src = b.dataset.src!;
+					r.row.querySelectorAll('.msz__pill').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+					calc();
+				}),
+			);
+		});
+		calc();
+	});
+</script>
