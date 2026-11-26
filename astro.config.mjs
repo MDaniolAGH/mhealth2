@@ -80,17 +80,6 @@ export default defineConfig({
 					],
 				},
 				{
-					label: 'Part 3 · Launch', translations: { pl: 'Część 3 · Wprowadź na rynek' },
-					items: [
-						{ label: 'The route to market: the map', translations: { pl: 'Droga na rynek: mapa' }, slug: 'launch/overview' },
-						{ label: '1. Medical device or not?', translations: { pl: '1. Wyrób medyczny czy nie?' }, slug: 'launch/device-or-not' },
-						{ label: '2. Data, risk and security', translations: { pl: '2. Dane, ryzyko i bezpieczeństwo' }, slug: 'launch/privacy-and-security' },
-						{ label: '3. Release', translations: { pl: '3. Release' }, slug: 'launch/release' },
-						{ label: '4. Business case and pilot', translations: { pl: '4. Business case i pilotaż' }, slug: 'launch/business-case' },
-						{ label: '5. After launch', translations: { pl: '5. Po wprowadzeniu' }, slug: 'launch/after-launch' },
-					],
-				},
-				{
 					label: 'Extras', translations: { pl: 'Dodatki' },
 					items: [
 						{ label: 'How LLMs work', translations: { pl: 'Jak działają LLM-y' }, slug: 'extra/how-llms-work' },
