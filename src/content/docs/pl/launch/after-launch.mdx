@@ -21,19 +21,19 @@ Coś na pewno pójdzie nie tak: błąd w kodzie, zgubiony telefon, wyciek logu. 
 - **Jeśli to wyrób medyczny:** nadzór po wprowadzeniu do obrotu jest obowiązkiem prawnym (art. 83–86 MDR), a poważne incydenty trzeba zgłaszać (art. 87).
 - **W każdej aplikacji z danymi osobowymi:** administrator danych musi bez zbędnej zwłoki – w miarę możliwości w ciągu **72 godzin** od chwili, gdy się o nim dowiedział – zgłosić naruszenie ochrony danych osobowych organowi nadzorczemu, chyba że jest mało prawdopodobne, by skutkowało ono ryzykiem dla osób, których dane dotyczą (art. 33 RODO). Czasem trzeba też zawiadomić same te osoby. W Polsce tym organem jest UODO.
 
-Zapisz, kto wykrywa problem, kto decyduje, kto zgłasza i z kim można się skontaktować w piątek wieczorem. Potem zaktualizuj dokumentację ryzyka: każdy incydent to zagrożenie, o którym teraz już wiesz.
+Zapisz, kto wykrywa problem, kto decyduje, kto zgłasza i z kim można się skontaktować w piątek wieczorem. Potem zaktualizuj dokumentację zarządzania ryzykiem: każdy incydent to zagrożenie, o którym teraz już wiesz.
 
 ## Aktualizacje nigdy się nie kończą
 
 <Predict id="drift" question="Przez rok nic nie zmieniasz w Mood Trackerze. Czy będzie działał tak jak teraz?">
 
-Raczej nie. W ciągu roku Android i iOS dostaną nowe wersje, a sklepy podniosą wymagania (Google Play wymaga, żeby aplikacje miały jako docelową niedawną wersję Androida, a ten próg przesuwa się co roku). Biblioteki dostaną poprawki bezpieczeństwa, a część z nich musisz wdrożyć. Buildy w TestFlight wygasają po 90 dniach. Aplikacja, którą nikt się nie opiekuje, powoli przestaje działać albo staje się niebezpieczna. Zaplanuj w business case budżet na utrzymanie.
+Raczej nie. W ciągu roku Android i iOS dostaną nowe wersje, a sklepy podniosą swoje wymagania (Google Play wymaga, żeby aplikacje celowały w aktualną wersję Androida, a ten próg przesuwa się co roku). Biblioteki otrzymają poprawki bezpieczeństwa, z których część trzeba będzie wdrożyć, a buildy w TestFlight wygasają po 90 dniach. Aplikacja, którą nikt się nie opiekuje, stopniowo przestaje działać albo staje się niebezpieczna – dlatego zaplanuj w business case'ie budżet na utrzymanie.
 
 </Predict>
 
 - **Platformy:** nowe wersje Androida i iOS, nowe zasady sklepów, coroczne podnoszenie docelowego API level Androida wymaganego przez Google Play.
-- **Biblioteki (SOUP):** śledź komunikaty o bezpieczeństwie, aktualizuj świadomie, uruchamiaj cały quality gate i testy, uzupełniaj listę SOUP.
-- **Własne narzędzia:** przypięte wersje Fluttera i Pythona, żeby build za pół roku był identyczny.
+- **Biblioteki (SOUP):** śledź komunikaty o bezpieczeństwie, aktualizuj świadomie, uruchamiaj cały quality gate i testy, a potem uzupełniaj listę SOUP.
+- **Własne narzędzia:** zablokowane (pinned) wersje Fluttera i Pythona, dzięki którym build za pół roku będzie powtarzalny.
 
 ## Które zmiany wymagają ponownego sprawdzenia?
 

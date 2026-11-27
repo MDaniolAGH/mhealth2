@@ -11,9 +11,9 @@ import Tldr from '../../../../components/Tldr.astro';
 import AtWork from '../../../../components/AtWork.astro';
 import Done from '../../../../components/Done.astro';
 
-<Tldr minutes={6} items={["Pytaj tylko o to, co zmienia rekomendację.", "Obserwacja ≠ interpretacja ≠ implikacja.", "Zapisuj, co powiedział klient, z datą."]} />
+<Tldr minutes={6} items={["Zadawaj tylko te pytania, od których zależy twoja rekomendacja.", "Oddzielaj obserwację od interpretacji i jej znaczenia dla klienta.", "Wszystko, co powiedział klient, zapisuj razem z datą."]} />
 
-<StageFacts tone="you-agent" who={'<span class="sdlc-chip is-agent">Agent</span> szkicuje i szuka · <span class="sdlc-chip is-you">Ty</span> wybierasz i odtwarzasz'} input="Rejestr założeń, kod, działająca aplikacja z danymi syntetycznymi" output="<code>docs/questions.md</code> (3–5 uszeregowanych pytań), obserwacje z dowodami" />
+<StageFacts tone="you-agent" who={'<span class="sdlc-chip is-agent">Agent</span> szkicuje i przeszukuje kod · <span class="sdlc-chip is-you">Ty</span> wybierasz pytania i weryfikujesz obserwacje'} input="Rejestr założeń, kod, działająca aplikacja z danymi syntetycznymi" output="<code>docs/questions.md</code> (3–5 uszeregowanych pytań), obserwacje z dowodami" />
 
 <span id="questions" class="stage-anchor"></span>
 
@@ -56,7 +56,7 @@ Dobre pytanie jest **otwarte, neutralne i konkretne**. Nie podsuwa odpowiedzi (�
 />
 
 :::note[Synteza wywiadów z pomocą agenta]
-Po wywiadach agent w kilka minut pogrupuje twoje notatki w tematy. Wymagaj, żeby **każdy temat był poparty cytatem**, i sprawdź, czy każdy cytat istnieje i mówi to, co twierdzi temat. Notatki z wywiadów to dane osobowe, często dane o zdrowiu: używaj zanonimizowanych notatek, nie wrzucaj ich do konsumenckich narzędzi AI, a na tym kursie korzystaj wyłącznie z materiałów syntetycznych.
+Po wywiadach agent w kilka minut pogrupuje twoje notatki w główne wątki. Wymagaj, żeby **każdy wniosek był poparty cytatem**, i sprawdź, czy dany cytat naprawdę istnieje oraz czy potwierdza przypisany mu temat. Notatki z wywiadów to dane osobowe, a często także dane o zdrowiu – korzystaj z notatek zanonimizowanych, nie wrzucaj ich do konsumenckich narzędzi AI, a na tym kursie pracuj wyłącznie na materiałach syntetycznych.
 :::
 
 <span id="meeting" class="stage-anchor"></span>
@@ -101,7 +101,7 @@ Prototyp, który przejęliście, jest pełen niespodzianek. Opisz, co **robi**, 
 - **Interpretacja**: co to może znaczyć. Oznacz niepewne fragmenty.
 - **Implikacja**: dlaczego klienta powinno to obchodzić.
 
-Nie zaczynaj od „znajdź buga”. Słowo *bug* pasuje tylko wtedy, gdy oczekiwane zachowanie zostało uzgodnione, a aplikacja zachowuje się inaczej. Agent świetnie radzi sobie z szukaniem, ale zanim jego znalezisko trafi do raportu, sam je odtwarzasz.
+Nie zaczynaj od prośby „znajdź buga”. Słowo *bug* pasuje dopiero wtedy, gdy oczekiwane zachowanie zostało uzgodnione, a aplikacja działa inaczej. Agent świetnie radzi sobie z przeszukiwaniem kodu, ale zanim jego ustalenia trafią do raportu, samodzielnie je zweryfikuj i odtwórz w aplikacji.
 
 <Sorter
 	title="Obserwacja, interpretacja czy implikacja?"
@@ -140,7 +140,7 @@ Nie zaczynaj od „znajdź buga”. Słowo *bug* pasuje tylko wtedy, gdy oczekiw
 <AtWork>Dobre pytania na etapie discovery oszczędzają tygodnie budowania nie tego, co trzeba. To jedna z umiejętności, za które zatrudnia się seniorów.</AtWork>
 
 :::tip[Zrób to w swoim projekcie]
-Uruchom `/ba-questions` i zostaw tylko pytania, które przechodzą test „jeśli A → X, jeśli B → Y” – najwyżej pięć. Potem wybierz główny problem swojego klienta i uruchom na nim `/ba-app-observation`. Zanim cokolwiek trafi do twojego dossier, samodzielnie odtwórz dowody agenta.
+Uruchom `/ba-questions` i zostaw tylko te pytania, które przechodzą test „jeśli A → X, jeśli B → Y” – najwyżej pięć. Potem wybierz główny problem swojego klienta i uruchom na nim `/ba-app-observation`. Zanim cokolwiek trafi do twojego dossier, samodzielnie zweryfikuj ustalenia agenta i powtórz jego kroki.
 :::
 
 <Done />

@@ -10,7 +10,7 @@ import Tldr from '../../../../components/Tldr.astro';
 import AtWork from '../../../../components/AtWork.astro';
 import Done from '../../../../components/Done.astro';
 
-<Tldr minutes={4} items={["Każdy zapis wskazuje na poprzedni.", "Trailery, pull request, ADR: nawet po miesiącach odpowiesz na „dlaczego?”.", "Zgub jedno ogniwo, a stracisz powód, nie kod."]} />
+<Tldr minutes={4} items={["Każdy zapis wskazuje na poprzedni etap.", "Trailery, pull request i ADR pozwalają nawet po miesiącach odpowiedzieć na pytanie „dlaczego?”.", "Gdy zginie jedno ogniwo, kod zostaje, ale znika uzasadnienie decyzji."]} />
 
 Na [mapie](../overview/) pasek audytowalności biegnie wzdłuż wszystkich etapów. Każdy etap zostawia **zapis**, który wskazuje na poprzedni, więc z dowolnej linii zmergowanego kodu możesz cofnąć się aż do celu – i do decyzji, która go uzasadniła. Włącz na mapie **Ślad audytowy** i kliknij etap, żeby zobaczyć jego zapis.
 
@@ -30,9 +30,9 @@ Dlaczego to ważne:
 
 - **Po miesiącach** odpowiedź na „dlaczego?” jest w zapisach, a nie w czyjejś pamięci.
 - **Agenci.** Następna sesja agenta planuje na podstawie tych samych zapisów (rozdział 3). Zerwany ślad dla ludzi to zerwany kontekst dla agentów.
-- **Oprogramowanie regulowane.** Normy dla oprogramowania wyrobów medycznych, takie jak IEC 62304, wymagają, żeby każde wymaganie dało się powiązać z projektem, testami i środkami kontroli ryzyka oraz żeby każdy zewnętrzny komponent (SOUP) był zarejestrowany. Przy intended purpose, który podał klient, Mood Tracker nie jest wyrobem medycznym. Inaczej sformułowane przeznaczenie mogłoby to zmienić (zob. [rozwój produktu](../../product/purpose/)). Aplikacja i tak przetwarza dane o zdrowiu, więc ten nawyk niewiele kosztuje.
+- **Oprogramowanie regulowane.** Normy dla oprogramowania wyrobów medycznych, takie jak IEC 62304, wymagają, żeby każde wymaganie dało się powiązać z projektem, testami i środkami sterowania ryzykiem oraz żeby każdy zewnętrzny komponent (SOUP) był zarejestrowany. Przy intended purpose, który podał klient, Mood Tracker nie jest wyrobem medycznym. Inaczej sformułowane przeznaczenie mogłoby to zmienić (zob. [rozwój produktu](../../product/purpose/)). Aplikacja i tak przetwarza dane o zdrowiu, więc ten nawyk niewiele kosztuje.
 - **Dwa różne pytania regulacyjne.** To, *czy aplikacja jest wyrobem medycznym*, zależy od jej intended purpose (unijne rozporządzenie w sprawie wyrobów medycznych, MDR). *Czy aplikacja zawiera AI?* to osobne pytanie, na gruncie unijnego AI Act. To, że budujesz aplikację z pomocą agenta, nie robi z niej systemu AI. Stałaby się nim dopiero dzięki funkcji AI w samej aplikacji, np. chatbotowi albo modelowi predykcyjnemu.
-- **Praca z pomocą AI.** Trailery, pull request i log agenta twojej pary zapisują, jaki agent i jaki model brały udział, ile to kosztowało i kto zrobił review. Na W6 podsumujecie to dla całego semestru.
+- **Praca z pomocą AI.** Trailery, pull request i log agenta twojej pary zapisują, z jakiego agenta i modelu korzystano, ile to kosztowało i kto zrobił review. Na W6 podsumujecie to dla całego semestru.
 
 ```bash title="Śledzenie zmian w Gicie"
 git log --oneline --grep="GOAL-1"                        # every commit for the goal
@@ -76,7 +76,7 @@ git blame lib/config.dart                                # which commit wrote ea
 	explain="Działa to tylko dlatego, że każdy commit ma trailer <code>Refs: GOAL-1</code>. Bez niego commity nadal istnieją, ale nic nie łączy ich z celem."
 />
 
-<AtWork>W medtechu śledzalność nie jest opcjonalna: audytorzy o nią pytają. Jeśli choć raz zrobisz to w prawdziwym projekcie, masz realną przewagę.</AtWork>
+<AtWork>W medtechu identyfikowalność (traceability) nie jest opcjonalna – audytorzy o nią pytają. Jeśli choć raz zadbasz o nią w prawdziwym projekcie, zyskujesz realną przewagę.</AtWork>
 
 :::tip[Zrób to w swoim projekcie]
 Wybierz jedną linię kodu, którą twoja para zmieniła w tym tygodniu, i prześledź jej historię wstecz: `git blame` → pull request → plan → ADR → cel. Tam, gdzie ślad się urywa, dodaj brakujący zapis od razu, póki jeszcze pamiętasz powód.

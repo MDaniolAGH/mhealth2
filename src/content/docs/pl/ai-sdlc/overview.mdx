@@ -10,7 +10,7 @@ import Tldr from '../../../../components/Tldr.astro';
 import AtWork from '../../../../components/AtWork.astro';
 import Done from '../../../../components/Done.astro';
 
-<Tldr minutes={5} items={["Agent szybko pisze kod. Ludzie decydują, sprawdzają i tłumaczą.", "Dziesięć etapów, a każdy zostawia ślad, który można pokazać.", "Wypróbuj mapę: przeprowadź jedną funkcję od pomysłu do merge'a."]} />
+<Tldr minutes={5} items={["Agent szybko pisze kod, ale to ludzie decydują, weryfikują i potrafią obronić rozwiązanie.", "Proces ma dziesięć etapów, a każdy zostawia po sobie ślad do wglądu.", "Wypróbuj mapę i przeprowadź jedną funkcję od pomysłu aż do merge'a."]} />
 
 Agent kodujący napisze ekran we Flutterze w kilka minut. Ale ktoś i tak musi:
 
@@ -45,7 +45,7 @@ Ten przewodnik śledzi **jedną funkcję** – ekran About w Mood Trackerze – 
 
 Praca płynie z góry na dół. Kolor etapu pokazuje, kto wykonuje pracę. Etap, który zajmuje dwa tory, jest wspólny. Po lewej jest **wiedza o projekcie**: dokumenty, które agent czyta, zanim zacznie planować, i które aktualizuje się na etapie dokumentacji.
 
-**Wypróbuj.** Kliknij **Przejdź krok po kroku**, żeby przeprowadzić ekran About przez każdy etap, łącznie z checkiem, który nie przechodzi. W **Pokaż** możesz dodać pętle zwrotne, przepływy wiedzy albo ślad audytowy. Kliknij etap albo dokument w wiedzy o projekcie. Strzałkami na klawiaturze przechodzisz kolejne kroki.
+**Wypróbuj.** Kliknij **Przejdź krok po kroku**, żeby przeprowadzić ekran About przez każdy etap, łącznie ze sprawdzeniem, które nie przechodzi. W **Pokaż** możesz włączyć pętle sprzężenia zwrotnego, przepływy wiedzy albo ślad audytowy. Kliknij wybrany etap albo dokument w wiedzy o projekcie, a strzałkami na klawiaturze przechodź przez kolejne kroki.
 
 <PipelineMap />
 
@@ -57,7 +57,7 @@ Ekran About to neutralne zadanie z demo na W3. Klientem jest fikcyjna klinika re
 - **`docs/spec-about.md`**: kryteria akceptacji **AC-1…AC-6** (etap 3).
 - **`docs/product.md`**: karta produktu z intended purpose i kontaktem.
 - **`docs/client-log.md`**: co klient naprawdę powiedział, z datami.
-- **ADR-0002, ADR-0003**: zapisy decyzji o ustawieniach builda i wersji aplikacji.
+- **ADR-0002, ADR-0003**: zapisy decyzji o ustawieniach buildu i wersji aplikacji.
 - **PR #12**: pull request ze zmianą.
 
 Wszystkie zostały **napisane na potrzeby tego przewodnika**. To nie jest zapis prawdziwej sesji z agentem. Liczby i hash commita są zmyślone, a wyniki narzędzi są wyraźnie oznaczone jako przykładowe.

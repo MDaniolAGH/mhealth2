@@ -12,11 +12,11 @@ import Tldr from '../../../../components/Tldr.astro';
 import AtWork from '../../../../components/AtWork.astro';
 import Done from '../../../../components/Done.astro';
 
-<Tldr minutes={6} items={["Pisanie kodu tanieje. Decyzja, co zbudować – nie.", "Agent pisze szkic, ty sprawdzasz, klient decyduje.", "Prześledź prośbę Anny na mapie."]} />
+<Tldr minutes={6} items={["Pisanie kodu jest coraz tańsze, ale decyzja o tym, co zbudować – już nie.", "Agent przygotowuje szkic, ty go weryfikujesz, a decyzję podejmuje klient.", "Prześledź prośbę Anny krok po kroku na interaktywnej mapie."]} />
 
-Agent w kilka minut napisze gładką analizę, dwadzieścia user stories i tabelę kosztów – i równie gładko napisze je wtedy, gdy są błędne. Dlatego najcenniejsza staje się osoba, która potrafi odróżnić jedno od drugiego.
+Agent potrafi w kilka minut napisać zgrabną analizę, dwadzieścia user stories i tabelę kosztów – i równie przekonująco napisze je wtedy, gdy są błędne. Dlatego coraz większą wartość ma osoba, która umie odróżnić sensowną propozycję od wiarygodnie brzmiącego domysłu.
 
-Ta część to biznesowa strona AI SDLC: wszystko, co dzieje się **przed** etapem 1, od wiadomości klienta do prośby, która staje się issue #7.
+Ta część opisuje biznesową stronę AI SDLC: wszystko, co dzieje się **przed** etapem 1, od pierwszej wiadomości klienta aż po doprecyzowaną prośbę, która trafia do repozytorium jako issue #7.
 
 ## Poznaj bohaterów
 
@@ -33,8 +33,8 @@ Ta sama historia ciągnie się przez wszystkie strony.
 <Scene
 	title="Poniedziałek, 9:12: przychodzi e-mail"
 	messages={[
-		{ who: 'client', name: 'Anna', text: 'Cześć! Uczestnicy ciągle pytają, którą wersję aplikacji mają, a nasza komisja bioetyczna chce, żeby aplikacja mówiła, do czego służy. Dałoby się dodać stronę About? 🙏' },
-		{ who: 'you', name: 'Ty', text: 'Dzięki, Anno! Zanim cokolwiek zbudujemy, możemy pogadać o tym, co właściwie trzeba zdecydować? Jutro o 10?' },
+		{ who: 'client', name: 'Anna', text: 'Cześć! Uczestnicy ciągle pytają, którą wersję aplikacji mają, a nasza komisja bioetyczna chce, żeby aplikacja jasno informowała, do czego służy. Dałoby się dodać stronę About? 🙏' },
+		{ who: 'you', name: 'Ty', text: 'Dzięki, Aniu! Zanim cokolwiek zbudujemy, możemy pogadać o tym, jaką decyzję właściwie trzeba podjąć? Jutro o 10?' },
 		{ who: 'agent', name: 'Copilot', text: 'Mogę od razu dodać ekran About z <code>package_info_plus</code>. Zaczynam?' },
 		{ who: 'you', name: 'Ty', text: 'Jeszcze nie. Najpierw ustalmy, czego Anna naprawdę potrzebuje.' },
 	]}
@@ -56,9 +56,9 @@ Ta ostatnia wypowiedź streszcza w jednym zdaniu całą tę część.
 
 ## Mapa
 
-Trzy tory: **klient**, **ty**, **agent**. Po lewej **dowody**, na których może się opierać twoja rekomendacja. Z boku pasek **śledzalności**: każdy etap zostawia dokument, który wskazuje swoje źródła.
+Trzy tory: **klient**, **ty**, **agent**. Po lewej **dowody**, na których może się opierać twoja rekomendacja. Z boku pasek **identyfikowalności**: każdy etap zostawia dokument, który wskazuje swoje źródła.
 
-**Spróbuj.** Kliknij **Przejdź krok po kroku**, żeby prześledzić prośbę Anny od e-maila do decyzji – łącznie z momentem, w którym żadna opcja nie pasuje. Przyciskiem **Pokaż** dodasz pętle zwrotne, przepływy dowodów albo ślad w dokumentach. Kliknij etap albo któryś z dowodów. Strzałkami na klawiaturze przechodzisz przez kolejne kroki.
+**Spróbuj.** Kliknij **Przejdź krok po kroku**, żeby prześledzić prośbę Anny od e-maila do decyzji – łącznie z momentem, w którym żadna opcja nie pasuje. Przyciskiem **Pokaż** dodasz pętle sprzężenia zwrotnego, przepływy dowodów albo ślad w dokumentach. Kliknij etap albo któryś z dowodów. Strzałkami na klawiaturze przechodzisz przez kolejne kroki.
 
 <ProductMap />
 
@@ -85,10 +85,10 @@ Nie ma jednej dobrej odpowiedzi, ale większość osób nie docenia kategorii **
 		{ text: 'Naszkicować dwadzieścia możliwych pytań do Anny', bin: 'agent', why: 'Szkicowanie jest tanie, a agenci dobrze radzą sobie z szerokim przeglądem. Wybieranie tanie nie jest – to następne zadanie.' },
 		{ text: 'Wybrać trzy pytania, które naprawdę zadasz Annie', bin: 'you', why: 'Czas klienta jest cenny. Tylko ty wiesz, które odpowiedzi zmieniłyby twoją rekomendację.' },
 		{ text: 'Powiedzieć, czy komisja bioetyczna wymaga podania celu w samej aplikacji, czy wystarczy formularz zgody', bin: 'client', why: 'To fakt ze świata klienta. Agent może tu tylko zgadywać, a zgadywanie w tym miejscu zmienia całą rekomendację.' },
-		{ text: 'Znaleźć miejsce, w którym aplikacja ustawia numer wersji – z plikiem i linią', bin: 'agent', why: 'Dobre zadanie dla agenta: przeszukać kod i podać <code>file:line</code>. Zanim się na tym oprzesz, i tak musisz to odtworzyć.' },
-		{ text: 'Napisać zdanie, które mówi, do czego służy aplikacja', bin: 'client', why: 'Intended purpose to deklaracja klienta, która ma konsekwencje regulacyjne. Agentowi nigdy nie wolno jej pisać; ty możesz przygotować warianty, z których klient wybierze.' },
-		{ text: 'Zdecydować, kto odpowiada na pytania uczestników po zakończeniu badania', bin: 'nobody', why: 'Nikt jeszcze za to nie odpowiada. Zapisz to jako pytanie do Anny; nie pozwól nikomu – ani człowiekowi, ani agentowi – wpisać tu odpowiedzi.' },
-		{ text: 'Sprawdzić, czy każda user story wskazuje linijkę w dzienniku klienta', bin: 'you', why: 'Agent może wypisać źródła, ale sprawdzenie, czy istnieją i mówią to, co twierdzi story, to twoja robota.' },
+		{ text: 'Znaleźć miejsce, w którym aplikacja ustawia numer wersji – z plikiem i linią', bin: 'agent', why: 'Dobre zadanie dla agenta: przeszukać kod i podać <code>file:line</code>. Zanim się jednak na tym oprzesz, musisz samodzielnie to sprawdzić.' },
+		{ text: 'Napisać zdanie, które mówi, do czego służy aplikacja', bin: 'client', why: 'Intended purpose to deklaracja klienta, która ma konsekwencje regulacyjne. Agentowi nigdy nie wolno jej pisać – ty możesz przygotować warianty, z których klient wybierze.' },
+		{ text: 'Zdecydować, kto odpowiada na pytania uczestników po zakończeniu badania', bin: 'nobody', why: 'Nikt jeszcze za to nie odpowiada. Zapisz to jako pytanie do Anny i nie pozwól nikomu – ani człowiekowi, ani agentowi – wpisać tu odpowiedzi za klienta.' },
+		{ text: 'Sprawdzić, czy każda user story wskazuje linijkę w dzienniku klienta', bin: 'you', why: 'Agent może wypisać źródła, ale sprawdzenie, czy one istnieją i rzeczywiście potwierdzają treść story, należy do ciebie.' },
 		{ text: 'Nadać stories priorytety: Must, Should, Could albo Won\'t', bin: 'client', why: 'Priorytet to decyzja klienta. Ty możesz zaproponować kolejność i wyjaśnić kompromisy.' },
 	]}
 />
@@ -100,7 +100,7 @@ Niczego nie oddajesz co tydzień. To, co ćwiczysz na kolejnych zajęciach, traf
 | Kiedy | Etap produktu | Co robisz |
 |---|---|---|
 | **W2** | Zrozum i wybierz: prototyp, który przejęliście | due diligence w trzech wymiarach (techniczny, regulacyjny, biznesowy); propozycja wartości; opcje, w tym nierobienie niczego; estymacje trzypunktowe |
-| **W3** | Od intended purpose do wymagań | intended purpose i jego koszt; wymagania i priorytety; prototyp do wyrzucenia, żeby przetestować potrzebę |
+| **W3** | Od intended purpose do wymagań | intended purpose i jego koszt; wymagania i priorytety; prototyp jednorazowy, żeby przetestować potrzebę |
 | **W4** | Budowanie i sprawdzanie | ograniczony wkład inżynierski: zmiana, dowody, koszt |
 | **W5** | Przekazanie projektu i droga na rynek | regulacje, jeśli to wyrób medyczny, i zawsze ochrona danych; koszty działania i utrzymania |
 | **W6** | Business case | całkowity koszt posiadania (TCO), pilotaż z kryteriami sukcesu uzgodnionymi z góry; „nie” jako pełnoprawny wynik |

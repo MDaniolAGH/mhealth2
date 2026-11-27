@@ -12,9 +12,9 @@ import Tldr from '../../../../components/Tldr.astro';
 import AtWork from '../../../../components/AtWork.astro';
 import Done from '../../../../components/Done.astro';
 
-<Tldr minutes={7} items={["Nazwij decyzję, zanim pojawi się rozwiązanie.", "Fakt = źródło, które sprawdzisz na własne oczy. Wszystko inne to założenie.", "Syntetyczni użytkownicy to hipotezy, nie dowody."]} />
+<Tldr minutes={7} items={["Nazwij decyzję klienta, zanim pojawi się jakiekolwiek rozwiązanie.", "Fakt to informacja ze źródłem, które możesz sprawdzić na własne oczy – wszystko inne to założenie.", "Syntetyczni użytkownicy dostarczają hipotez, a nie dowodów."]} />
 
-<StageFacts tone="you-agent" who={'<span class="sdlc-chip is-agent">Agent</span> szkicuje · <span class="sdlc-chip is-you">Ty</span> sprawdzasz · <span class="sdlc-chip is-client">klient</span> potwierdza'} input="Brief, <code>docs/client-log.md</code>" output="<code>docs/decision.md</code>, <code>docs/assumptions.md</code>, tabela interesariuszy" />
+<StageFacts tone="you-agent" who={'<span class="sdlc-chip is-agent">Agent</span> szkicuje · <span class="sdlc-chip is-you">Ty</span> sprawdzasz · <span class="sdlc-chip is-client">Klient</span> potwierdza'} input="Brief, <code>docs/client-log.md</code>" output="<code>docs/decision.md</code>, <code>docs/assumptions.md</code>, tabela interesariuszy" />
 
 <span id="decision" class="stage-anchor"></span>
 
@@ -59,11 +59,11 @@ Bez nazw technologii i z co najmniej jedną opcją, która nie jest oprogramowan
 		{ key: 'solution', label: 'Rozwiązanie', tone: 'neutral' },
 	]}
 	items={[
-		{ text: 'Zbudować ekran About w Mood Trackerze', bin: 'solution', why: 'Mówi, co zbudować. Może to i dobra odpowiedź, ale to nie jest pytanie.' },
-		{ text: 'Zdecydować, jak uczestnicy dowiedzą się, do czego służy aplikacja i z kim się kontaktować', bin: 'decision', why: 'Nazywa to, co musi wybrać klient, i zostawia otwarte opcje – także papier.' },
-		{ text: 'Dodać paczkę <code>package_info_plus</code>, żeby pokazać wersję', bin: 'solution', why: 'Wybór technologii, dwa poziomy poniżej decyzji. Agenci zaczynają właśnie od tego.' },
-		{ text: 'Zdecydować, czy wsparcie potrzebuje wersji serwera, czy tylko wersji aplikacji', bin: 'decision', why: 'Prawdziwy wybór, przed którym stoi klient – i to taki, który zmienia zakres każdej opcji.' },
-		{ text: 'Wydrukować na formularzu zgody kod QR z kontaktem', bin: 'solution', why: 'Konkretne rozwiązanie. Trzymaj je na liście opcji, nie w decyzji.' },
+		{ text: 'Zbudować ekran About w Mood Trackerze', bin: 'solution', why: 'To wskazuje konkretne rozwiązanie. Może i jest trafne, ale wciąż nie odpowiada na pytanie, jaką decyzję musi podjąć klient.' },
+		{ text: 'Zdecydować, jak uczestnicy dowiedzą się, do czego służy aplikacja i z kim się kontaktować', bin: 'decision', why: 'Nazywa wybór, przed którym stoi klient, i zostawia pole na różne warianty – w tym rozwiązanie papierowe.' },
+		{ text: 'Dodać paczkę <code>package_info_plus</code>, żeby pokazać wersję', bin: 'solution', why: 'To wybór technologii, dwa poziomy poniżej decyzji. Agenci bardzo często zaczynają właśnie od tego.' },
+		{ text: 'Zdecydować, czy wsparcie potrzebuje wersji serwera, czy tylko wersji aplikacji', bin: 'decision', why: 'To realny wybór po stronie klienta, który zmienia zakres każdej opcji.' },
+		{ text: 'Wydrukować na formularzu zgody kod QR z kontaktem', bin: 'solution', why: 'To konkretne rozwiązanie – warto je wpisać na listę opcji, a nie do treści samej decyzji.' },
 	]}
 />
 
@@ -107,7 +107,7 @@ Szereguj założenia według **szkody, jaką wyrządzą, jeśli okażą się bł
 	]}
 	items={[
 		{ text: 'Komisja bioetyczna chce, żeby aplikacja podawała swój cel.', bin: 'fact', why: 'Źródło: dziennik klienta, 2026-11-12 – koordynatorka cytuje komisję. Mimo to warto dopytać, <em>gdzie</em> dokładnie cel ma być podany (strona 3).' },
-		{ text: 'Uczestnicy otworzą ekran About, kiedy będą mieli pytanie.', bin: 'assumption', why: 'Brzmi rozsądnie, ale nikt tego nie sprawdził, a wpływ jest duży: jeśli to nieprawda, ekran niczego nie rozwiązuje. Najtańsze sprawdzenie: prototyp do wyrzucenia pokazany trzem–pięciu osobom.' },
+		{ text: 'Uczestnicy otworzą ekran About, kiedy będą mieli pytanie.', bin: 'assumption', why: 'Brzmi rozsądnie, ale nikt tego nie sprawdził, a wpływ jest duży: jeśli to nieprawda, ekran niczego nie rozwiązuje. Najtańsze sprawdzenie: prototyp jednorazowy pokazany trzem–pięciu osobom.' },
 		{ text: 'Kto odpowiada na pytania uczestników?', bin: 'unknown', why: 'Nikt tego nie powiedział. Zapisz to jako pytanie do klienta, nie jako odpowiedź.' },
 		{ text: 'Persona AI, „Anna, 67 lat”, mówi, że potrzebuje większej czcionki.', bin: 'assumption', why: 'Syntetyczny użytkownik to hipoteza, a nie dane. Odzwierciedla dane treningowe modelu i twój prompt. Sprawdź to na prawdziwych ludziach; nigdy nie wpisuj tego do dziennika klienta.' },
 		{ text: 'Aplikacja nie ma dziś ekranu About.', bin: 'fact', why: 'Dowód: w <code>lib/screens/</code> jest sześć ekranów i żaden z nich nie jest ekranem About; pasek aplikacji na ekranie głównym ma jeden przycisk (<code>home_screen.dart</code>, linie 30–39).' },

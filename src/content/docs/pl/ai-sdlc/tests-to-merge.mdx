@@ -1,6 +1,6 @@
 ---
 title: "Etapy 7–10: od testów do merge'a"
-description: 'Przykład, część trzecia: testy względem kryteriów, dokumentacja, pull request i review człowieka.'
+description: 'Przykład, część trzecia: testy sprawdzające kryteria, dokumentacja, pull request i review człowieka.'
 ---
 
 import StageFacts from '../../../../components/StageFacts.astro';
@@ -69,7 +69,7 @@ testWidgets('AC-4: no answer within 5 s shows "Server: unavailable"',
 
 <Predict id="same-mistake" question="Agent napisał i ekran About, i jego testy, a wszystko przechodzi. Co nadal może być nie tak?">
 
-Agent może przyjąć to samo błędne założenie w kodzie i w teście. Jeśli uwierzył w zdanie o przeznaczeniu aplikacji, które sam wymyślił, test sprawdza właśnie to zdanie i przechodzi. Jeśli uznał, że „unavailable” ma się pojawić po 30 s, test czeka 30 s. Zielone testy pokazują, że kod i testy zgadzają się ze sobą, a nie to, że którekolwiek z nich zgadza się z twoimi kryteriami.
+Agent może przyjąć to samo błędne założenie w kodzie i w teście. Jeśli uwierzył w zdanie o przeznaczeniu aplikacji, które sam wymyślił, test sprawdza właśnie to zdanie i przechodzi. Jeśli uznał, że „unavailable” ma się pojawić po 30 s, test będzie czekał 30 s. Zielone testy dowodzą tylko tego, że kod i testy są ze sobą zgodne – a nie tego, że aplikacja spełnia twoje kryteria.
 
 </Predict>
 
@@ -90,7 +90,7 @@ Ten etap zamyka pętlę, dzięki której następny plan będzie dobry. Wszystko,
 | Nowy ekran, serwis i provider | `ARCHITECTURE.md`: dopisz je do warstw |
 | W planie ustalono, że „wersja pochodzi z buildu, a nie z pakietu” | `docs/adr/0003-app-version-from-build.md` (ADR) |
 | Folder `lib/repositories/` był wymieniony, ale nie istnieje | `ARCHITECTURE.md`: usuń sprzeczność, którą znalazł plan |
-| Nie sprawdzono na iOS; buildy debug pokazują „dev” | `NOTES.md`: wpis z datą |
+| Nie sprawdzono na iOS; buildy debugowe pokazują „dev” | `NOTES.md`: wpis z datą |
 | Reguła „ekrany nigdy nie importują `http`” jest teraz sprawdzana testem | `AGENTS.md`: reguła przechodzi z „not checked” do „checked by `test/architecture_test.dart`” |
 | Klient jeszcze nie podał kontaktu | twoja lista pytań do klienta; `docs/client-log.md`, gdy odpowie |
 
@@ -170,7 +170,7 @@ Reviewer sprawdza pull request według checklisty i zostawia ślad: komentarze, 
 		'Żadnych sekretów ani prawdziwych danych osobowych czy zdrowotnych; żadnego nowego pakietu bez wpisu w rejestrze SOUP i zgody',
 		'Żaden test nie został zmieniony ani usunięty, żeby zmiana przeszła (<code>git diff -- test/</code>)',
 		'Każdy nowy pakiet istnieje, jest tym, o który chodziło, i jest utrzymywany: agenci czasem wymyślają nazwy pakietów, a atakujący je rejestrują',
-		'Żadnego martwego kodu, zduplikowanych helperów ani „ulepszeń” spoza planu',
+		'Żadnego martwego kodu, zduplikowanych funkcji pomocniczych ani „ulepszeń” spoza planu',
 		'Umiesz wyjaśnić każdą linię, jeśli ktoś zapyta',
 	]}
 />

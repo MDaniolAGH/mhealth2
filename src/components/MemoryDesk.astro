@@ -71,6 +71,7 @@ const copy = {
 		q: 'Question',
 		cap: 'context used: ≈{u}k of {c}k tokens',
 		capNote: 'A tiny window, to make the point. Real ones hold 100k tokens or more, and a whole repository or a long chat still fills them.',
+		dec: '.',
 		seen: 'In training data', recalls: 'What the weights recall', illus: 'Illustrative probabilities.',
 		freq: { often: 'very often, always the same', mixed: 'often, in many conflicting versions', never: 'never: your files are private' },
 		overridden: '📄 The answer is copied from the desk. The vague memory is not needed.',
@@ -101,7 +102,7 @@ const copy = {
 	},
 	pl: {
 		kicker: 'Biurko pamięci',
-		weights: 'Wagi: mglista pamięć', weightsSub: 'skompresowane z treningu, zamrożone w dniu odcięcia wiedzy',
+		weights: 'Wagi: mglista pamięć', weightsSub: 'skompresowane z treningu, zamrożone według daty granicznej danych (knowledge cutoff)',
 		desk: 'Context window: biurko', deskSub: 'dokładny i aktualny tekst, ale mało miejsca',
 		empty: 'Biurko jest puste: model ma tylko twoje pytanie i mglistą pamięć.',
 		shelf: 'Połóż na biurku:', answer: 'Odpowiedź', from: 'z',
@@ -109,15 +110,16 @@ const copy = {
 		used: 'Użyte', remove: 'Zdejmij z biurka',
 		dropped: 'Spadło z biurka, bo kontekst był pełny: {d}.',
 		q: 'Pytanie',
-		cap: 'zajęty kontekst: ≈{u}k z {c}k tokenów',
-		capNote: 'Celowo malutkie okno. Prawdziwe mieszczą 100k tokenów i więcej, a i tak zapełnia je całe repozytorium albo długi czat.',
+		cap: 'zajęty kontekst: ≈{u} tys. z {c} tys. tokenów',
+		capNote: 'Celowo malutkie okno. Prawdziwe mieszczą 100 tys. tokenów i więcej, ale całe repozytorium albo długi czat i tak potrafią je zapełnić.',
+		dec: ',',
 		seen: 'W danych treningowych', recalls: 'Co pamiętają wagi', illus: 'Przykładowe prawdopodobieństwa.',
 		freq: { often: 'bardzo często, zawsze to samo', mixed: 'często, w wielu sprzecznych wersjach', never: 'nigdy: twoje pliki są prywatne' },
 		overridden: '📄 Odpowiedź pochodzi wprost z biurka. Mglista pamięć nie jest potrzebna.',
 		recall: [
 			{ freq: 'often', note: 'Tysiące tutoriali mówią to samo, więc pamięć jest wyraźna i trafna.', cands: [['zmienny stan + setState()', 0.86, 1], ['widget, który się nie zmienia', 0.07, 0], ['provider z Riverpoda', 0.04, 0], ['rodzaj trasy (route)', 0.03, 0]] },
 			{ freq: 'mixed', note: 'Każda kiedykolwiek wydana wersja gdzieś się pojawia, a starych tutoriali jest więcej niż nowych. Wygrywa najczęstsza, a nie ta z twojego projektu.', cands: [['http 0.13.x', 0.38, 0], ['http 1.1.x', 0.22, 0], ['http 1.2.x', 0.18, 1], ['http 0.12.x', 0.12, 0], ['http 1.0.x', 0.10, 0]] },
-			{ freq: 'never', note: 'Waszego zapisu decyzji nigdy nie było w danych treningowych. Wagi pamiętają tylko ogólne powody, dla których ludzie rezygnują z pakietów, więc model wybiera jeden z nich.', cands: [['jest przestarzały', 0.29, 0], ['problemy z bezpieczeństwem', 0.24, 0], ['zwiększa rozmiar aplikacji', 0.19, 0], ['nie działa w wersji web', 0.15, 0], ['problemy z licencją', 0.13, 0]] },
+			{ freq: 'never', note: 'Twojego zapisu decyzji nigdy nie było w danych treningowych. Wagi pamiętają tylko ogólne powody, dla których ludzie rezygnują z pakietów, więc model wybiera jeden z nich.', cands: [['jest przestarzały', 0.29, 0], ['problemy z bezpieczeństwem', 0.24, 0], ['zwiększa rozmiar aplikacji', 0.19, 0], ['nie działa w wersji web', 0.15, 0], ['problemy z licencją', 0.13, 0]] },
 		],
 		docs: [
 			{ key: 'pubspec', name: 'pubspec.yaml', kind: 'yaml', size: 0.3, start: 10, lines: pubspec, more: '(linie 1–9 i 21–33 pominięte)' },
@@ -131,10 +133,10 @@ const copy = {
 				weights: { text: 'To widget, którego stan może się zmieniać: stan żyje w osobnym obiekcie State, a wywołanie setState() przebudowuje widget.', grade: 'good', tag: 'Ogólna, dobrze znana wiedza: tu mglista pamięć wystarczy.' },
 				context: { text: 'Widget, który ma zmienny stan; wywołujesz setState, żeby poinformować framework, że stan się zmienił.', grade: 'good', tag: 'Ta sama odpowiedź, teraz ze źródłem, które możesz otworzyć.' } },
 			{ key: 'q2', text: 'Której wersji pakietu http używa Mood Tracker?', needs: 'pubspec', hit: [19],
-				weights: { text: 'Mood Tracker najpewniej używa http 0.13.x, powszechnie używanej wersji w aplikacjach Fluttera.', grade: 'vague', tag: 'Wiarygodnie brzmiący strzał na podstawie starych danych treningowych. Pewny siebie i błędny.' },
+				weights: { text: 'Mood Tracker najpewniej używa http 0.13.x – wersji powszechnie spotykanej w aplikacjach Fluttera.', grade: 'vague', tag: 'Wiarygodnie brzmiący strzał na podstawie starych danych treningowych. Pewny siebie i błędny.' },
 				context: { text: 'http: ^1.2.2', grade: 'good', tag: 'Odczytane z pliku, z podaniem pliku i linii.' } },
 			{ key: 'q3', text: 'Dlaczego Mood Tracker nie używa package_info_plus?', needs: 'adr', hit: [5, 6, 7, 10, 11],
-				weights: { text: 'Bo package_info_plus jest przestarzały i ma znane problemy z bezpieczeństwem.', grade: 'invented', tag: 'Zmyślone. Model nigdy nie widział waszej decyzji, więc wymyślił powód, który dobrze brzmi.' },
+				weights: { text: 'Bo package_info_plus jest przestarzały i ma znane problemy z bezpieczeństwem.', grade: 'invented', tag: 'Zmyślone. Model nigdy nie widział twojej decyzji, więc wymyślił powód, który dobrze brzmi.' },
 				context: { text: 'Byłby kolejnym elementem SOUP do zarejestrowania i utrzymywania, a chodzi o jeden napis, więc wersja pochodzi z --dart-define (APP_VERSION).', grade: 'good', tag: 'Prawdziwy powód, z zapisu decyzji.' } },
 		],
 		grades: { good: 'precyzyjna', vague: 'mglista', invented: 'zmyślona' },
@@ -151,7 +153,7 @@ const icon: Record<string, string> = { yaml: '📄', md: '📝', web: '🌐', ch
 	</div>
 	<div class="desk__shelf">
 		<span class="sdlc-legend__hint">{copy.shelf}</span>
-		{copy.docs.map((d) => <button type="button" class="desk__doc" data-key={d.key} aria-pressed="false">{`${icon[d.kind]} ${d.name}`} <small>{`≈${d.size}k`}</small></button>)}
+		{copy.docs.map((d) => <button type="button" class="desk__doc" data-key={d.key} aria-pressed="false">{`${icon[d.kind]} ${d.name}`} <small>{lang === 'pl' ? `≈${String(d.size).replace('.', ',')} tys.` : `≈${d.size}k`}</small></button>)}
 	</div>
 	<div class="desk__grid">
 		<div class="desk__weights">
@@ -207,7 +209,7 @@ const icon: Record<string, string> = { yaml: '📄', md: '📝', web: '🌐', ch
 		let dropped = '';
 		const doc = (k: string) => C.docs.find((d: any) => d.key === k);
 		const used = () => onDesk.reduce((a, k) => a + doc(k).size, 0) + 0.2;
-		const fmt = (n: number) => (Math.round(n * 10) / 10).toString();
+		const fmt = (n: number) => (Math.round(n * 10) / 10).toString().replace('.', C.dec || '.');
 		const render = () => {
 			const Q = C.questions[q];
 			qs.forEach((b, j) => b.setAttribute('aria-selected', j === q ? 'true' : 'false'));

@@ -1,7 +1,7 @@
 ---
 draft: true
 title: '4. Business case i pilotaż'
-description: Całkowity koszt posiadania, koszt na uczestnika na miesiąc, pilotaż z kryteriami sukcesu ustalonymi z góry i decyzja go/no-go, w której „nie” jest realną opcją.
+description: Całkowity koszt posiadania, koszt miesięczny na uczestnika, pilotaż z kryteriami sukcesu ustalonymi z góry i decyzja go/no-go, w której „nie” jest realną opcją.
 ---
 
 import CostCalc from '../../../../components/CostCalc.astro';
@@ -12,11 +12,11 @@ import Tldr from '../../../../components/Tldr.astro';
 import AtWork from '../../../../components/AtWork.astro';
 import Done from '../../../../components/Done.astro';
 
-<Tldr minutes={6} items={["Całkowity koszt = praca jednorazowa + koszty bieżące + czas samego klienta.", "Koszt na uczestnika na miesiąc pozwala porównywać opcje.", "Ustal kryteria sukcesu pilotażu, zanim pilotaż się zacznie. „Nie” to pełnoprawny wynik."]} />
+<Tldr minutes={6} items={["Całkowity koszt = praca jednorazowa + koszty bieżące + czas samego klienta.", "Koszt miesięczny na uczestnika pozwala uczciwie porównywać opcje.", "Ustal kryteria sukcesu pilotażu, zanim pilotaż się zacznie. „Nie” to pełnoprawny wynik."]} />
 
 ## Ile to naprawdę kosztuje?
 
-Zbudowanie aplikacji to widoczna część kosztów. O kosztach bieżących łatwo zapomnieć: hosting, wsparcie, aktualizacje po zmianach w Androidzie i iOS, opłaty w sklepach i czas pracowników klienta. **Całkowity koszt posiadania** (TCO) sumuje je przez cały okres używania, a **koszt na uczestnika na miesiąc** pozwala porównać go z alternatywami z [części 1](../../product/options-and-recommendation/), łącznie z papierem.
+Zbudowanie aplikacji to tylko najbardziej widoczna część wydatków. O kosztach bieżących łatwo zapomnieć – a składają się na nie hosting, wsparcie, aktualizacje po zmianach w Androidzie i iOS, opłaty w sklepach oraz czas pracowników klienta. **Całkowity koszt posiadania** (TCO) sumuje je przez cały okres używania aplikacji, natomiast **koszt miesięczny na uczestnika** pozwala porównać ją z alternatywami z [części 1](../../product/options-and-recommendation/), w tym z rozwiązaniem papierowym.
 
 <Predict id="running" question="Badanie kliniki: 50 uczestników przez pół roku. Jaką część całkowitego kosztu stanowią według ciebie koszty bieżące, ponoszone już po zbudowaniu aplikacji?">
 
@@ -56,7 +56,7 @@ Uzgodnione    Anna (koordynatorka), 2026-11-24
 
 ## Go, zmiana czy no-go
 
-Business case to jedna strona: decyzja, całkowity koszt i koszt na uczestnika na miesiąc, wyniki pilotażu w odniesieniu do kryteriów, ryzyka i alternatywy. **„Nie” to pełnoprawny wynik**: jeśli papier sprawdza się tak samo, a kosztuje mniej, zarekomendowanie papieru to dobra inżynieria, a nie porażka.
+Business case mieści się na jednej stronie: zawiera decyzję, całkowity koszt i koszt miesięczny na uczestnika, wyniki pilotażu w odniesieniu do ustalonych kryteriów, a także ryzyka i alternatywy. **„Nie” to pełnoprawny wynik** – jeśli papier sprawdza się tak samo dobrze, a kosztuje mniej, zarekomendowanie papieru jest przejawem dobrej inżynierii, a nie porażką.
 
 <Quiz
 	question="Pilotaż się kończy: 6 z 10 uczestników znalazło kontakt bez pomocy (kryterium wynosiło 8), nie było incydentów, a telefonów do wsparcia jest dużo mniej. Co raportujesz?"
@@ -73,7 +73,7 @@ Business case to jedna strona: decyzja, całkowity koszt i koszt na uczestnika n
 		'Przesuwanie celu po zobaczeniu wyników odbiera pilotażowi sens.',
 		'Powtarzanie do skutku ukrywa wynik. Zaraportuj go, potem zdecydujcie.',
 	]}
-	explain="Uczciwie zaraportuj wyniki względem kryteriów uzgodnionych z góry, zaproponuj, jak poprawić niespełnione kryterium (na przykład wyraźniej umieszczając kontakt), i zostaw decyzję klientowi. Dzięki temu twój następny pilotaż będzie wiarygodny."
+	explain="Uczciwie zaraportuj wyniki w odniesieniu do kryteriów uzgodnionych z góry, zaproponuj, jak poprawić niespełnione kryterium (na przykład wyraźniej eksponując kontakt), i zostaw decyzję klientowi. Dzięki temu twój następny pilotaż będzie wiarygodny."
 />
 
 <AtWork>Business case z przedziałem, pilotaż z kryteriami ustalonymi z góry i odwaga, żeby zarekomendować „nie” – to właśnie klienci i menedżerowie zapamiętują u programisty.</AtWork>

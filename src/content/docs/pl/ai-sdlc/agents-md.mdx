@@ -11,7 +11,7 @@ import Done from '../../../../components/Done.astro';
 
 <Tldr minutes={4} items={["<code>AGENTS.md</code> = zasady agenta, czytane w każdym zadaniu.", "Pisz krótko i odsyłaj do innych dokumentów.", "Zasada, którą może sprawdzić narzędzie, należy do narzędzia."]} />
 
-`AGENTS.md` to plik Markdown w katalogu głównym repozytorium, napisany dla agentów kodujących, a nie dla ludzi. Wiele agentów czyta go automatycznie na początku każdego zadania, więc jest ich **punktem wejścia** do projektu. Pierwszą wersję w parze napisaliście na W2.
+`AGENTS.md` to plik Markdown w katalogu głównym repozytorium, napisany dla agentów kodujących, a nie dla ludzi. Wielu agentów czyta go automatycznie na początku każdego zadania, więc stanowi ich **punkt wejścia** do projektu. Pierwszą wersję w parze napisaliście na W2.
 
 Które narzędzia go czytają (stan na listopad 2026 r.):
 
@@ -45,7 +45,7 @@ Zasadę można zapisać w trzech miejscach, od najsłabszego do najmocniejszego:
 |---|---|---|
 | **Zdanie** w `AGENTS.md` | „Do not edit files in `test/` to make a test pass.” | Nic. Model zwykle się do niego stosuje. |
 | **Hook**: skrypt, który harness uruchamia przed akcją agenta albo po niej | Skrypt, który blokuje każdą edycję w `test/`, chyba że ją zatwierdzisz | Harness, za każdym razem, cokolwiek zdecyduje model |
-| **Check** w quality gate | Test, który nie przechodzi, gdy ekran importuje `http` | Gate, przy każdej zmianie, niezależnie od autora (etap 6) |
+| **Sprawdzenie** w quality gate | Test, który nie przechodzi, gdy ekran importuje `http` | Quality gate przy każdej zmianie, niezależnie od autora (etap 6) |
 
 Każdą linijkę `AGENTS.md` agent czyta w każdym zadaniu, więc za każdym razem kosztuje ona kontekst. Jeśli zasadę może sprawdzić narzędzie (reguła lintera, formatter, test architektury, `import-linter`), przenieś ją do narzędzia, a w `AGENTS.md` podaj tylko polecenie. `AGENTS.md` Mood Trackera mówi, które zasady są sprawdzane, a które to tylko konwencje. To rozróżnienie podpowiada, gdzie dodać następny test.
 
@@ -69,7 +69,7 @@ Pełny szablon znajdziesz w rozdziale 7.
 	explain="<code>AGENTS.md</code> mówi, <b>jak pracować</b>, i agent czyta go w każdym zadaniu. <code>ARCHITECTURE.md</code> mówi, <b>czym jest system</b>, i agent czyta go wtedy, gdy zadanie tego wymaga. <code>AGENTS.md</code> do niego odsyła."
 />
 
-<AtWork>Wiele repozytoriów open source ma już <code>AGENTS.md</code>. Dodanie takiego pliku, z checkiem dla każdej ważnej zasady, to mały, ale dobrze widoczny wkład w open source.</AtWork>
+<AtWork>Wiele repozytoriów open source ma już plik <code>AGENTS.md</code>. Dodanie go wraz z automatycznym sprawdzeniem dla każdej ważnej zasady to niewielki, ale bardzo dobrze widoczny wkład w projekt open source.</AtWork>
 
 :::tip[Zrób to w swoim projekcie]
 Wybierz jedną zasadę ze swojego `AGENTS.md`, która jest oznaczona jako „convention, not checked” albo którą musisz agentowi ciągle powtarzać. Zamień ją w test albo regułę lintera, uruchom go i przenieś zasadę do grupy „checked by `<test>`”.

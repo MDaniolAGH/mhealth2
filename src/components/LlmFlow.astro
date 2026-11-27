@@ -57,7 +57,7 @@ const pl: typeof en = {
 	play: '▶ Odtwórz', pause: '❚❚ Pauza', reset: '↺ Od nowa', step: 'Krok {n} / {total}',
 	regionH: 'HARNESS · na twoim komputerze', regionHoff: 'APLIKACJA CZATU · bez narzędzi', regionM: 'MODEL · na serwerze dostawcy',
 	ctx: 'Context window', out: 'Co widzisz',
-	n: { you: 'Ty', ctx: 'Kontekst', ctxSub: 'jeden rosnący dokument', runner: 'Wykonawca narzędzi', runnerSub: 'uruchamia to, o co prosi model', tools: 'Terminal', tok: 'Tokenizer', tokSub: 'tekst → ID tokenów', model: 'Transformer', modelSub: 'czyta wszystkie tokeny naraz', sample: 'Losowanie', sampleSub: 'wybiera następny token' },
+	n: { you: 'Ty', ctx: 'Kontekst', ctxSub: 'jeden rosnący dokument', runner: 'Tool runner', runnerSub: 'uruchamia to, o co prosi model', tools: 'Terminal', tok: 'Tokenizer', tokSub: 'tekst → ID tokenów', model: 'Transformer', modelSub: 'czyta wszystkie tokeny naraz', sample: 'Losowanie', sampleSub: 'wybiera następny token' },
 	edge: { loop: '+1 token, od nowa', back: 'tokeny wracają do harnessu' },
 	carry: { q: 'pytanie', text: 'kontekst jako tekst', ids: 'ID tokenów', p: 'prawdopodobieństwa', call: 'wywołanie narzędzia', cmd: '$ flutter test', outp: 'wynik testów', end: '<|im_end|>', ans: 'odpowiedź' },
 	question: 'Czy testy przechodzą?', qIds: '174441 · 1746 · 88 · 24122 · 54474 · 21589 · 30',
@@ -74,7 +74,7 @@ const pl: typeof en = {
 		'<b>Losowanie</b> wybiera jeden token: <code>Ur</code>. To cały wynik jednego przebiegu.',
 		'Token zostaje dopisany na końcu i cały przebieg powtarza się dla następnego. <b>Jeden token na przebieg</b>: <i>Uruchomię testy.</i>',
 		'Teraz model pisze specjalne <b>wywołanie narzędzia</b>, <code>run_command("flutter test")</code>, a tokeny wracają do harnessu. Model niczego nie uruchamia. Pisze tylko tekst, który o to prosi.',
-		'Harness rozpoznaje wywołanie i przekazuje je <b>wykonawcy narzędzi</b>, który sprawdza twoje uprawnienia.',
+		'Harness rozpoznaje wywołanie i przekazuje je do <b>tool runnera</b>, który sprawdza twoje uprawnienia.',
 		'Polecenie wykonuje się <b>na twoim komputerze</b>, w twoim terminalu.',
 		'Wynik wraca <b>do kontekstu</b>: <code>00:05 +33: All tests passed!</code> Prawdziwy dowód, a nie domysł.',
 		'Cały dokument, już z wynikiem, znów trafia do modelu, a ten pisze odpowiedź token po tokenie.',
@@ -134,9 +134,9 @@ const data = { c, on, off };
 	</div>
 
 	<div class="lf__bar">
-		<button type="button" class="sdlc-btn" data-act="prev" aria-label="previous">◀</button>
+		<button type="button" class="sdlc-btn" data-act="prev" aria-label={lang === 'pl' ? 'poprzedni krok' : 'previous'}>◀</button>
 		<button type="button" class="sdlc-btn sdlc-btn--primary lf__play" data-act="play">{c.play}</button>
-		<button type="button" class="sdlc-btn" data-act="next" aria-label="next">▶</button>
+		<button type="button" class="sdlc-btn" data-act="next" aria-label={lang === 'pl' ? 'następny krok' : 'next'}>▶</button>
 		<button type="button" class="sdlc-btn" data-act="reset">{c.reset}</button>
 		<span class="lf__status" aria-live="polite"></span>
 		<span class="lf__dots"></span>

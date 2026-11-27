@@ -78,24 +78,24 @@ Klucze do podpisywania i keystore'y nigdy nie trafiają do repozytorium. Konta d
 />
 
 <Quiz
-	question="W privacy labelu podajesz, że aplikacja „nie zbiera danych o zdrowiu”, bo wpisy o nastroju są przechowywane na twoim własnym serwerze. Czy to poprawne?"
+	question="W sekcji privacy labels podajesz, że aplikacja „nie zbiera danych o zdrowiu”, bo wpisy o nastroju są przechowywane na twoim własnym serwerze. Czy to poprawne?"
 	options={[
 		'Tak: w privacy labels liczy się tylko zbieranie danych przez zewnętrzne firmy',
 		'Tak: dane zostają w klinice, więc nie są zbierane',
-		'Nie: label musi opisywać to, co zbiera aplikacja, łącznie z danymi wysyłanymi na twój własny serwer',
-		'To bez znaczenia: nikt nie sprawdza labeli',
+		'Nie: deklaracja musi opisywać wszystko, co zbiera aplikacja, łącznie z danymi wysyłanymi na twój własny serwer',
+		'To bez znaczenia: nikt nie sprawdza sekcji privacy labels',
 	]}
 	answer={2}
 	why={[
-		'Oba sklepy pytają, co zbiera aplikacja, a nie tylko, co dostają zewnętrzne firmy. Sprawdź definicje w każdym sklepie.',
-		'Wysyłanie danych z telefonu na jakikolwiek serwer to zbieranie danych w rozumieniu labeli.',
+		'Oba sklepy pytają, co zbiera sama aplikacja, a nie tylko, co trafia do firm zewnętrznych. Zawsze sprawdzaj definicje obowiązujące w danym sklepie.',
+		'Wysyłanie danych z telefonu na jakikolwiek serwer jest zbieraniem danych w rozumieniu privacy labels.',
 		'',
-		'Błędny label to naruszenie zasad sklepu i złamana obietnica wobec użytkowników. Traktuj go jak kod: opieraj go na dowodach.',
+		'Błędna deklaracja to naruszenie regulaminu sklepu i złamana obietnica wobec użytkowników. Traktuj ją tak samo rygorystycznie jak kod – opieraj się na dowodach.',
 	]}
-	explain="Privacy labels opisują dane, które zbiera aplikacja, i to, jak są wykorzystywane. Twórz je na podstawie inwentaryzacji danych, tak samo jak dokumentację RODO."
+	explain="Sekcje privacy labels opisują, jakie dane aplikacja zbiera i jak je wykorzystuje. Wypełniaj je na podstawie inwentaryzacji danych, tak samo jak dokumentację RODO."
 />
 
-<AtWork>Wypuszczanie aplikacji do sklepów – z podpisywaniem, review, privacy labels i staged rolloutem – to umiejętność, której wielu programistów uczy się dopiero w pracy. Nawet jeden przeprowadzony release, choćby zamkniętej bety, zasługuje na linijkę w CV.</AtWork>
+<AtWork>Wypuszczanie aplikacji do sklepów – z podpisywaniem buildów, review, sekcją privacy labels i stopniowym wdrażaniem (staged rollout) – to umiejętność, której wielu programistów uczy się dopiero w pracy. Nawet jeden przeprowadzony release, choćby zamkniętej bety, zasługuje na osobny punkt w CV.</AtWork>
 
 :::tip[Zrób to w swoim projekcie]
 Zdecyduj, jak użytkownicy twojego klienta dostaliby aplikację (TestFlight, closed testing, publiczny sklep), i zapisz dlaczego. Naszkicuj privacy labels na podstawie inwentaryzacji danych i przejdź checklistę release'u dla jednego buildu release na prawdziwym telefonie.

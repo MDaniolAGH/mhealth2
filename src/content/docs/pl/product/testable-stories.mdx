@@ -13,7 +13,7 @@ import Done from '../../../../components/Done.astro';
 
 <Tldr minutes={6} items={["Dzięki Given/When/Then story da się sprawdzić.", "Priorytety ustala klient: Must, Should, Could, Won't.", "Dziel według wartości, nie według warstw technicznych."]} />
 
-<StageFacts tone="you-agent" who={'<span class="sdlc-chip is-agent">Agent</span> szkicuje kryteria i przypadki brzegowe · <span class="sdlc-chip is-you">Ty</span> je doprecyzowujesz · <span class="sdlc-chip is-client">klient</span> ustala priorytety i definiuje pojęcia'} input="<code>docs/stories.md</code>" output="Stories z kryteriami Given/When/Then i priorytetem; słownik pojęć" />
+<StageFacts tone="you-agent" who={'<span class="sdlc-chip is-agent">Agent</span> szkicuje kryteria i przypadki brzegowe · <span class="sdlc-chip is-you">Ty</span> je doprecyzowujesz · <span class="sdlc-chip is-client">Klient</span> ustala priorytety i definiuje pojęcia'} input="<code>docs/stories.md</code>" output="Stories z kryteriami Given/When/Then i priorytetem; słownik pojęć" />
 
 ## Given, When, Then
 
@@ -43,7 +43,7 @@ To są AC-4 i AC-5 z [przykładu AI SDLC](../../ai-sdlc/idea-to-plan/#stage-requ
 | **I**ndependent | niezależna: da się ją zbudować bez czekania na inną story | Czy można ją wydać osobno? |
 | **N**egotiable | negocjowalna: to potrzeba, a nie umowa na jedno rozwiązanie | Czy wymienia paczkę, przycisk, dostawcę? |
 | **V**aluable | wartościowa: jest coś warta dla konkretnej osoby | Kto zauważy, że jej brakuje? |
-| **E**stimable | estymowalna: na tyle jasna, że da się ją oszacować | Czy dasz radę podać estymację trzypunktową? |
+| **E**stimable | dająca się oszacować: na tyle jasna, że można podać jej pracochłonność | Czy dasz radę podać estymację trzypunktową? |
 | **S**mall | mała: gotowa i sprawdzona w kilka dni | Czy dałoby się ją podzielić, gdyby trzeba było? |
 | **T**estable | testowalna: test albo uruchomienie rozstrzyga, czy jest spełniona | Czy ma co najmniej jedno Given/When/Then? |
 
@@ -72,7 +72,7 @@ Priorytety **MoSCoW** to decyzja klienta; ty proponujesz i wyjaśniasz kompromis
 <Scene
 	title="Środa, 14:00: szybki telefon w sprawie priorytetów"
 	messages={[
-		{ who: 'you', name: 'Ty', text: 'Anno, jeśli w tym sprincie zdążymy tylko z jednym: cel i kontakt czy wersja?' },
+		{ who: 'you', name: 'Ty', text: 'Aniu, jeśli w tym sprincie zdążymy tylko z jednym: cel i kontakt czy wersja?' },
 		{ who: 'client', name: 'Anna', text: 'Cel i kontakt. Bez nich komisja nie zatwierdzi kolejnej grupy uczestników.' },
 		{ who: 'other', name: 'Tomek', text: 'Potem wersja. Do tego czasu mogę prowadzić ludzi krok po kroku przez ustawienia telefonu.' },
 	]}

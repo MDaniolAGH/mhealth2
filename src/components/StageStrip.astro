@@ -19,7 +19,7 @@ const stages = [
 ];
 ---
 
-<ul class="stage-strip not-content" aria-label="The ten stages">
+<ul class="stage-strip not-content" aria-label={lang === 'pl' ? 'Dziesięć etapów' : 'The ten stages'}>
 	{
 		stages.map(([n, label, path, who], i) => (
 			<li>

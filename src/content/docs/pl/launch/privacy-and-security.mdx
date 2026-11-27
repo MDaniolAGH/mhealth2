@@ -1,7 +1,7 @@
 ---
 draft: true
 title: '2. Dane, ryzyko i bezpieczeństwo'
-description: Dane dotyczące zdrowia w świetle RODO, dokumentacja ryzyka zaczynająca się od szkody, bezpieczeństwo aplikacji mobilnej i API oraz pakiet dowodów, który to wszystko pokazuje.
+description: Dane dotyczące zdrowia w świetle RODO, dokumentacja zarządzania ryzykiem zaczynająca się od szkody, bezpieczeństwo aplikacji mobilnej i API oraz pakiet dowodów, który to wszystko pokazuje.
 ---
 
 import Sorter from '../../../../components/Sorter.astro';
@@ -22,7 +22,7 @@ Nastrój zgłaszany przez samego uczestnika to **dane dotyczące zdrowia**, czyl
 - **Administrator danych** (klinika) decyduje o celach i sposobach przetwarzania danych: jaka jest podstawa prawna, czy potrzebna jest ocena skutków dla ochrony danych (**DPIA**, art. 35) i jak długo dane są przechowywane.
 - **Ty** budujesz to, co sprawia, że zgodność z przepisami jest możliwa – albo niemożliwa. Nie decydujesz o podstawie prawnej, ale dbasz o to, żeby system potrafił zrobić to, co obiecuje administrator.
 
-Zacznij od **inwentaryzacji danych**: dla każdego elementu danych zapisz, gdzie się znajduje, kto ma do niego dostęp, jak długo jest przechowywany i **po co** w ogóle istnieje. Dane są nie tylko w bazie danych, lecz także w pamięci telefonu, cache'ach, logach, kopiach zapasowych, raportach o awariach, fixture'ach testowych i we wszystkim, co wklejasz do narzędzi AI.
+Zacznij od **inwentaryzacji danych**: dla każdego elementu danych zapisz, gdzie się znajduje, kto ma do niego dostęp, jak długo jest przechowywany i **po co** w ogóle istnieje. Pamiętaj, że dane trafiają nie tylko do bazy danych, lecz także do pamięci telefonu, pamięci podręcznej (cache), logów, kopii zapasowych, raportów o awariach, danych testowych (fixtures) i wszystkiego, co wklejasz do narzędzi AI.
 
 <Sorter
 	title="Jakie to dane?"
@@ -54,21 +54,21 @@ Wklejenie danych uczestników do narzędzia AI oznacza wysłanie ich do innej fi
 Zarządzanie ryzykiem w oprogramowaniu medycznym (ISO 14971) zaczyna od pytania, **co złego może spotkać człowieka**, a dopiero potem pyta, co może pójść źle w kodzie. To dobra praktyka w każdej aplikacji zdrowotnej.
 
 - **Zagrożenie**: źródło szkody (pokazana błędna informacja).
-- **Sekwencja zdarzeń → sytuacja zagrożenia**: jak człowiek zostaje narażony.
+- **Sekwencja zdarzeń → sytuacja niebezpieczna**: jak człowiek zostaje narażony.
 - **Szkoda**: uszczerbek na zdrowiu albo, szerzej, na prywatności.
-- **Kontrola ryzyka**, w tej kolejności: najpierw bezpieczniejszy projekt, potem środki ochronne, na końcu informacja. Każdą kontrolę trzeba móc **zweryfikować**.
+- **Sterowanie ryzykiem**, w tej kolejności: najpierw bezpieczniejszy projekt, potem środki ochronne, na końcu informacja dla bezpieczeństwa. Każdy środek sterowania ryzykiem trzeba móc **zweryfikować**.
 
 ```text title="Tabela ryzyka (fragment, ekran About, przykład)"
-# | Zagrożenie             | Sekwencja → sytuacja zagrożenia                 | Szkoda
-1 | Pokazany zły kontakt   | kontakt zgadnięty albo nieaktualny → uczestnik  | opóźniona pomoc
+# | Zagrożenie             | Sekwencja → sytuacja niebezpieczna              | Szkoda
+1 | Pokazany zły kontakt   | kontakt zmyślony albo nieaktualny → uczestnik   | opóźniona pomoc
   |                        | w kryzysie dzwoni pod numer, którego nikt nie   | w kryzysie
   |                        | odbiera                                         | (poważna)
 2 | Cel obiecuje za dużo   | opis w sklepie: „pomaga radzić sobie            | nadmierne zaufanie
   |                        | z depresją” → uczestnik używa aplikacji         | do aplikacji
   |                        | zamiast leczenia                                | (poważna)
 
-Kontrole
-1 | Kontakt tylko z dziennika klienta; do tego czasu „jeszcze niepotwierdzony” (AC-5);
+Środki sterowania ryzykiem
+1 | Kontakt tylko z dziennika klienta; do tego czasu „not yet confirmed” (AC-5);
   | linijka „W nagłym wypadku zadzwoń pod 112” na ekranie         → weryfikacja: test AC-5, review
 2 | Opis w sklepie skopiowany z celu; punkt na checkliście review → weryfikacja: checklista release'u
 ```
@@ -104,21 +104,21 @@ Sprawdzaj API tak, jak zrobiłby to atakujący: wysyłaj zapytania jako dwóch s
 
 ## Pakiet dowodów
 
-Wszystko z części 2 staje się tutaj dowodem: cele, kryteria akceptacji, testy, pull requesty, zapisy decyzji. Dla oprogramowania medycznego IEC 62304 wymaga właśnie takiej **śledzalności**: wymaganie → projekt → kod → test, a dla każdej kontroli ryzyka – test. Wymaga też listy **SOUP**, czyli wszystkich bibliotek zewnętrznych z wersją, powodem użycia i znanymi problemami. **Klasa bezpieczeństwa** oprogramowania (A, B albo C) zależy od najpoważniejszej szkody, do której może się przyczynić awaria oprogramowania, i decyduje o tym, jak rozbudowany musi być proces.
+Wszystko z części 2 staje się tutaj dowodem: cele, kryteria akceptacji, testy, pull requesty, zapisy decyzji. Dla oprogramowania medycznego IEC 62304 wymaga właśnie takiej **identyfikowalności** (*traceability*): wymaganie → projekt → kod → test, a dla każdego środka sterowania ryzykiem – test. Wymaga też listy **SOUP**, czyli wszystkich bibliotek zewnętrznych z wersją, powodem użycia i znanymi problemami. **Klasa bezpieczeństwa** oprogramowania (A, B albo C) zależy od najpoważniejszej szkody, do której może się przyczynić awaria oprogramowania, i decyduje o tym, jak rozbudowany musi być proces.
 
 Nawet w przypadku dziennika ten sam pakiet odpowiada na pytania, które zada klient, audytor albo następny zespół.
 
 <Checklist
 	id="evidence-pack"
-	title="Pakiet dowodów: co musisz mieć przed releasem"
+	title="Pakiet dowodów: co musisz mieć przed release'em"
 	items={[
-		'Intended purpose w czterech linijkach, cytowany za klientem',
+		'Intended purpose w czterech linijkach, cytowane za klientem',
 		'Notatka o kwalifikacji (i plan ścieżki, jeśli to wyrób)',
 		'Inwentaryzacja danych z decyzjami administratora i otwartymi pytaniami',
-		'Tabela ryzyka z weryfikacją każdej kontroli',
+		'Tabela ryzyka z weryfikacją każdego środka sterowania ryzykiem',
 		'Przegląd bezpieczeństwa (MASVS, API Top 10) z dowodami albo powodami pominięcia',
-		'Śledzalność: każde wymaganie ma test albo jest oznaczone jako „niezweryfikowane”',
-		'Lista SOUP dokładnie zgodna z plikami lock',
+		'Identyfikowalność: każde wymaganie ma test albo jest oznaczone jako „niezweryfikowane”',
+		'Lista SOUP dokładnie zgodna z plikami lockfiles',
 		'Raporty z testów, w tym z uruchomień na prawdziwych urządzeniach',
 	]}
 />
@@ -136,7 +136,7 @@ Nawet w przypadku dziennika ten sam pakiet odpowiada na pytania, które zada kli
 		'Szyfrowanie to tylko jedno zabezpieczenie. Zgodność zależy też od podstawy prawnej, celów, okresu przechowywania i praw osób, których dane dotyczą, a to nie są cechy kodu.',
 		'Na kursie tak. Prawdziwe wdrożenie z prawdziwymi uczestnikami przetwarza prawdziwe dane o zdrowiu.',
 		'',
-		'Mogą być, przy właściwych decyzjach i kontrolach. Tylko że sam kod tego nie zagwarantuje.',
+		'Mogą być, przy właściwych decyzjach i środkach bezpieczeństwa. Tylko że sam kod tego nie zagwarantuje.',
 	]}
 	explain="Inżynierowie sprawiają, że zgodność jest możliwa: pokazują, co potrafi system, i wypisują, o czym musi zdecydować administrator danych. Za samą zgodność odpowiada administrator."
 />

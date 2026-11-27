@@ -21,19 +21,19 @@ import LlmFlow from '../../../../components/LlmFlow.astro';
 
 <Banner
 	eyebrow="Dodatek · na podstawie wykładu Andreja Karpathy'ego"
-	title="Jak działają LLM-y, w 20 minut"
-	sub="Chatbot to bardzo duża funkcja: czyta okno tokenów i zgaduje następny. Cała reszta (wiedza, styl, błędy) wynika właśnie z tego."
+	title="Jak działają LLM-y – w 20 minut"
+	sub="Chatbot to bardzo duża funkcja matematyczna, która czyta okno tokenów i przewiduje następny. Cała reszta – wiedza, styl i błędy – wynika właśnie z tego."
 	tokens={['Jak', ' dzia', 'łają', ' LLM', '-y', '?']}
 	stats={[
 		{ value: '15 bln', label: 'tokenów przefiltrowanego tekstu z internetu w FineWeb, jednym z otwartych zbiorów do pre-trainingu' },
 		{ value: '~200 tys.', label: 'różnych tokenów w tokenizerze GPT-4o' },
-		{ value: '1', label: 'token naraz: tak powstaje każda odpowiedź' },
+		{ value: '1', label: 'token naraz – w ten sposób powstaje każda odpowiedź' },
 	]}
 />
 
-<Tldr minutes={20} items={["Tekst jest dzielony na tokeny; model widzi wyłącznie tokeny.", "Model przewiduje następny token, potem kolejny; losowanie sprawia, że odpowiedzi się różnią.", "Wiedza w wagach to mgliste wspomnienie; context window to pamięć robocza."]} />
+<Tldr minutes={20} items={["Tekst jest dzielony na tokeny, a model widzi wyłącznie tokeny.", "Model przewiduje kolejny token po kolejnym; losowanie sprawia, że odpowiedzi się różnią.", "Wiedza zapisana w wagach przypomina mgliste wspomnienie, a context window działa jak pamięć robocza."]} />
 
-Ta strona podąża za wykładem Andreja Karpathy'ego [*Deep Dive into LLMs like ChatGPT*](https://www.youtube.com/watch?v=7xTGNNLPyMI) (2025) – warto obejrzeć go w całości. Znalazła się w kursie, bo każda zasada z części 1–3 – od „daj agentowi dziennik klienta” po „nie ufaj żadnej liczbie bez źródła” – wynika z tego, jak działają te modele.
+Ta strona opiera się na wykładzie Andreja Karpathy'ego [*Deep Dive into LLMs like ChatGPT*](https://www.youtube.com/watch?v=7xTGNNLPyMI) (2025), który warto obejrzeć w całości. Znalazła się w kursie dlatego, że każda zasada z części 1–3 – od „daj agentowi dziennik klienta” po „nie ufaj żadnej liczbie bez źródła” – wynika wprost z tego, jak działają te modele.
 
 ## 1. Wszystko zaczyna się od internetu
 
@@ -47,7 +47,7 @@ Model nie czyta liter ani słów. Tekst jest dzielony na **tokeny**: często wys
 
 <Predict id="strawberry" question="Z ilu tokenów składa się słowo „strawberry”? I czy polskie zdanie potrzebuje więcej, mniej czy tyle samo tokenów co to samo zdanie po angielsku?">
 
-Słowo „strawberry” to **3 tokeny** we wszystkich trzech tokenizerach poniżej. Po polsku zwykle potrzeba **więcej** tokenów niż po angielsku, żeby powiedzieć to samo: tokenizery uczyły się głównie na tekstach angielskich, więc angielskie słowa często są pojedynczymi tokenami, a polskie rozpadają się na kawałki. Wypróbuj w tokenizerze dwa zdania kliniczne: to samo znaczenie, a zupełnie inna liczba tokenów. Więcej tokenów to wyższy koszt i szybciej zapełniony context window.
+Słowo „strawberry” to **3 tokeny** we wszystkich trzech tokenizerach poniżej. Po polsku zwykle potrzeba **więcej** tokenów niż po angielsku, żeby wyrazić tę samą myśl, ponieważ tokenizery uczono głównie na tekstach angielskich – angielskie słowa często mieszczą się w jednym tokenie, a polskie rozpadają na kawałki. Wypróbuj w tokenizerze dwa zdania kliniczne: sens jest identyczny, a liczba tokenów zupełnie inna. Więcej tokenów oznacza wyższy koszt i szybciej zapełnione context window.
 
 </Predict>
 
@@ -71,7 +71,7 @@ Kropki (·) oznaczają spacje: spacja zwykle należy do następnego tokenu. Zwr�
 
 Sieć neuronowa to funkcja matematyczna z miliardami **parametrów** (wag). Dostaje okno tokenów i zwraca **prawdopodobieństwo dla każdego tokenu ze słownika**: szansę, że to właśnie on będzie następny.
 
-Podczas **treningu** sieć widzi biliony prawdziwych przykładów, a jej parametry są za każdym razem lekko korygowane tak, żeby token, który naprawdę wystąpił jako następny, dostał nieco wyższe prawdopodobieństwo. **Używanie** modelu (inference) wygląda tak: wybierz następny token na podstawie prawdopodobieństw, dopisz go do okna i powtórz. Każda odpowiedź chatbota, jaka kiedykolwiek pojawiła się na twoim ekranie, powstała w ten sposób – token po tokenie.
+Podczas **treningu** sieć widzi biliony prawdziwych przykładów, a jej parametry są za każdym razem lekko korygowane tak, żeby token, który naprawdę wystąpił jako następny, dostał nieco wyższe prawdopodobieństwo. **Wnioskowanie** (*inference*) wygląda tak: wybierz następny token na podstawie prawdopodobieństw, dopisz go do okna i powtórz. Każda odpowiedź chatbota, jaka kiedykolwiek pojawiła się na twoim ekranie, powstała w ten sposób – token po tokenie.
 
 Wybór jest losowy, ale ważony prawdopodobieństwami. **Temperatura** decyduje o tym, jak bardzo jest losowy: niska temperatura wyostrza rozkład w stronę najbardziej prawdopodobnego tokenu, a wysoka go spłaszcza.
 
@@ -171,7 +171,7 @@ Tak to wygląda w praktyce. Model napisał krótki opis Mood Trackera. Każde zd
 		{ text: 'Policzenie, ile wpisów w pliku ma ocenę poniżej 3', bin: 'tool', why: 'Liczenie i arytmetyka: poproś model, żeby napisał i uruchomił kod, a potem sprawdź ten kod.' },
 		{ text: 'Podanie, której wersji biblioteki używa projekt', bin: 'tool', why: 'To fakt o twoim projekcie: przeczytaj <code>pubspec.lock</code>. Pamięć modelu jest mglista i nieaktualna.' },
 		{ text: 'Przepisanie akapitu raportu prostszym językiem', bin: 'ok', why: 'W tym modele są najlepsze. Mimo to przeczytaj wynik: sens może się zmienić.' },
-		{ text: 'Podanie dawki leku dla pacjenta', bin: 'tool', why: 'Nigdy na podstawie samego modelu: fakt medyczny, którego pomyłka grozi szkodą, wymaga wiarygodnego źródła i specjalisty.' },
+		{ text: 'Podanie dawki leku dla pacjenta', bin: 'tool', why: 'Nigdy na podstawie samego modelu – to informacja medyczna, przy której pomyłka grozi szkodą, więc wymaga wiarygodnego źródła i decyzji specjalisty.' },
 	]}
 />
 
@@ -221,10 +221,10 @@ Model w obu przebiegach jest ten sam. Różnica wynika z harnessu: pozwala model
 
 ## Co to oznacza dla ciebie
 
-- **Tokeny** to jednostka, w której liczy się koszt i miejsce w context window. Tekst po polsku zużywa więcej jednego i drugiego.
-- **Losowanie** oznacza zmienność: sprawdzaj wyniki, a nie sformułowania. Ważne prompty uruchamiaj więcej niż raz.
-- **Pamięć robocza wygrywa z mglistym wspomnieniem:** daj modelowi fakty (część 2, kontekst i wiedza o projekcie).
-- **Prawdopodobne nie znaczy prawdziwe:** fakty wymagają źródeł (część 1), liczby – narzędzi, a twierdzenia o kodzie – odwołań `file:line`.
+- **Tokeny** są jednostką, w której mierzy się zarówno koszt, jak i miejsce w context window – tekst po polsku zużywa więcej obu tych zasobów.
+- **Losowanie** wprowadza zmienność, więc weryfikuj rzeczywiste wyniki zamiast dokładnego brzmienia odpowiedzi, a ważne prompty uruchamiaj więcej niż raz.
+- **Pamięć robocza zawsze wygrywa z mglistym wspomnieniem** – przekazuj modelowi konkretne fakty z projektu (część 2: kontekst i wiedza o projekcie).
+- **To, że zdanie brzmi prawdopodobnie, nie znaczy, że jest prawdziwe** – fakty wymagają źródeł (część 1), obliczenia wymagają narzędzi, a twierdzenia o kodzie muszą wskazywać `file:line`.
 
 <AtWork>Jeśli w dwie minuty wyjaśnisz, dlaczego model halucynuje i co z tym robisz w swoim workflow, pokażesz, że rozumiesz narzędzia, których używasz, a nie tylko umiesz pisać do nich prompty. Właśnie tę różnicę ludzie zauważają w rozmowach technicznych.</AtWork>
 

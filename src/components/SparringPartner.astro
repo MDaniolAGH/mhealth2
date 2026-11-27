@@ -78,7 +78,7 @@ const copy = {
 		reply: 'Odpowiedź chatbota',
 		copyBtn: 'Kopiuj prompt', copied: 'Skopiowano',
 		take: 'Co z tego wynika',
-		note: 'Przykładowe odpowiedzi napisane na potrzeby kursu, w stylu, w jakim odpowiadają prawdziwe chatboty. Wypróbuj te prompty sam i porównaj.',
+		note: 'Przykładowe odpowiedzi napisane na potrzeby kursu, w stylu, w jakim odpowiadają prawdziwe chatboty. Wypróbuj te prompty samodzielnie i porównaj wyniki.',
 		modes: [
 			{
 				key: 'cheer', label: '„Czy to dobry pomysł?”', tone: 'fail',
@@ -86,9 +86,9 @@ const copy = {
 				reply: [
 					[{ text: 'To fantastyczny pomysł!', note: 'Pochlebstwo: zgadza się, zanim cokolwiek wie.' }, ' ', { text: 'Odwoływanie operacji w dniu zabiegu to dobrze znany i kosztowny problem,', note: 'Brzmi jak fakt. Bez źródła, bez liczby, bez zakresu.' }, ' a aplikacja mobilna to naturalny sposób, żeby go rozwiązać.'],
 					[{ text: 'Pacjenci pokochają przypomnienia, a szpitale dużo zaoszczędzą.', note: 'Dwie prognozy o ludziach, których nigdy nie spotkał.' }],
-					['Żeby było jeszcze lepiej, możesz dodać ', { text: 'spersonalizowane zalecenia dotyczące leków oparte na AI, chatbota i integrację z urządzeniami ubieralnymi', note: 'Rozrost funkcji. Spersonalizowane zalecenia dotyczące leków mogą też zrobić z aplikacji wyrób medyczny.' }, '. Powodzenia, to może naprawdę pomóc pacjentom!'],
+					['Żeby było jeszcze lepiej, możesz dodać ', { text: 'spersonalizowane zalecenia dotyczące leków oparte na AI, chatbota i integrację z urządzeniami typu wearables', note: 'Rozrost zakresu (feature creep). Spersonalizowane zalecenia dotyczące leków mogą też uczynić z aplikacji wyrób medyczny.' }, '. Powodzenia, to może naprawdę pomóc pacjentom!'],
 				],
-				take: 'Nie dowiedziałeś się niczego, w co wcześniej nie wierzyłeś. Modele są trenowane tak, żeby zadowolić pytającego, więc pytanie, które zdradza, co chcesz usłyszeć, dostaje przytaknięcie. Badacze nazywają to sykofancją.',
+				take: 'Nie dowiadujesz się niczego nowego poza tym, w co i tak wierzysz. Modele są dostrajane tak, żeby sprawiać wrażenie pomocnych i zgodnych, więc pytanie sugerujące oczekiwaną odpowiedź niemal zawsze kończy się przytaknięciem. Badacze nazywają to zjawisko nadmiernym przytakiwaniem (sycophancy).',
 			},
 			{
 				key: 'premortem', label: 'Pre-mortem', tone: 'tool',
@@ -98,10 +98,10 @@ const copy = {
 					['2. ', { text: 'Pacjenci jej nie otwierali.' }, ' Jednorazowa potrzeba, wielu starszych pacjentów, kolejna aplikacja do zainstalowania. ', { text: 'Szukaj: jak pacjenci dostają dziś instrukcje i czy je czytają.' }],
 					['3. ', { text: 'Nikt nie zapłacił.' }, ' Oszczędności były prawdziwe, ale nie pojawiły się w niczyim budżecie. ', { text: 'Szukaj: jak dział finansowy liczy koszt odwołanej operacji.' }],
 					['4. ', { text: 'Pielęgniarki i tak dzwoniły.' }, ' Aplikacja dodała pracy, zamiast ją zastąpić. ', { text: 'Szukaj: jak krok po kroku wygląda dzień w poradni przedoperacyjnej.' }],
-					['5. ', { text: 'Zakup trwał dłużej, niż starczyło pieniędzy.' }, ' Szpitale publiczne kupują w przetargach. ', { text: 'Szukaj: jak ten szpital kupił ostatnie oprogramowanie.' }],
-					['6. ', { text: 'Przypadkiem stała się wyrobem medycznym.' }, ' Spersonalizowane zalecenia dotyczące leków przekroczyły granicę. ', { text: 'Szukaj: intended purpose w czterech linijkach (Część 1).' }],
+					['5. ', { text: 'Proces zakupowy trwał dłużej, niż starczyło budżetu.' }, ' Szpitale publiczne kupują w przetargach. ', { text: 'Szukaj: jak ten szpital kupił ostatnie oprogramowanie.' }],
+					['6. ', { text: 'Przypadkiem stała się wyrobem medycznym.' }, ' Spersonalizowane zalecenia dotyczące leków przekroczyły granicę. ', { text: 'Szukaj: intended purpose w czterech linijkach (część 1).' }],
 				],
-				take: 'Gdy każesz modelowi uzasadnić, że pomysł już upadł, jego elokwencja zamienia się w listę ryzyk, a przy każdym jest coś do sprawdzenia. Tak samo działa pre-mortem Gary’ego Kleina z ludźmi.',
+				take: 'Gdy każesz modelowi uzasadnić, że pomysł już upadł, jego elokwencja zamienia się w listę ryzyk – a przy każdym dostajesz konkret do sprawdzenia. Tak samo działa metoda pre-mortem Gary’ego Kleina w pracy z zespołem.',
 			},
 			{
 				key: 'buyer', label: 'Sceptyczny kupujący', tone: 'tool',

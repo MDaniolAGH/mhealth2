@@ -1,6 +1,6 @@
 ---
 title: '2. Kontekst: co wie agent'
-description: Co trafia do okna kontekstu agenta, ile to kosztuje i dlaczego agent uzupełnia brakujące fakty wiarygodnie brzmiącymi domysłami.
+description: Co trafia do okna kontekstowego agenta, ile to kosztuje i dlaczego agent uzupełnia brakujące fakty wiarygodnie brzmiącymi domysłami.
 ---
 
 import ContextLab from '../../../../components/pl/ContextLab.astro';
@@ -15,7 +15,7 @@ import Done from '../../../../components/Done.astro';
 
 Model nie wie nic o twoim projekcie poza tym, co jest w jego **context window** przy bieżącym zadaniu, czyli w tekście, który widzi naraz, mierzonym w **tokenach** (kawałkach słów; angielskie słowo to mniej więcej jeden–dwa tokeny). Wszystko, na czym pracuje agent, musi się tam zmieścić.
 
-<Predict id="ctx-more" question="Współczesne okna kontekstu mieszczą setki tysięcy tokenów. Dlaczego nie wrzucić tam całego repozytorium, tak na wszelki wypadek?">
+<Predict id="ctx-more" question="Współczesne okna kontekstowe mieszczą setki tysięcy tokenów. Dlaczego nie wrzucić tam całego repozytorium, tak na wszelki wypadek?">
 
 Z trzech powodów. **Koszt**: każdy krok pętli agenta przetwarza cały kontekst od nowa, a ty płacisz za tokeny. **Skupienie**: ważne fakty konkurują z całą resztą, a stare logi się piętrzą. **Ryzyko**: wszystko, co jest w kontekście, trafia do dostawcy modelu, łącznie z sekretami i danymi o zdrowiu. Wypróbuj poniżej ustawienie „Wszystko, na wszelki wypadek” i obserwuj wskaźniki.
 
@@ -33,7 +33,7 @@ W kontekście działającego agenta są:
 - **Log pracy**: jego własne wcześniejsze kroki i każdy wynik narzędzia, np. długi przebieg testów.
 - **Zmiany**: diffy zrobione do tej pory.
 
-Okna kontekstu w obecnych modelach są duże: setki tysięcy tokenów, a w kilku modelach milion. Rozmiar deklarowany przez producenta i rozmiar, który model dobrze wykorzystuje, to nie to samo. Zapełnianie okna to i tak zły pomysł:
+Okna kontekstowe w obecnych modelach są duże – mieszczą setki tysięcy tokenów, a w kilku modelach nawet milion. Rozmiar deklarowany przez dostawcę i rozmiar, który model rzeczywiście dobrze wykorzystuje, to jednak nie to samo. Zapełnianie okna po brzegi to i tak zły pomysł:
 
 - **Koszt.** Każdy krok pętli przetwarza kontekst od nowa. Od czerwca 2026 r. Copilot rozlicza tokeny w **GitHub AI Credits**, według stawki danego modelu; inni dostawcy też liczą za tokeny. Długa sesja z dużym kontekstem kosztuje więcej przy każdym kroku. Cache sprawia, że powtarzany kontekst jest tańszy, ale nie darmowy.
 - **Skupienie.** Niepotrzebne pliki i nieaktualne wyniki narzędzi konkurują z tym, co ważne. Długa sesja powoli zapełnia się starymi logami i agent może przestać przestrzegać zasad, których trzyma się w świeżej sesji.
@@ -43,7 +43,7 @@ Okna kontekstu w obecnych modelach są duże: setki tysięcy tokenów, a w kilku
 
 Odwrotny błąd to **brakujące informacje**. Model nie zatrzymuje się, gdy brakuje mu faktu. Zapełnia lukę czymś, co brzmi wiarygodnie. Przy ekranie About najgroźniejsza luka to własne słowa klienta: agent, który nie przeczytał `docs/product.md`, napisze intended purpose i adres kontaktowy, a oba będą wyglądać dokładnie jak prawdziwe.
 
-Dlatego ten pipeline robi dwie rzeczy. Daje agentowi fakty, których potrzebuje: cel, kryteria i przede wszystkim **wiedzę o projekcie**. I wymaga **dowodów**: testów napisanych pod twoje kryteria i checków, które nie zależą od niczyjej opinii. Test zamienia „wygląda dobrze” w „sprawdzone”.
+Dlatego ten pipeline robi dwie rzeczy. Z jednej strony daje agentowi fakty, których potrzebuje – cel, kryteria i przede wszystkim **wiedzę o projekcie**. Z drugiej wymaga **dowodów**: testów napisanych pod twoje kryteria i automatycznych sprawdzeń niezależnych od niczyjej opinii. Test zamienia „wygląda dobrze” w „sprawdzone”.
 
 :::tip[Co włożyć do kontekstu, a co pominąć]
 - **Włóż**: kryteria, pliki, których dotyczy zmiana, potrzebne dokumenty projektu, zasady projektu.

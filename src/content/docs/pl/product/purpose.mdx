@@ -14,15 +14,15 @@ import Done from '../../../../components/Done.astro';
 
 <Tldr minutes={5} items={["Jedno zdanie może zmienić dziennik w wyrób medyczny.", "Cel produktu podaje tylko klient.", "Agenci dopisują twierdzenia medyczne, choć nikt ich o to nie prosi: wyłapuj je."]} />
 
-<StageFacts tone="you" who={'<span class="sdlc-chip is-client">Klient</span> go formułuje · <span class="sdlc-chip is-you">Ty</span> sprawdzasz, co z niego wynika · ekspert potwierdza'} input="Decyzja, dziennik klienta, funkcje, które rozważasz" output="Intended purpose w czterech linijkach, w <code>docs/product.md</code>, zacytowany za klientem" />
+<StageFacts tone="you" who={'<span class="sdlc-chip is-client">Klient</span> je formułuje · <span class="sdlc-chip is-you">Ty</span> sprawdzasz, co z niego wynika · ekspert potwierdza'} input="Decyzja, dziennik klienta, funkcje, które rozważasz" output="Intended purpose w czterech linijkach, w <code>docs/product.md</code>, cytowane za klientem" />
 
 **Intended purpose** mówi, do czego służy produkt. Według unijnego rozporządzenia w sprawie wyrobów medycznych (MDR) oprogramowanie przeznaczone do celu medycznego – takiego jak diagnoza, zapobieganie, monitorowanie, prognozowanie, leczenie albo łagodzenie choroby – jest **wyrobem medycznym**. Wyrób wymaga systemu zarządzania jakością, zarządzania ryzykiem, procesu cyklu życia oprogramowania (IEC 62304), oceny klinicznej i oznakowania CE. To podnosi koszt każdej kolejnej decyzji o rząd wielkości.
 
-Liczy się **cel deklarowany przez producenta i funkcje oprogramowania**, a nie etykieta w stylu „do celów badawczych” czy „wyłącznie w celach informacyjnych”. Przechowywanie i wyświetlanie tego, co wpisał użytkownik, zwykle nie robi z oprogramowania wyrobu. Interpretowanie danych, ich ocenianie, alarmowanie na ich podstawie albo zalecanie działań – już może.
+Liczy się **cel deklarowany przez wytwórcę i funkcje oprogramowania**, a nie etykieta w stylu „do celów badawczych” czy „wyłącznie w celach informacyjnych”. Przechowywanie i wyświetlanie tego, co wpisał użytkownik, zwykle nie czyni z oprogramowania wyrobu medycznego. Interpretowanie danych, ich ocenianie, alarmowanie na ich podstawie albo zalecanie działań – już może.
 
 <Predict id="purpose-flip" question="Mood Tracker zostaje dokładnie taki sam: ten sam kod, te same ekrany. Zmienia się tylko zdanie w sklepie z aplikacjami – z „dziennik nastroju dla uczestników badania” na „pomaga pacjentom radzić sobie z depresją”. Czy coś się zmienia?">
 
-Być może wszystko. „Radzić sobie z depresją” oznacza cel leczenia albo łagodzenia choroby. Z takim zdaniem ten sam kod może być oprogramowaniem wyrobu medycznego, ze wszystkimi obowiązkami, które z tego wynikają. Cel to prawna tożsamość produktu – dlatego może go sformułować tylko klient i dlatego agentowi nigdy nie wolno go pisać.
+Być może wszystko. Sformułowanie „radzić sobie z depresją” oznacza cel leczenia albo łagodzenia choroby. Z takim opisem ten sam kod może zostać uznany za wyrób medyczny, ze wszystkimi obowiązkami, które się z tym wiążą. Intended purpose to prawna tożsamość produktu – dlatego może je sformułować tylko klient i dlatego agentowi nigdy nie wolno go pisać.
 
 </Predict>
 
@@ -67,7 +67,7 @@ Potem dla każdej funkcji albo tekstu, który chcesz dodać, napisz te same czte
 		{ text: '„Wspiera lekarzy w decyzji, kiedy zmienić pacjentowi leczenie.”', bin: 'yes', why: 'Informacje, na podstawie których podejmuje się decyzje o leczeniu, to dokładnie to, co klasyfikuje reguła 11 MDR – często powyżej najniższej klasy.' },
 		{ text: '„Pokazuje uczestnikom ich własne wpisy, dokładnie tak, jak je wpisali.”', bin: 'no', why: 'Samo przechowywanie i wyświetlanie bez interpretacji zwykle nie wystarcza, żeby oprogramowanie było wyrobem.' },
 		{ text: '„Pomaga uczestnikom zauważyć, jak się czują, żeby mogli porozmawiać o tym z terapeutą.”', bin: 'ask', why: 'To blisko leczenia: czy aplikacja jest częścią terapii, czy prywatnym dziennikiem? Odpowiedź zależy od szczegółów i deklaracji. To dokładnie ten rodzaj zdania, który musi przeczytać ekspert.' },
-		{ text: '„Przesiewowo bada użytkowników pod kątem objawów depresji.”', bin: 'yes', why: 'Badanie przesiewowe w kierunku choroby to cel diagnostyczny.' },
+		{ text: '„Prowadzi badania przesiewowe użytkowników pod kątem objawów depresji.”', bin: 'yes', why: 'Badanie przesiewowe w kierunku choroby to cel diagnostyczny.' },
 	]}
 />
 

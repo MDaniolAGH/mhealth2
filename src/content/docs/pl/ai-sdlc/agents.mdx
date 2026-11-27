@@ -44,7 +44,7 @@ W praktyce liczą się dwie konsekwencje:
 2. **Kiedy agent pracuje słabo, najpierw napraw harness.** Brakujące zasady, brakująca wiedza o projekcie, niejasno opisane zadanie albo tool, którego agent nie może uruchomić – to dużo częstsze przyczyny niż „model jest słaby”. Większy model nie zna zasady, której nikt nie zapisał.
 
 :::note[MCP: podłączanie kolejnych tools do harnessu]
-**Model Context Protocol (MCP)** to otwarty protokół do podłączania do harnessu dodatkowych tools i źródeł danych: narzędzia do projektowania, bazy danych, issue trackera. Na W5 piszesz własny serwer MCP i podłączasz go do Copilota. W VS Code przenośnym miejscem na konfigurację jest plik `.mcp.json` w workspace; starszy `.vscode/mcp.json` nadal działa, ale jest oznaczony jako przestarzały.
+**Model Context Protocol (MCP)** to otwarty protokół do podłączania do harnessu dodatkowych tools i źródeł danych: narzędzia do projektowania, bazy danych, issue trackera. Na W5 piszesz własny serwer MCP i podłączasz go do Copilota. W VS Code przenośnym miejscem na konfigurację jest plik `.mcp.json` w katalogu roboczym (workspace); starszy `.vscode/mcp.json` nadal działa, ale jest oznaczony jako przestarzały.
 :::
 
 ## Każde narzędzie to też furtka
@@ -69,19 +69,19 @@ Ataki omawiamy dokładnie na W5 (OWASP Top 10 dla aplikacji LLM i dla aplikacji 
 <Quiz
 	question="Co harness dodaje do modelu językowego?"
 	options={[
-		'Większe okno kontekstu, żeby model mógł przeczytać cały projekt naraz',
+		'Większe okno kontekstowe, żeby model mógł przeczytać cały projekt naraz',
 		'Lepszy model, bo harness wybiera najmocniejszy do każdego zadania',
 		'Tools i pętlę, żeby model mógł działać, oglądać wyniki i próbować jeszcze raz',
 		'Automatyczną poprawność, bo agent uruchamia testy, zanim odpowie',
 	]}
 	answer={2}
 	why={[
-		'Okno kontekstu należy do modelu, a nie do harnessu.',
+		'Okno kontekstowe należy do modelu, a nie do harnessu.',
 		'Model zostaje ten sam; wybierasz go w selektorze modeli w Copilocie.',
 		'',
-		'Uruchamianie testów to jeden tool. Testy sprawdzają tylko to, co sprawdzają, a agent nadal może się mylić we wszystkim innym.',
+		'Uruchamianie testów to tylko jeden tool. Testy wyłapią wyłącznie to, na co zostały napisane, a agent nadal może się mylić w całej reszcie.',
 	]}
-	explain="Harness daje modelowi tools (działanie) i pętlę (sprawdź wynik i spróbuj jeszcze raz), a do tego trzyma go w ramach zadania i zasad projektu. Nic z tego nie sprawia, że model ma rację: do tego nadal potrzebne są twoje kryteria, gate, testy i twoje review."
+	explain="Harness daje modelowi tools (działanie) i pętlę (sprawdź wynik i spróbuj jeszcze raz), a do tego utrzymuje go w ramach zadania i zasad projektu. Samo to nie gwarantuje jednak poprawności – nadal potrzebne są twoje kryteria, quality gate, testy i code review."
 />
 
 <Quiz
@@ -117,7 +117,7 @@ Ataki omawiamy dokładnie na W5 (OWASP Top 10 dla aplikacji LLM i dla aplikacji 
 		'Serwer potrzebuje swoich sekretów. Zamiast tego trzymaj je poza zasięgiem agenta, np. w sandboksie, w którym ich nie ma.',
 		'',
 	]}
-	explain="Bez drogi na zewnątrz wyciekły sekret zostaje na twojej maszynie. Zatwierdzanie wychodzących akcji kosztuje cię jedno kliknięcie. Usunięcie któregoś z dwóch pozostałych elementów kosztuje cię całe zadanie. W prawdziwym środowisku to zadanie uruchamia się dodatkowo w sandboksie bez sekretów."
+	explain="Bez drogi na zewnątrz sekret, który wyciekł, zostaje na twoim komputerze. Zatwierdzanie akcji wychodzących kosztuje cię jedno kliknięcie, podczas gdy usunięcie któregoś z dwóch pozostałych elementów uniemożliwiłoby wykonanie zadania. W prawdziwym środowisku takie zadanie uruchamia się dodatkowo w sandboksie bez dostępu do sekretów."
 />
 
 <AtWork>Zespoły konfigurują dziś agentów dla całych repozytoriów. Jeśli na konkretnym przykładzie pokażesz, że umiesz dostroić harness (instrukcje, tools, uprawnienia), masz coś, co możesz wpisać do CV.</AtWork>
