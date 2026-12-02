@@ -1,0 +1,343 @@
+---
+title: Domknięcie projektu
+description: 'Dwa ostatnie laboratoria w skali studenckiego projektu: test przekazania, CI, które naprawdę działa, polityka pracy z agentami, droga na rynek na jednej stronie, koszty a limity z briefu, rekomendacja z dowodami i pięciominutowy panel klienta.'
+---
+
+import Banner from '../../../../components/Banner.astro';
+import Sorter from '../../../../components/Sorter.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import Predict from '../../../../components/Predict.astro';
+import Tldr from '../../../../components/Tldr.astro';
+import AtWork from '../../../../components/AtWork.astro';
+import Done from '../../../../components/Done.astro';
+import Scene from '../../../../components/Scene.astro';
+import Checklist from '../../../../components/Checklist.astro';
+import HandoverRun from '../../../../components/HandoverRun.astro';
+import BriefFit from '../../../../components/BriefFit.astro';
+
+<Banner
+	eyebrow="Dodatek · na dwa ostatnie laboratoria"
+	title="Domknięcie projektu – w 25 minut"
+	sub="Prawdziwe wprowadzenie na rynek to certyfikaty, umowy i miesiące pracy. Twój projekt potrzebuje czegoś mniejszego, za to trudniejszego do podrobienia: dowodu, że ktoś inny potrafi go uruchomić, że praca nad nim jest bezpieczna, ile by kosztował – i uczciwej rekomendacji."
+	stats={[
+		{ value: '10', label: 'minut, w których inna para uruchamia twój projekt, mając tylko README' },
+		{ value: '2', label: 'limity z briefu: budżet i miesięczny koszt utrzymania' },
+		{ value: '5', label: 'możliwych rekomendacji – „rezygnacja” też jest jedną z nich' },
+	]}
+/>
+
+<Tldr minutes={25} items={["Nie wprowadzasz aplikacji na rynek. Pokazujesz, czego by to wymagało – z dowodami.", "Inna para musi uruchomić projekt z samego README, a CI musi naprawdę działać.", "Koszty podajesz jako przedziały i porównujesz z limitami z briefu. Rekomendacja może brzmieć „nie”."]} />
+
+Dwie ostatnie sekcje dossier to **Przekazanie, bezpieczeństwo i droga na rynek** oraz **Decyzja i business case**. Ta strona przechodzi przez obie. Przykład to poradnia Anny z części 1 i 2, w której ekran About właśnie trafił do głównej gałęzi. Jak każdy przykład na tej stronie, omija obszar twojego briefu.
+
+<Scene
+	title="Piątek, 14:05: znowu Anna"
+	messages={[
+		{ who: 'client', name: 'Anna', text: 'Ekran About wygląda świetnie! Kolejna grupa zaczyna w styczniu: 50 uczestników, pół roku. Czy mamy korzystać z aplikacji? I ile nas to będzie kosztować?' },
+		{ who: 'you', name: 'Ty', text: 'Za dwa tygodnie przyniesiemy rekomendację z kosztami. Ile możecie wydać przed styczniem, a ile miesięcznie potem?' },
+		{ who: 'client', name: 'Anna', text: '15 000 zł na wszystko przed styczniem. Potem najwyżej 600 zł miesięcznie 🙏' },
+		{ who: 'agent', name: 'Copilot', text: 'Mogę przygotować plan wprowadzenia na rynek: publikacja w App Store, strategia marketingowa i plan rozwoju.' },
+		{ who: 'you', name: 'Ty', text: 'Dzięki, ale nikt o to nie prosił. Anna potrzebuje decyzji, na której może polegać, a nie planu premiery.' },
+	]}
+/>
+
+## Prawdziwe wprowadzenie na rynek a twój projekt
+
+| | Prawdziwe wprowadzenie na rynek | Twój projekt |
+|---|---|---|
+| **Uruchomienie** | podpisane buildy, kanały beta, review w sklepie | inna para uruchamia projekt z README w 10 minut |
+| **Jakość** | zespół testerów, kryteria wydania | CI uruchamiane przy każdym pull requeście i link do zielonego przebiegu |
+| **Bezpieczeństwo** | audyty, testy penetracyjne, procedury | polityka pracy z agentami, żadnych sekretów w repozytorium, tylko dane syntetyczne |
+| **Regulacje** | kwalifikacja przez ekspertów, oznakowanie CE, jeśli to wyrób | droga na rynek na jednej stronie, wymagane dokumenty i to, co musi potwierdzić ekspert |
+| **Pieniądze** | umowy i faktury | koszty jako przedziały ze źródłami, porównane z dwoma limitami z briefu |
+| **Decyzja** | start produkcyjny | rekomendacja: adaptacja, zakup, uproszczenie, odroczenie albo rezygnacja |
+
+Wszystko w prawej kolumnie da się **pokazać**. O to chodzi: dossier pełne twierdzeń jest słabsze niż jeden zielony przebieg CI i jeden uczciwy przedział.
+
+<Predict id="finish-blockers" question="Twój projekt działa na twoim laptopie. Co przeszkodziłoby innej parze uruchomić go jutro?">
+
+Zwykle nie kod. Raczej wszystko, co wiesz, a czego nigdy nie zapisano: wersje, kroki przygotowania środowiska, ścieżki, skąd brać klucze, które testy zawsze padają na Linuksie. Tych luk nie widać od środka, bo wypełniasz je odruchowo. Jedyny sposób, żeby je znaleźć, to patrzeć, jak próbuje ktoś inny.
+
+</Predict>
+
+## 1. Test przekazania
+
+Zasady są proste:
+
+- **Inna para** uruchamia twój projekt, mając **tylko README** i **10 minut**. Nie pomagasz.
+- Cel ustala się z góry, na przykład: *serwer działa, testy przechodzą*.
+- Testujący mówią na głos o wszystkim, co ich zatrzymuje. Każde takie miejsce zapisujesz w **protokole luk**.
+- Poprawiasz luki, a trzecia para powtarza test.
+
+<HandoverRun />
+
+Najpierw możesz przećwiczyć to z agentem: otwórz nową sesję, daj mu tylko README i poproś o uruchomienie serwera i testów. To dobra rozgrzewka, ale nie test. Agent przeszukuje repozytorium i po cichu wypełnia luki, a nowa osoba tego nie zrobi.
+
+```text title="Prompt: przegląd README przed testem przekazania"
+Przeczytaj tylko README.md. Nie otwieraj żadnego innego pliku.
+Wypisz każdy krok, który musi wykonać nowa osoba, żeby uruchomić serwer i testy.
+Przy każdym kroku napisz, czego README jej nie mówi: wersje, kolejność,
+ścieżki, skąd wziąć klucze, znane błędy.
+```
+
+## 2. CI, które naprawdę działa
+
+„CI skonfigurowane” to twierdzenie. Link do zielonego przebiegu na twoim pull requeście to dowód. Trzy pułapki zdarzają się często:
+
+- plik workflow nie leży w `.github/workflows/` w **korzeniu** repozytorium, więc GitHub nigdy go nie uruchamia;
+- workflow działa, ale nie uruchamia testów, na przykład tylko `flutter analyze`;
+- przebieg jest zielony, bo testy zostały pominięte albo w ogóle nie zostały znalezione.
+
+W dossier napisz, co sprawdza CI, i podlinkuj jeden zielony przebieg. [Quality gate w części 2](../../ai-sdlc/code-and-gate/#stage-gate) pokazuje minimalny workflow.
+
+<Quiz
+	question="W README jest napisane „CI: skonfigurowane”. Plik workflow to <code>mood_tracker/.github/workflows/test.yml</code>, a zakładka Actions w repozytorium jest pusta. Co wpisujesz do dossier?"
+	options={[
+		'CI: skonfigurowane, patrz plik workflow',
+		'CI: jeszcze nie działa. GitHub czyta workflow tylko z .github/workflows w korzeniu repozytorium',
+		'CI: zielone',
+		'CI: zapytać agenta, czy działa',
+	]}
+	answer={1}
+	why={[
+		'Plik, który się nie uruchamia, niczego nie sprawdza. Pusta zakładka Actions to dowód.',
+		'',
+		'Nic się nie uruchomiło, więc nic nie jest zielone.',
+		'Agent pewnie odpowie, że tak. Zakładka Actions odpowiada na to pytanie lepiej.',
+	]}
+	explain="Przenieś plik do korzenia, wypchnij zmiany i podlinkuj zielony przebieg. Potem celowo zepsuj jeden test i sprawdź, czy CI zmienia się na czerwone."
+/>
+
+## 3. Polityka pracy z agentami
+
+Część 2 wyjaśnia, dlaczego każde narzędzie jest też furtką i dlaczego żadna sesja nie powinna mieć jednocześnie wszystkich trzech elementów [lethal trifecta](../../ai-sdlc/agents/#każde-narzędzie-to-też-furtka): dostępu do prywatnych danych, kontaktu z niezaufaną treścią i możliwości wysłania danych na zewnątrz. Polityka pracy z agentami zamienia to w zasady dla twojego repozytorium. Zmieść ją na jednej stronie.
+
+```text title="docs/agent-policy.md (szablon)"
+Permissions   The agent works on a branch, never on main. Terminal commands
+              need approval, except: flutter test, flutter analyze, pytest.
+Secrets       No secrets in the repository or in the agent's context.
+              .env is in .gitignore; CI keys live in Actions secrets.
+MCP servers   Only these, with pinned versions: <list>. No session gets
+              private data, untrusted content and a way out all at once.
+Approval      Every change goes through a pull request that a person reviews.
+              The CI must be green before merging.
+Disclosure    AI-assisted commits carry the AI-assisted:, Decision: and
+              Verified: lines; rejected attempts go to dossier/rejected.csv.
+Data          Synthetic data only. No real personal or health data in prompts,
+              logs, screenshots or the repository.
+```
+
+<Sorter
+	title="Może zostać w polityce czy trzeba to zmienić?"
+	bins={[
+		{ key: 'ok', label: 'Może zostać', tone: 'tool' },
+		{ key: 'change', label: 'Do zmiany', tone: 'agent' },
+	]}
+	items={[
+		{ text: 'Agent może uruchamiać dowolne polecenia w terminalu bez pytania, żeby było szybciej.', bin: 'change', why: 'Zezwól na krótką listę bezpiecznych poleceń, a o resztę niech pyta. Do ataku wystarczy jedno polecenie, które wyśle plik pod nieznany adres.' },
+		{ text: 'Klucze dla CI są przechowywane w sekretach Actions w repozytorium.', bin: 'ok', why: 'Workflow może z nich korzystać, a nie pojawiają się ani w kodzie, ani w logach.' },
+		{ text: 'W jednej sesji agent czyta issues pisane przez kogokolwiek, może otworzyć <code>.env</code> i może publikować komentarze.', bin: 'change', why: 'Wszystkie trzy elementy lethal trifecta naraz. Odbierz jeden – tu najprościej dostęp do <code>.env</code>.' },
+		{ text: 'Dodaliśmy serwer MCP z wpisu na blogu i nie czytaliśmy opisów jego narzędzi.', bin: 'change', why: 'Model czyta każdy opis narzędzia, a ty nie. Przeczytaj je, przypnij wersję albo nie instaluj serwera.' },
+		{ text: 'Każdy commit przygotowany z pomocą AI ma linie <code>Verified:</code> z poleceniami, które sami uruchomiliśmy.', bin: 'ok', why: 'Dzięki temu dziennik jest dowodem, a nie pamiętnikiem.' },
+		{ text: 'Żeby odtworzyć błąd, wklejamy na czat prawdziwą wiadomość od uczestnika.', bin: 'change', why: 'Nigdy. Odtwórz błąd na danych syntetycznych. Prawdziwe dane o zdrowiu nie trafiają do żadnego promptu.' },
+		{ text: 'Agent pracuje na osobnej gałęzi, a merge robi człowiek po review.', bin: 'ok', why: 'Agent proponuje, człowiek decyduje. Osobna gałąź ogranicza szkody po nieudanym przebiegu.' },
+	]}
+/>
+
+## 4. Droga na rynek na jednej stronie
+
+Niczego nie certyfikujesz. Pokazujesz, **na jaką drogę** prowadzi intended purpose, **jakich dokumentów** ta droga wymaga i **co musi potwierdzić ekspert**. Zacznij od czterech linijek [intended purpose](../../product/purpose/) z części 1: decydują cel i funkcje.
+
+**W każdym przypadku:**
+- RODO: dane dotyczące zdrowia to szczególna kategoria danych (RODO, art. 9); napisz, jaka jest podstawa prawna, gdzie dane są przechowywane, kto ma do nich dostęp i czy potrzebna jest ocena skutków dla ochrony danych (DPIA);
+- zasady sklepów z aplikacjami dotyczące aplikacji zdrowotnych;
+- warunki komisji etycznej dla badania.
+
+**Jeśli to wyrób medyczny, dodatkowo:**
+- klasa według reguły 11 MDR; od klasy IIa wzwyż w ocenie zgodności uczestniczy jednostka notyfikowana;
+- dokumentacja techniczna (załączniki II i III do MDR), system zarządzania jakością (ISO 13485), cykl życia oprogramowania (IEC 62304), zarządzanie ryzykiem (ISO 14971), użyteczność (IEC 62366-1), ocena kliniczna i oznakowanie CE;
+- po wprowadzeniu do obrotu: nadzór po wprowadzeniu do obrotu (art. 83–86) i zgłaszanie poważnych incydentów (art. 87).
+
+```text title="docs/route-to-market.md (szablon)"
+Intended purpose  <cztery linijki, cytat klienta z datą>
+Kwalifikacja      nie jest wyrobem medycznym / jest wyrobem medycznym / nie wiadomo
+Uzasadnienie      <które słowa w intended purpose o tym decydują; MDCG 2019-11>
+Zawsze            RODO: <podstawa prawna, miejsce przechowywania, dostęp,
+                  DPIA tak / nie / do sprawdzenia>; zasady sklepów
+                  dla aplikacji zdrowotnych; warunki komisji etycznej
+Jeśli wyrób       klasa <I / IIa / IIb / III> według reguły 11 i wymagane dokumenty
+Do potwierdzenia  <co musi sprawdzić ekspert od regulacji albo inspektor
+                  ochrony danych, zanim ktokolwiek oprze się na tej stronie>
+Co to zmienia     <zdanie albo funkcja, które zmieniłyby drogę>
+```
+
+Ostatnia linijka jest najbardziej przydatna. Mówi klientowi, które prośby nie są „drobną zmianą”.
+
+<Quiz
+	question="Na twojej stronie stoi: nie jest wyrobem medycznym. W trakcie panelu Anna pyta: „A czy aplikacja mogłaby też podpowiadać lekarzom, którym uczestnikom zmienić terapię?” Co odpowiadasz?"
+	options={[
+		'Tak, to drobna zmiana w kodzie',
+		'To zmienia intended purpose i może zrobić z aplikacji wyrób medyczny, więc zmienia się droga na rynek i koszty. Możemy powiedzieć, czego by to wymagało, ale nie dodamy tego teraz',
+		'Nie, aplikacjom nie wolno tego robić',
+		'Tak, jeśli nazwiemy to funkcją wellness',
+	]}
+	answer={1}
+	why={[
+		'Mała zmiana w kodzie, duża w regulacjach. Informacje, na podstawie których podejmuje się decyzje o leczeniu, to dokładnie to, czego dotyczy reguła 11.',
+		'',
+		'Aplikacje mogą to robić – jako wyroby medyczne, ze wszystkim, co się z tym wiąże.',
+		'Nazwa niczego nie rozstrzyga. Decyduje to, co funkcja robi i do czego służy.',
+	]}
+	explain="To linijka „Co to zmienia” z twojej strony o drodze na rynek w praktyce. Zapisz prośbę w dzienniku klienta i odpowiedz na nią w rekomendacji."
+/>
+
+## 5. Koszty a limity z briefu
+
+Brief podaje dwa limity: **budżet** i **miesięczny koszt utrzymania**. Porównaj koszty z oboma. Całkowity koszt posiadania obejmuje pracę jednorazową, koszty bieżące w czasie badania i czas samego klienta. Koszt na uczestnika na miesiąc pozwala porównać go z innymi opcjami z [części 1](../../product/options-and-recommendation/), także tymi bez oprogramowania.
+
+<BriefFit />
+
+Przy przykładowych liczbach koszty jednorazowe mieszczą się w budżecie nawet na górnym końcu przedziału, ale przedział kosztów miesięcznych przecina limit Anny. Odpowiadają za to dwa założenia: stawka godzinowa i godziny utrzymania. Ustal stawkę z Anną, a przedział się zwęzi, ale nadal będzie przecinał limit: rozstrzygają godziny utrzymania. Najlepszym źródłem jest twój dziennik. Ile naprawdę trwała ostatnia aktualizacja zależności?
+
+Koszt pracy z agentami też należy do business case'u, a twój dziennik już go zawiera. Wystarczy jedno zapytanie:
+
+```sql title="Praca z agentami w liczbach (duckdb, z korzenia repozytorium)"
+SELECT decyzja AS decision,
+       count(*) AS tasks,
+       sum(TRY_CAST(czas_min AS INTEGER)) AS minutes
+FROM read_csv('dossier/agent_log.csv', all_varchar = true)
+GROUP BY decyzja
+ORDER BY tasks DESC;
+```
+
+Nazwy kolumn pochodzą z kursowego szablonu dziennika. Podaj minuty łącznie ze sprawdzaniem i to, ile zadań przyjęto, poprawiono i odrzucono. Jeśli jakiegoś kosztu nie znasz, wpisz `unknown` zamiast zgadywać.
+
+## 6. Rekomendacja z dowodami
+
+Możliwych rekomendacji jest pięć:
+- **adaptacja** prototypu;
+- **zakup** gotowego produktu;
+- **uproszczenie**: mniejsza wersja albo rozwiązanie bez oprogramowania;
+- **odroczenie**, dopóki nie pojawi się fakt albo decyzja;
+- **rezygnacja**.
+
+Struktura jednej strony jest taka sama jak w [części 1](../../product/options-and-recommendation/#recommendation). Nowe są dowody. Za każdym twierdzeniem w rekomendacji i w pitchu stoi jedno z poniższych:
+- **dowód techniczny**: testy, CI, pomiary;
+- **dowód użytkowy**: ludzie, którzy z tego korzystali;
+- **dowód kliniczny**: wpływ na zdrowie. Nie będziesz go mieć i to w porządku, o ile to powiesz;
+- **brak dowodu**.
+
+<Sorter
+	title="Co stoi za każdym twierdzeniem w pitchu?"
+	bins={[
+		{ key: 'tech', label: 'Dowód techniczny', tone: 'tool' },
+		{ key: 'use', label: 'Dowód użytkowy', tone: 'you' },
+		{ key: 'none', label: 'Brak dowodu', tone: 'agent' },
+	]}
+	items={[
+		{ text: 'Wszystkie sześć kryteriów akceptacji ekranu About przechodzi w CI (link do przebiegu).', bin: 'tech', why: 'Testy względem uzgodnionych kryteriów, a przebieg może otworzyć każdy.' },
+		{ text: 'W szybkim teście 4 z 5 osób z grupy znalazły kontakt na ekranie About bez pomocy.', bin: 'use', why: 'Słaby dowód użytkowy: koledzy z grupy to nie uczestnicy badania. Napisz, kto testował i ile było osób.' },
+		{ text: 'Uczestnicy będą się czuć bezpieczniej, wiedząc, do kogo się zwrócić.', bin: 'none', why: 'Rozsądna nadzieja. Nikt tego nie zmierzył.' },
+		{ text: 'Przy wyłączonym serwerze ekran po 5 sekundach pokazuje „Server: unavailable”.', bin: 'tech', why: 'Test z serwerem, który nigdy nie odpowiada. Zmierzony przypadek brzegowy, a nie przypuszczenie.' },
+		{ text: 'Ekran About zmniejszy liczbę telefonów do wsparcia o około 30%.', bin: 'none', why: 'Precyzyjna liczba, której nikt nie zmierzył. Mógłby ją zmierzyć pilotaż; do tego czasu ją pomiń.' },
+		{ text: 'Inna para uruchomiła serwer i testy z samego README w 5 minut.', bin: 'tech', why: 'Test przekazania: dowód, że projekt może utrzymywać ktoś inny.' },
+		{ text: 'Podobne aplikacje zwiększają zaangażowanie w badaniach nastroju.', bin: 'none', why: 'Dowód dotyczący innych aplikacji – o ile w ogóle istnieje – nie jest dowodem dotyczącym tej. Otwórz źródło albo usuń to twierdzenie.' },
+	]}
+/>
+
+<Quiz
+	question="Koszty jednorazowe mieszczą się w budżecie. Stawkę ustaliliście z Anną i koszty miesięczne wynoszą teraz 390–730 zł przy limicie 600 zł, głównie przez godziny utrzymania, które są założeniem. Kolejna grupa zaczyna w styczniu. Co rekomendujesz?"
+	options={[
+		'Adaptację: wartość środkowa, 500 zł, mieści się w limicie',
+		'Rezygnację: koszty mogą przekroczyć limit',
+		'Adaptację pod jednym warunkiem: jeszcze w tym tygodniu ustalić, kto zajmie się utrzymaniem i ile godzin to zajmie. Jeśli więcej niż około 3,5 godziny miesięcznie – uproszczenie',
+		'Odroczenie do końca badania',
+	]}
+	answer={2}
+	why={[
+		'Wartość środkowa ukrywa przedział. Część przedziału przekracza limit, a ty wiesz dlaczego.',
+		'Niepewny koszt to nie to samo co za wysoki. Znajdź liczbę, która rozstrzyga, a potem rekomenduj.',
+		'',
+		'Odroczenie ma sens, gdy czekasz na fakt, który pojawi się później. Ten fakt możesz zdobyć w tym tygodniu.',
+	]}
+	explain="Limit zostaje osiągnięty przy (600 − 50) ÷ 150 ≈ 3,7 godziny miesięcznie, więc 3,5 godziny zostawia mały zapas. Rekomendacja z warunkiem wskazuje fakt, który rozstrzyga, i mówi, co się stanie w każdym przypadku. Opcje z części 1 bez nowego oprogramowania nadal są na stole."
+/>
+
+## 7. Panel klienta: pięć minut
+
+| Czas | Co |
+|---|---|
+| 0:00–0:30 | Decyzja w jednym zdaniu: co rekomendujesz |
+| 0:30–1:30 | Potrzeba i dowody: co sprawdzono i jak |
+| 1:30–3:00 | Opcje i ich koszty w porównaniu z limitami, jako przedziały |
+| 3:00–4:00 | Ryzyka, droga na rynek i to, co zmieniłoby rekomendację |
+| 4:00–5:00 | Czego potrzebujesz od klienta: decyzji, faktu, terminu |
+
+Jeśli pokazujesz aplikację, zmieść się w 30 sekundach i zrób to w minucie o dowodach. Długie demo zjada czas potrzebny na decyzję.
+
+Spodziewaj się takich pytań: *Skąd to wiecie?* *Ile to kosztuje miesięcznie, razem z naszym czasem?* *Czy to wyrób medyczny?* *Kto to utrzyma, kiedy skończycie?* *Co, jeśli powiemy „nie”?*
+
+<Quiz
+	question="W trakcie panelu Anna pyta: „To czy aplikacja jest bezpieczna?” Co odpowiadasz?"
+	options={[
+		'Tak, wszystkie testy przechodzą',
+		'Sprawdziliśmy to, co dało się sprawdzić: testy i CI dla tych funkcji, test przekazania, politykę pracy z agentami, wyłącznie dane syntetyczne. Nie testowaliśmy aplikacji z uczestnikami, a drogi na rynek nie potwierdził jeszcze żaden ekspert. To są kolejne kroki',
+		'Bezpieczeństwo to nie nasza odpowiedzialność',
+		'Agent przejrzał kod i nie znalazł problemów',
+	]}
+	answer={1}
+	why={[
+		'Testy pokazują, że działają funkcje, które przetestowano. „Bezpieczna” to dużo mocniejsze twierdzenie.',
+		'',
+		'Decyzja należy do klienta, ale podejmuje ją na podstawie twoich dowodów. Powiedz, co one obejmują.',
+		'Review zrobione przez agenta to hipoteza, jak wszystko, co mówi agent, dopóki tego nie sprawdzisz.',
+	]}
+	explain="Ta odpowiedź mówi, co sprawdzono, a czego nie. Właśnie dlatego jest wiarygodna."
+/>
+
+AI dobrze sprawdza się przy próbie generalnej przed panelem:
+
+```text title="Prompt: zaatakuj swój pitch"
+Oto nasz pięciominutowy pitch i nasze dossier. Wciel się w sceptycznego klienta.
+Zadaj pięć pytań, na które jesteśmy najsłabiej przygotowani. Przy każdym
+twierdzeniu z pitchu napisz, czy dossier zawiera dla niego dowód techniczny,
+dowód użytkowy czy brak dowodu. Nie proponuj nowych funkcji.
+```
+
+<Checklist
+	id="project-finish"
+	title="Przed ostatnim laboratorium"
+	items={[
+		'Inna para uruchomiła nasz projekt z README w 10 minut, a luki, które znalazła, są poprawione.',
+		'CI uruchamia się przy każdym pull requeście, a w dossier jest link do zielonego przebiegu.',
+		'Polityka pracy z agentami jest w repozytorium, a nasza konfiguracja agenta jest z nią zgodna.',
+		'Droga na rynek zaczyna się od intended purpose, wymienia dokumenty i mówi, co musi potwierdzić ekspert.',
+		'Każdy koszt ma źródło albo jest oznaczony jako założenie, a wynik to przedział porównany z oboma limitami z briefu.',
+		'Koszt pracy z agentami pochodzi z dziennika, a nie z pamięci.',
+		'Rekomendujemy jedną z pięciu opcji, z dowodem przy każdym twierdzeniu i z tym, co zmieniłoby decyzję.',
+		'Pitch mieści się w pięciu minutach, a trudne pytania mamy przećwiczone.',
+		'Nigdzie nie ma prawdziwych danych osobowych ani danych o zdrowiu: ani w repozytorium, ani w promptach, na zrzutach ekranu czy slajdach.',
+	]}
+/>
+
+## Co to oznacza dla ciebie
+
+- **Pokazuj, nie deklaruj.** Zielony przebieg, protokół luk, przedział ze źródłami.
+- **Ktoś inny musi umieć to uruchomić.** Patrz, jak próbuje, i zapisuj każde miejsce, w którym utknął.
+- **Polityka pracy z agentami mówi, czego agentowi nie wolno**, a twoja konfiguracja się jej trzyma.
+- **Intended purpose wyznacza drogę na rynek.** Potwierdza ją ekspert.
+- **Koszty to przedziały porównane z limitami**, a czas klienta też się liczy.
+- **„Uproszczenie” i „rezygnacja” to dobre rekomendacje**, jeśli tak wskazują dowody.
+
+<AtWork>Zespół, który potrafi przekazać projekt w dziesięć minut, szybko wdroży też nową osobę. Test przekazania to tani trening jednego i drugiego, a uczciwy przedział kosztów sprawia, że klient uwierzy w twoją kolejną estymację.</AtWork>
+
+**Do poczytania:**
+- Część 1: [Intended purpose](../../product/purpose/) oraz [Opcje i rekomendacja](../../product/options-and-recommendation/).
+- Część 2: [Od promptu do agenta](../../ai-sdlc/agents/) (lethal trifecta) oraz [Kod i quality gate](../../ai-sdlc/code-and-gate/) (CI).
+- GitHub Docs, [*Workflow syntax for GitHub Actions*](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) i [*Using secrets in GitHub Actions*](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets).
+- Rozporządzenie (UE) 2017/745 w sprawie wyrobów medycznych (MDR): [eur-lex.europa.eu](https://eur-lex.europa.eu/eli/reg/2017/745/oj).
+- MDCG 2019-11, kwalifikacja i klasyfikacja oprogramowania: [health.ec.europa.eu](https://health.ec.europa.eu/medical-devices-sector/new-regulations/guidance-mdcg-endorsed-documents-and-other-guidance_en).
+- Rozporządzenie (UE) 2016/679 (RODO): [eur-lex.europa.eu](https://eur-lex.europa.eu/eli/reg/2016/679/oj).
+- DuckDB, [*Reading CSV files*](https://duckdb.org/docs/stable/data/csv/overview).
+
+<Done />

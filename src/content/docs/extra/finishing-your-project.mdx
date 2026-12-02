@@ -1,0 +1,342 @@
+---
+title: Finishing your project
+description: 'The last two labs at student scale: a handover test, CI that runs, an agent policy, the route to market on one page, costs against the brief''s limits, a recommendation with evidence, and the five-minute client panel.'
+---
+
+import Banner from '../../../components/Banner.astro';
+import Sorter from '../../../components/Sorter.astro';
+import Quiz from '../../../components/Quiz.astro';
+import Predict from '../../../components/Predict.astro';
+import Tldr from '../../../components/Tldr.astro';
+import AtWork from '../../../components/AtWork.astro';
+import Done from '../../../components/Done.astro';
+import Scene from '../../../components/Scene.astro';
+import Checklist from '../../../components/Checklist.astro';
+import HandoverRun from '../../../components/HandoverRun.astro';
+import BriefFit from '../../../components/BriefFit.astro';
+
+<Banner
+	eyebrow="Extra · for the last two labs"
+	title="Finishing your project, in 25 minutes"
+	sub="A real launch needs certificates, contracts and months of work. Your project needs something smaller and harder to fake: proof that someone else can run it, that it is safe to work on, what it would cost, and an honest recommendation."
+	stats={[
+		{ value: '10', label: 'minutes for another pair to run your project from the README alone' },
+		{ value: '2', label: 'limits from your brief: the budget and the monthly maintenance' },
+		{ value: '5', label: 'possible recommendations, and “abandon” is one of them' },
+	]}
+/>
+
+<Tldr minutes={25} items={["You do not launch the app. You show what launching it would take, with evidence.", "Another pair must be able to run it from the README, and the CI must actually run.", "Costs are ranges against the brief's limits. The recommendation can be “no”."]} />
+
+The last two dossier sections are **Handover, security and the route to market** and **Decision and business case**. This page goes through both. The example is Anna's clinic from Parts 1 and 2, where the About screen has just been merged. Like every example on this site, it stays out of the area of your own brief.
+
+<Scene
+	title="Friday, 14:05: Anna again"
+	messages={[
+		{ who: 'client', name: 'Anna', text: 'The About screen looks great! The next group starts in January: 50 participants, six months. Should we use the app? And what will it cost us?' },
+		{ who: 'you', name: 'You', text: 'We will bring you a recommendation with the costs in two weeks. What can you spend before January, and how much each month after that?' },
+		{ who: 'client', name: 'Anna', text: '15,000 PLN for everything before January. After that, no more than 600 a month 🙏' },
+		{ who: 'agent', name: 'Copilot', text: 'I can draft a launch plan: App Store submission, a marketing strategy and a growth roadmap.' },
+		{ who: 'you', name: 'You', text: 'Thanks, but nobody asked for that. Anna needs a decision she can trust, not a launch plan.' },
+	]}
+/>
+
+## A real launch, and your project
+
+| | A real launch | Your project |
+|---|---|---|
+| **Running it** | signed builds, beta channels, store review | another pair runs it from the README in 10 minutes |
+| **Quality** | a test team, release criteria | CI that runs on every pull request, with a green run you can link |
+| **Security** | audits, penetration tests, policies | an agent policy, no secrets in the repository, synthetic data only |
+| **Regulation** | qualification by experts, CE marking if it is a device | the route on one page, the documents it needs, what an expert must confirm |
+| **Money** | contracts and invoices | costs as ranges, with sources, against the brief's two limits |
+| **Decision** | go live | a recommendation: adapt, buy, simplify, defer or abandon |
+
+Everything in the right-hand column is something you can **show**. That is the point: a dossier full of claims is weaker than one green run and one honest range.
+
+<Predict id="finish-blockers" question="Your project works on your laptop. What would stop another pair from running it tomorrow?">
+
+Usually not the code. It is everything you know and never wrote down: versions, setup steps, paths, where the keys come from, the tests that always fail on Linux. You cannot see these gaps yourself, because you fill them without noticing. The only way to find them is to watch someone else try.
+
+</Predict>
+
+## 1. The handover test
+
+The rules are simple:
+
+- **Another pair** runs your project, with **only the README** and **10 minutes**. You do not help.
+- The goal is set first, for example: *the server runs and the tests pass*.
+- They say aloud whatever stops them. You write every stop into a **gap log**.
+- You fix the gaps, and a third pair repeats the test.
+
+<HandoverRun />
+
+You can rehearse with an agent first: start a fresh session, give it only the README, and ask it to run the server and the tests. It is useful practice, but it is not the test. An agent searches the repository and fills the gaps silently, which is exactly what a new person cannot do.
+
+```text title="Prompt: review the README before the handover test"
+Read only README.md. Do not open any other file.
+List every step a newcomer must take to run the server and the tests.
+For each step, say what the README does not tell them: versions, order,
+paths, where keys come from, known failures.
+```
+
+## 2. CI that actually runs
+
+"CI configured" is a claim. A link to a green run on your pull request is evidence. Three traps are common:
+
+- the workflow file is not in `.github/workflows/` at the **root** of the repository, so GitHub never runs it;
+- the workflow runs, but not the tests, for example only `flutter analyze`;
+- it is green because the tests were skipped or never found.
+
+In the dossier, write what the CI checks and link one green run. The [quality gate in Part 2](../../ai-sdlc/code-and-gate/#stage-gate) shows a minimal workflow.
+
+<Quiz
+	question="Your README says &quot;CI: configured&quot;. The workflow file is <code>mood_tracker/.github/workflows/test.yml</code>, and the Actions tab of your repository is empty. What do you write in the dossier?"
+	options={[
+		'CI: configured, see the workflow file',
+		'CI: not running yet. GitHub reads workflows only from .github/workflows at the repository root',
+		'CI: green',
+		'CI: ask the agent whether it works',
+	]}
+	answer={1}
+	why={[
+		'A file that never runs checks nothing. The empty Actions tab is the evidence.',
+		'',
+		'Nothing has run, so nothing is green.',
+		'The agent will probably say yes. The Actions tab answers the question better.',
+	]}
+	explain="Move the file to the root, push, and link the green run. Then break one test on purpose and check that the CI turns red."
+/>
+
+## 3. An agent policy
+
+Part 2 explains why every tool is also a way in, and why no session should have all three parts of the [lethal trifecta](../../ai-sdlc/agents/#every-tool-is-also-a-way-in): private data, untrusted content, and a way to send data out. The agent policy turns this into rules for your repository. Keep it to one page.
+
+```text title="docs/agent-policy.md (template)"
+Permissions   The agent works on a branch, never on main. Terminal commands
+              need approval, except: flutter test, flutter analyze, pytest.
+Secrets       No secrets in the repository or in the agent's context.
+              .env is in .gitignore; CI keys live in Actions secrets.
+MCP servers   Only these, with pinned versions: <list>. No session gets
+              private data, untrusted content and a way out all at once.
+Approval      Every change goes through a pull request that a person reviews.
+              The CI must be green before merging.
+Disclosure    AI-assisted commits carry the AI-assisted:, Decision: and
+              Verified: lines; rejected attempts go to dossier/rejected.csv.
+Data          Synthetic data only. No real personal or health data in prompts,
+              logs, screenshots or the repository.
+```
+
+<Sorter
+	title="Fine in your policy, or change it?"
+	bins={[
+		{ key: 'ok', label: 'Fine', tone: 'tool' },
+		{ key: 'change', label: 'Change it', tone: 'agent' },
+	]}
+	items={[
+		{ text: 'The agent may run any terminal command without asking, to save time.', bin: 'change', why: 'Allow a short list of safe commands and ask about the rest. One command that sends a file to an unknown address is all an attack needs.' },
+		{ text: 'CI keys are stored in the repository’s Actions secrets.', bin: 'ok', why: 'The workflow can use them, and they never appear in the code or the logs.' },
+		{ text: 'In one session, the agent reads issues written by anyone, can open <code>.env</code>, and can post comments.', bin: 'change', why: 'All three parts of the lethal trifecta at once. Take one away; here, access to <code>.env</code> is the easiest.' },
+		{ text: 'We added an MCP server from a blog post and did not read its tool descriptions.', bin: 'change', why: 'The model reads every tool description, and you did not. Read them, pin the version, or do not install it.' },
+		{ text: 'Every AI-assisted commit has <code>Verified:</code> lines with commands we ran ourselves.', bin: 'ok', why: 'This is what makes the log evidence rather than a diary.' },
+		{ text: 'To reproduce a bug, we paste a participant’s real message into the chat.', bin: 'change', why: 'Never. Reproduce it with synthetic data. Real health data does not go into any prompt.' },
+		{ text: 'The agent works on a branch, and a person merges after review.', bin: 'ok', why: 'The agent proposes, a person decides. The branch limits the damage of a bad run.' },
+	]}
+/>
+
+## 4. The route to market, on one page
+
+You do not certify anything. You show **which route** the intended purpose leads to, **which documents** that route needs, and **what an expert must confirm**. Start from the four-line [intended purpose](../../product/purpose/) you wrote in Part 1: the purpose and the functions decide.
+
+**In every case:**
+- the GDPR: health data is a special category (Article 9); say what the legal basis is, where the data is stored and who can see it, and whether a data protection impact assessment (DPIA) is needed;
+- the app stores' rules for health apps;
+- the ethics committee's conditions for the study.
+
+**If it is a medical device, also:**
+- a class under Rule 11 of the MDR; from class IIa upwards, a notified body takes part in the conformity assessment;
+- technical documentation (MDR Annexes II and III), quality management (ISO 13485), the software life cycle (IEC 62304), risk management (ISO 14971), usability (IEC 62366-1), a clinical evaluation, and the CE mark;
+- after launch, post-market surveillance (Articles 83–86) and vigilance (Article 87).
+
+```text title="docs/route-to-market.md (template)"
+Intended purpose  <four lines, quoted from the client, with the date>
+Qualification     not a medical device / a medical device / not sure
+Reasoning         <which words in the purpose decide it; MDCG 2019-11>
+In every case     GDPR: <legal basis, storage, access, DPIA yes / no / to check>
+                  store rules for health apps; ethics committee conditions
+If a device       class <I / IIa / IIb / III> under Rule 11, and the documents
+Must confirm      <what a regulatory expert or the data protection officer
+                  must check before anyone relies on this page>
+What changes it   <the sentence or function that would change the route>
+```
+
+The last line is the most useful one. It tells the client which requests are not "small changes".
+
+<Quiz
+	question="Your page says: not a medical device. During the panel, Anna asks: &quot;Could the app also suggest to our doctors which participants need a change in their therapy?&quot; What do you answer?"
+	options={[
+		'Yes, it is a small change to the code',
+		'That changes the intended purpose and could make the app a medical device, so the route and the costs change. We can say what it would take, but not add it now',
+		'No, apps are not allowed to do that',
+		'Yes, if we call it a wellness feature',
+	]}
+	answer={1}
+	why={[
+		'Small in code, large in regulation. Information used to decide on treatment is exactly what Rule 11 covers.',
+		'',
+		'Apps can do it, as medical devices, with everything that comes with that.',
+		'The name does not decide. What the function does, and what it is for, decides.',
+	]}
+	explain="This is the &quot;What changes it&quot; line of your route-to-market page in action. Write the request into the client log, and answer it in the recommendation."
+/>
+
+## 5. Costs against the brief's limits
+
+Your brief gives two limits: the **budget** and the **monthly maintenance**. Compare your costs with both. The total cost of ownership adds the one-off work, the running costs over the study and the client's own time. The cost per participant per month makes it comparable with the other options from [Part 1](../../product/options-and-recommendation/), including the ones without software.
+
+<BriefFit />
+
+With the example numbers, the one-off costs fit even at the top of the range, but the monthly range crosses Anna's limit. Two guesses cause it: the hourly rate and the maintenance hours. Agree the rate with Anna and the range narrows, but it still crosses the limit: the maintenance hours decide. Your log is the best source for them. How long did your last dependency update really take?
+
+The cost of working with agents belongs in the business case too, and your log already holds it. One query is enough:
+
+```sql title="Agent work in numbers (duckdb, run from the repository root)"
+SELECT decyzja AS decision,
+       count(*) AS tasks,
+       sum(TRY_CAST(czas_min AS INTEGER)) AS minutes
+FROM read_csv('dossier/agent_log.csv', all_varchar = true)
+GROUP BY decyzja
+ORDER BY tasks DESC;
+```
+
+The column names come from the course's log template. Report the minutes including checking, and how many tasks you accepted, revised and rejected. Where a cost is unknown, write `unknown` rather than a guess.
+
+## 6. A recommendation, with evidence
+
+There are five possible recommendations:
+- **adapt** the prototype;
+- **buy** an existing product;
+- **simplify**: a smaller version, or no software at all;
+- **defer** until a fact or a decision arrives;
+- **abandon**.
+
+The one-page structure is the same as in [Part 1](../../product/options-and-recommendation/#recommendation). What is new now is evidence. Each claim in your recommendation and your pitch has one of these behind it:
+- **technical evidence**: tests, CI, measurements;
+- **usability evidence**: people who used it;
+- **clinical evidence**: an effect on health. You will not have any, and that is fine, as long as you say so;
+- **no evidence**.
+
+<Sorter
+	title="What is behind each claim in the pitch?"
+	bins={[
+		{ key: 'tech', label: 'Technical evidence', tone: 'tool' },
+		{ key: 'use', label: 'Usability evidence', tone: 'you' },
+		{ key: 'none', label: 'No evidence', tone: 'agent' },
+	]}
+	items={[
+		{ text: 'All six acceptance criteria of the About screen pass in CI (run linked).', bin: 'tech', why: 'Tests against agreed criteria, and anyone can open the run.' },
+		{ text: 'In a quick test, 4 of 5 classmates found the contact on the About screen without help.', bin: 'use', why: 'Weak usability evidence: classmates are not participants. Say who tested it and how many.' },
+		{ text: 'Participants will feel safer knowing whom to contact.', bin: 'none', why: 'A reasonable hope. Nobody has measured it.' },
+		{ text: 'With the server switched off, the screen shows “Server: unavailable” after 5 seconds.', bin: 'tech', why: 'A test with a server that never answers. A measured edge case, not a guess.' },
+		{ text: 'The About screen will cut support calls by about 30%.', bin: 'none', why: 'A precise number that nobody measured. A pilot could measure it; until then, leave it out.' },
+		{ text: 'Another pair ran the server and the tests from the README in 5 minutes.', bin: 'tech', why: 'The handover test: evidence that the project can be maintained by someone else.' },
+		{ text: 'Similar apps improve engagement in mood studies.', bin: 'none', why: 'Evidence about other apps, if it exists at all, is not evidence about this one. Open the source, or drop the claim.' },
+	]}
+/>
+
+<Quiz
+	question="The one-off costs fit the budget. You agreed the rate with Anna, and the monthly costs are now 390–730 PLN against her limit of 600, mostly because of the maintenance hours you guessed. The next group starts in January. What do you recommend?"
+	options={[
+		'Adapt: the middle value, 500 PLN, is under the limit',
+		'Abandon: it might be over the limit',
+		'Adapt, on one condition: agree this week who does the maintenance and how many hours it takes. If it needs more than about 3.5 hours a month, simplify instead',
+		'Defer until the study ends',
+	]}
+	answer={2}
+	why={[
+		'The middle value hides the range. Part of it is over the limit, and you know why.',
+		'Uncertain is not the same as too expensive. Find the number that decides, then recommend.',
+		'',
+		'Deferring makes sense when you wait for a fact that will arrive later. This fact you can get this week.',
+	]}
+	explain="The limit is reached at (600 − 50) ÷ 150 ≈ 3.7 hours a month, so 3.5 leaves a small margin. A recommendation with a condition names the fact that decides and says what happens either way. The options from Part 1 without new software stay on the table."
+/>
+
+## 7. The client panel: five minutes
+
+| Time | What |
+|---|---|
+| 0:00–0:30 | The decision in one sentence: what you recommend |
+| 0:30–1:30 | The need, and the evidence you have: what you checked, and how |
+| 1:30–3:00 | The options and their costs against the limits, as ranges |
+| 3:00–4:00 | Risks, the route to market, and what would change your recommendation |
+| 4:00–5:00 | What you need from the client: a decision, a fact, a date |
+
+If you show the app, keep it under 30 seconds and put it inside the evidence minute. A long demo eats the time you need for the decision.
+
+Expect these questions: *How do you know?* *What does it cost each month, including our time?* *Is it a medical device?* *Who maintains it after you leave?* *What if we say no?*
+
+<Quiz
+	question="During the panel, Anna asks: &quot;So is the app safe to use?&quot; What do you answer?"
+	options={[
+		'Yes, all the tests pass',
+		'We checked what we could: tests and CI for these functions, a handover test, an agent policy, synthetic data only. We have not tested it with participants, and no expert has confirmed the route yet. Those are the next steps',
+		'Safety is not our responsibility',
+		'The agent reviewed the code and found no problems',
+	]}
+	answer={1}
+	why={[
+		'Tests show that the functions you tested work. “Safe” is a much bigger claim.',
+		'',
+		'The decision is the client’s, but they make it on your evidence. Say what it covers.',
+		'An agent’s review is a hypothesis, like everything an agent says, until you check it.',
+	]}
+	explain="The answer lists what was checked and what was not. That is what makes it believable."
+/>
+
+AI is useful for rehearsing the panel:
+
+```text title="Prompt: attack your pitch"
+Here are our five-minute pitch and our dossier. Play a sceptical client.
+Ask the five questions we are least prepared for. For every claim in the
+pitch, say whether the dossier has technical evidence, usability evidence
+or no evidence for it. Do not suggest new features.
+```
+
+<Checklist
+	id="project-finish"
+	title="Before the last lab"
+	items={[
+		'Another pair ran our project from the README in 10 minutes, and we fixed the gaps they found.',
+		'The CI runs on every pull request, and the dossier links a green run.',
+		'The agent policy is in the repository, and our agent setup follows it.',
+		'The route to market starts from the intended purpose, lists the documents, and says what an expert must confirm.',
+		'Every cost has a source or is marked as a guess, and the result is a range against both limits of the brief.',
+		'The cost of working with agents comes from the log, not from memory.',
+		'We recommend one of the five options, with evidence for each claim and what would change it.',
+		'The pitch fits in five minutes, and we have practised the hard questions.',
+		'There is no real personal or health data anywhere: repository, prompts, screenshots or slides.',
+	]}
+/>
+
+## What this means for you
+
+- **Show, don't claim.** A green run, a gap log, a range with sources.
+- **Someone else must be able to run it.** Watch them try, and write down every stop.
+- **An agent policy lists what the agent cannot do**, and your setup follows it.
+- **The intended purpose decides the route.** An expert confirms it.
+- **Costs are ranges against limits**, and the client's time counts too.
+- **"Simplify" and "abandon" are good recommendations** when the evidence points there.
+
+<AtWork>A team that can hand a project over in ten minutes can also bring a new person in quickly. A handover test is cheap practice for both, and an honest cost range is what makes a client trust your next estimate.</AtWork>
+
+**Read more:**
+- Part 1: [Intended purpose](../../product/purpose/) and [Options and recommendation](../../product/options-and-recommendation/).
+- Part 2: [From a prompt to an agent](../../ai-sdlc/agents/) (the lethal trifecta) and [Code and the gate](../../ai-sdlc/code-and-gate/) (CI).
+- GitHub Docs, [*Workflow syntax for GitHub Actions*](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) and [*Using secrets in GitHub Actions*](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets).
+- Regulation (EU) 2017/745 on medical devices (MDR): [eur-lex.europa.eu](https://eur-lex.europa.eu/eli/reg/2017/745/oj).
+- MDCG 2019-11, qualification and classification of software: [health.ec.europa.eu](https://health.ec.europa.eu/medical-devices-sector/new-regulations/guidance-mdcg-endorsed-documents-and-other-guidance_en).
+- Regulation (EU) 2016/679 (GDPR): [eur-lex.europa.eu](https://eur-lex.europa.eu/eli/reg/2016/679/oj).
+- DuckDB, [*Reading CSV files*](https://duckdb.org/docs/stable/data/csv/overview).
+
+<Done />

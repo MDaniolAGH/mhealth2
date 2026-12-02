@@ -1,0 +1,176 @@
+---
+/**
+ * Does it fit the brief? One-off and monthly costs against the brief's two
+ * limits (budget and monthly maintenance). Every cost input says where it
+ * came from: a price list or quote, the pair's own log, or a guess. Guesses
+ * widen the result into a range (-25% to +50%), and the verdict reports
+ * "can't tell yet" when a range crosses a limit. Illustrative defaults for
+ * Anna's clinic. English and Polish.
+ */
+import { langOf } from '../i18n/ui';
+const lang = langOf(Astro);
+
+type Src = 'quote' | 'log' | 'guess';
+type Input = { short?: string; key: string; label: string; unit: string; value: number; step: number; src?: Src; where: string };
+const copy = {
+	en: {
+		kicker: 'Does it fit the brief?',
+		intro: 'Anna’s clinic, the next group. The numbers are illustrative. Change them, and say where each cost came from.',
+		cur: 'PLN',
+		srcLabels: { quote: '🧾 Price list or quote', log: '📒 Our log', guess: '🤔 Our guess' },
+		where: 'Where to look',
+		groups: { once: 'Once, before the study', month: 'Every month during the study', study: 'The study', limits: 'The brief’s limits' },
+		inputs: [
+			{ short: 'the work hours', key: 'hours', group: 'once', label: 'Work to adapt and release', unit: 'h', value: 60, step: 5, src: 'log', where: 'Your agent log and commits: the Time lines show how long similar changes really took, including checking. Add a range from your three-point estimate.' },
+			{ short: 'the hourly rate', key: 'rate', group: 'once', label: 'Hourly rate', unit: 'PLN/h', value: 150, step: 10, src: 'guess', where: 'Ask the client what an hour of a developer costs them, or use the rate in your brief. Used for the monthly hours too.' },
+			{ short: 'the fees', key: 'fees', group: 'once', label: 'Developer accounts and other fees', unit: 'PLN', value: 500, step: 50, src: 'quote', where: 'Apple’s and Google’s current price pages. Check them on the day you write the number, and note the date.' },
+			{ short: 'the server cost', key: 'hosting', group: 'month', label: 'Server and domain', unit: 'PLN', value: 50, step: 10, src: 'quote', where: 'The hosting provider’s price list, or what the university charges for a virtual machine.' },
+			{ short: 'the maintenance hours', key: 'maint', group: 'month', label: 'Maintenance: updates, fixes, store requirements', unit: 'h', value: 3, step: 1, src: 'guess', where: 'Your log: how long did the last library or Flutter update take? Store rules also change every year.' },
+			{ key: 'staff', group: 'month', label: 'Client’s staff time: support calls, accounts', unit: 'h', value: 6, step: 1, where: 'Ask the client. It is not in your budget, but it is a real cost for them.' },
+			{ key: 'people', group: 'study', label: 'Participants', unit: '', value: 50, step: 5, where: 'From the brief.' },
+			{ key: 'months', group: 'study', label: 'Months', unit: '', value: 6, step: 1, where: 'From the brief.' },
+			{ key: 'budget', group: 'limits', label: 'Budget for the one-off costs', unit: 'PLN', value: 15000, step: 500, where: 'From the brief. If your budget must also cover the running costs, compare it with the total below.' },
+			{ key: 'limit', group: 'limits', label: 'Monthly limit for maintenance', unit: 'PLN', value: 600, step: 50, where: 'From the brief.' },
+		] as (Input & { group: string })[],
+		oneOff: 'One-off costs', monthly: 'Monthly costs', total: 'Total over the study', per: 'Per participant per month', staff: 'Client’s staff time',
+		staffOut: '{h} h over the study, on top of your costs',
+		vs: 'limit {x}',
+		fits: '✓ fits', over: '✗ over', unsure: '⚠ can’t tell',
+		range: 'Middle value; range from guesses (−25% to +50%).',
+		vFit: 'Both costs fit their limits, even at the top of the ranges. Say so in the recommendation, with a source for every number.',
+		vOver: 'Over a limit even at the bottom of the range. Before you recommend, compare the other options: simplify, buy, defer, or no app at all.',
+		vUnsure: 'You can’t tell yet: a range crosses a limit. Replace a guess with a number you can trace. Guesses now: {g}.',
+	},
+	pl: {
+		kicker: 'Czy to się mieści w briefie?',
+		intro: 'Poradnia Anny, kolejna grupa. Liczby są przykładowe. Zmień je i zaznacz, skąd wziął się każdy koszt.',
+		cur: 'zł',
+		srcLabels: { quote: '🧾 Cennik lub oferta', log: '📒 Nasz dziennik', guess: '🤔 Nasze założenie' },
+		where: 'Gdzie szukać',
+		groups: { once: 'Jednorazowo, przed badaniem', month: 'Co miesiąc w trakcie badania', study: 'Badanie', limits: 'Limity z briefu' },
+		inputs: [
+			{ short: 'godziny pracy', key: 'hours', group: 'once', label: 'Praca nad adaptacją i wydaniem', unit: 'h', value: 60, step: 5, src: 'log', where: 'Dziennik pracy z agentem i commity: linie Time pokazują, ile naprawdę trwały podobne zmiany, łącznie ze sprawdzaniem. Dodaj przedział z estymacji trzypunktowej.' },
+			{ short: 'stawka godzinowa', key: 'rate', group: 'once', label: 'Stawka godzinowa', unit: 'zł/h', value: 150, step: 10, src: 'guess', where: 'Zapytaj klienta, ile kosztuje go godzina pracy programisty, albo weź stawkę z briefu. Ta sama stawka liczy się dla godzin miesięcznych.' },
+			{ short: 'opłaty', key: 'fees', group: 'once', label: 'Konta deweloperskie i inne opłaty', unit: 'zł', value: 500, step: 50, src: 'quote', where: 'Aktualne cenniki Apple i Google. Sprawdź je w dniu, w którym wpisujesz liczbę, i zapisz datę.' },
+			{ short: 'koszt serwera', key: 'hosting', group: 'month', label: 'Serwer i domena', unit: 'zł', value: 50, step: 10, src: 'quote', where: 'Cennik dostawcy hostingu albo opłata uczelni za maszynę wirtualną.' },
+			{ short: 'godziny utrzymania', key: 'maint', group: 'month', label: 'Utrzymanie: aktualizacje, poprawki, wymagania sklepów', unit: 'h', value: 3, step: 1, src: 'guess', where: 'Twój dziennik: ile trwała ostatnia aktualizacja biblioteki albo Fluttera? Zasady sklepów też zmieniają się co roku.' },
+			{ key: 'staff', group: 'month', label: 'Czas personelu klienta: telefony, konta', unit: 'h', value: 6, step: 1, where: 'Zapytaj klienta. Nie wchodzi do twojego budżetu, ale to dla niego realny koszt.' },
+			{ key: 'people', group: 'study', label: 'Uczestnicy', unit: '', value: 50, step: 5, where: 'Z briefu.' },
+			{ key: 'months', group: 'study', label: 'Miesiące', unit: '', value: 6, step: 1, where: 'Z briefu.' },
+			{ key: 'budget', group: 'limits', label: 'Budżet na koszty jednorazowe', unit: 'zł', value: 15000, step: 500, where: 'Z briefu. Jeśli budżet ma pokryć także koszty bieżące, porównaj go z sumą poniżej.' },
+			{ key: 'limit', group: 'limits', label: 'Miesięczny limit na utrzymanie', unit: 'zł', value: 600, step: 50, where: 'Z briefu.' },
+		] as (Input & { group: string })[],
+		oneOff: 'Koszty jednorazowe', monthly: 'Koszty miesięczne', total: 'Razem w czasie badania', per: 'Na uczestnika na miesiąc', staff: 'Czas personelu klienta',
+		staffOut: '{h} h w czasie badania, poza twoimi kosztami',
+		vs: 'limit {x}',
+		fits: '✓ mieści się', over: '✗ za drogo', unsure: '⚠ nie wiadomo',
+		range: 'Wartość środkowa; przedział z założeń (od −25% do +50%).',
+		vFit: 'Oba koszty mieszczą się w limitach, nawet na górnym końcu przedziałów. Napisz to w rekomendacji, ze źródłem każdej liczby.',
+		vOver: 'Limit przekroczony nawet na dolnym końcu przedziału. Zanim cokolwiek zarekomendujesz, porównaj inne opcje: uproszczenie, zakup, odroczenie albo rozwiązanie bez aplikacji.',
+		vUnsure: 'Jeszcze nie wiadomo: przedział przecina limit. Zastąp założenie liczbą, którą da się sprawdzić. Założenia teraz: {g}.',
+	},
+}[lang];
+const srcKeys = ['quote', 'log', 'guess'] as const;
+const groups = ['once', 'month', 'study', 'limits'] as const;
+const data = JSON.stringify({ cur: copy.cur, t: { vs: copy.vs, fits: copy.fits, over: copy.over, unsure: copy.unsure, vFit: copy.vFit, vOver: copy.vOver, vUnsure: copy.vUnsure, staffOut: copy.staffOut }, labels: Object.fromEntries(copy.inputs.map((i) => [i.key, i.short ?? i.label])) });
+---
+
+<div class="biz-widget bfit not-content" data-bfit={data}>
+	<p class="biz-kicker">{copy.kicker}</p>
+	<p class="biz-intro">{copy.intro}</p>
+	<div class="bfit__groups">
+		{
+			groups.map((g) => (
+				<fieldset class={`bfit__group is-${g}`}>
+					<legend>{copy.groups[g]}</legend>
+					{copy.inputs
+						.filter((i) => i.group === g)
+						.map((i) => (
+							<div class="bfit__row" data-key={i.key} data-src={i.src ?? ''}>
+								<div class="bfit__head">
+									<label class="bfit__label" for={`bfit-${i.key}`}>{i.label}</label>
+									<span class="bfit__field">
+										<input id={`bfit-${i.key}`} type="number" min="0" step={i.step} value={i.value} data-k={i.key} />
+										{i.unit && <span class="bfit__unit">{i.unit}</span>}
+									</span>
+								</div>
+								{i.src && (
+									<div class="bfit__src" role="group" aria-label={i.label}>
+										{srcKeys.map((s) => (
+											<button type="button" class={`bfit__pill is-${s}`} data-src={s} aria-pressed={i.src === s ? 'true' : 'false'}>
+												{copy.srcLabels[s]}
+											</button>
+										))}
+									</div>
+								)}
+								<details class="bfit__where"><summary>{copy.where}</summary>{i.where}</details>
+							</div>
+						))}
+				</fieldset>
+			))
+		}
+	</div>
+	<div class="bfit__out" aria-live="polite">
+		<div class="bfit__card" data-card="once"><p class="bfit__cap">{copy.oneOff}</p><b data-out="once"></b><small data-out="onceR"></small><span class="bfit__badge" data-out="onceV"></span></div>
+		<div class="bfit__card" data-card="month"><p class="bfit__cap">{copy.monthly}</p><b data-out="month"></b><small data-out="monthR"></small><span class="bfit__badge" data-out="monthV"></span></div>
+		<div class="bfit__card"><p class="bfit__cap">{copy.total}</p><b data-out="total"></b><small data-out="totalR"></small></div>
+		<div class="bfit__card"><p class="bfit__cap">{copy.per}</p><b data-out="per"></b><small data-out="perR"></small></div>
+		<div class="bfit__card"><p class="bfit__cap">{copy.staff}</p><small data-out="staff"></small></div>
+	</div>
+	<p class="bfit__range">{copy.range}</p>
+	<p class="bfit__verdict" data-out="verdict"></p>
+</div>
+
+<script>
+	document.querySelectorAll<HTMLElement>('.bfit').forEach((box) => {
+		const cfg = JSON.parse(box.dataset.bfit!);
+		const lang = document.documentElement.lang || 'en';
+		const fmt = (x: number) => `${Math.round(x).toLocaleString(lang)} ${cfg.cur}`;
+		const row = (k: string) => box.querySelector<HTMLElement>(`.bfit__row[data-key="${k}"]`)!;
+		const val = (k: string) => Math.max(0, Number(box.querySelector<HTMLInputElement>(`input[data-k="${k}"]`)!.value) || 0);
+		// low / mid / high for one input: a guess widens to -25% .. +50%
+		const tri = (k: string): [number, number, number] => {
+			const v = val(k);
+			return row(k).dataset.src === 'guess' ? [v * 0.75, v, v * 1.5] : [v, v, v];
+		};
+		const out = (k: string) => box.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
+		const verdict = (r: number[], lim: number) => (r[2] <= lim ? 'fits' : r[0] > lim ? 'over' : 'unsure');
+		const render = () => {
+			const [h, rate, fees, host, maint] = ['hours', 'rate', 'fees', 'hosting', 'maint'].map(tri);
+			const once = [0, 1, 2].map((i) => h[i] * rate[i] + fees[i]);
+			const month = [0, 1, 2].map((i) => host[i] + maint[i] * rate[i]);
+			const months = val('months'), people = val('people');
+			const total = [0, 1, 2].map((i) => once[i] + months * month[i]);
+			const per = total.map((x) => (people && months ? x / people / months : 0));
+			const rng = (r: number[]) => (r[0] === r[2] ? '' : `${fmt(r[0])} – ${fmt(r[2])}`);
+			out('once').textContent = fmt(once[1]); out('onceR').textContent = rng(once);
+			out('month').textContent = fmt(month[1]); out('monthR').textContent = rng(month);
+			out('total').textContent = fmt(total[1]); out('totalR').textContent = rng(total);
+			out('per').textContent = fmt(per[1]); out('perR').textContent = rng(per);
+			out('staff').textContent = String(cfg.t.staffOut).replace('{h}', String(Math.round(val('staff') * months)));
+			const vOnce = verdict(once, val('budget')), vMonth = verdict(month, val('limit'));
+			const badge = (k: string, v: string, lim: number) => {
+				const b = out(k);
+				b.textContent = `${cfg.t[v]} · ${String(cfg.t.vs).replace('{x}', fmt(lim))}`;
+				b.dataset.tone = v;
+			};
+			badge('onceV', vOnce, val('budget'));
+			badge('monthV', vMonth, val('limit'));
+			const v = out('verdict');
+			const guesses = Array.from(box.querySelectorAll<HTMLElement>('.bfit__row[data-src="guess"]')).map((r) => cfg.labels[r.dataset.key!]);
+			if (vOnce === 'over' || vMonth === 'over') { v.textContent = cfg.t.vOver; v.dataset.tone = 'over'; }
+			else if (vOnce === 'unsure' || vMonth === 'unsure') { v.textContent = String(cfg.t.vUnsure).replace('{g}', guesses.join(', ')); v.dataset.tone = 'unsure'; }
+			else { v.textContent = cfg.t.vFit; v.dataset.tone = 'fits'; }
+		};
+		box.querySelectorAll<HTMLButtonElement>('.bfit__pill').forEach((p) =>
+			p.addEventListener('click', () => {
+				const r = p.closest<HTMLElement>('.bfit__row')!;
+				r.dataset.src = p.dataset.src;
+				r.querySelectorAll('.bfit__pill').forEach((x) => x.setAttribute('aria-pressed', x === p ? 'true' : 'false'));
+				render();
+			}),
+		);
+		box.querySelectorAll('input').forEach((i) => i.addEventListener('input', render));
+		render();
+	});
+</script>

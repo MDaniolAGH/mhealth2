@@ -44,7 +44,7 @@ export default defineConfig({
 			],
 			editLink: { baseUrl: 'https://github.com/MDaniolAGH/mhealth2/edit/main/' },
 			lastUpdated: true,
-			customCss: ['./src/styles/theme.css', './src/styles/sdlc.css', './src/styles/learn.css', './src/styles/biz.css', './src/styles/llm.css', './src/styles/ideation.css'],
+			customCss: ['./src/styles/theme.css', './src/styles/sdlc.css', './src/styles/learn.css', './src/styles/biz.css', './src/styles/llm.css', './src/styles/ideation.css', './src/styles/project.css'],
 			sidebar: [
 				{ label: 'Start here', translations: { pl: 'Zacznij tutaj' }, link: '/' },
 				{
@@ -84,6 +84,7 @@ export default defineConfig({
 					items: [
 						{ label: 'How LLMs work', translations: { pl: 'Jak działają LLM-y' }, slug: 'extra/how-llms-work' },
 						{ label: 'AI in product discovery', translations: { pl: 'AI w odkrywaniu produktu' }, slug: 'extra/product-discovery' },
+						{ label: 'Finishing your project', translations: { pl: 'Domknięcie projektu' }, slug: 'extra/finishing-your-project' },
 					],
 				},
 				{ label: 'Glossary', translations: { pl: 'Słowniczek' }, slug: 'glossary' },
