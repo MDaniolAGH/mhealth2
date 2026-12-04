@@ -1,7 +1,7 @@
 ---
 draft: true
 title: '3. Release: jak aplikacja trafia na telefony'
-description: Jak aplikacja do badania trafia do użytkowników, co sprawdzają sklepy, privacy labels, wersje i buildy oraz checklista jakości dla release'u mobilnego.
+description: Jak aplikacja badawcza trafia do użytkowników, co sprawdzają sklepy, czym są privacy labels, jak działają wersje i buildy oraz checklista jakości dla release'u mobilnego.
 ---
 
 import Quiz from '../../../../components/Quiz.astro';
@@ -12,43 +12,43 @@ import Tldr from '../../../../components/Tldr.astro';
 import AtWork from '../../../../components/AtWork.astro';
 import Done from '../../../../components/Done.astro';
 
-<Tldr minutes={7} items={["Aplikacja do badania rzadko potrzebuje publicznego sklepu: często wystarczą kanały beta.", "Sklepy sprawdzają tekst, privacy labels i twierdzenia o zdrowiu, a nie tylko kod.", "Testuj build release na prawdziwych telefonach, a nie build debug na swoim."]} />
+<Tldr minutes={7} items={["Aplikacja badawcza rzadko potrzebuje publicznego sklepu – często wystarczą kanały beta.", "Sklepy sprawdzają opis, privacy labels i twierdzenia zdrowotne, a nie tylko sam kod.", "Testuj build release na prawdziwych telefonach, a nie build debug na swoim."]} />
 
 ## Jak aplikacja trafi do 50 uczestników?
 
-| Kanał | Kiedy się sprawdza | Uważaj na |
+| Kanał | Kiedy się sprawdza | Na co uważać |
 |---|---|---|
 | **TestFlight** (iOS) | zamknięte grupy; do 10 000 zewnętrznych testerów | zewnętrzni testerzy wymagają przejścia Beta App Review; **każdy build wygasa po 90 dniach** |
-| **Google Play closed testing** | znana lista testerów na Androidzie | obowiązują te same zasady co dla publicznej aplikacji, łącznie z deklaracją dotyczącą zdrowia |
+| **Google Play closed testing** | znana lista testerów na Androidzie | obowiązują te same zasady co dla aplikacji publicznej, łącznie z deklaracją dotyczącą zdrowia |
 | **Publikacja w sklepie** | każdy może znaleźć i zainstalować aplikację | pełne review; opis jest publiczny, więc liczy się w nim każde słowo |
 
 <Predict id="ninety" question="Badanie kliniki trwa pół roku, a uczestnicy z iPhone'ami dostają aplikację przez TestFlight. Co się stanie w czwartym miesiącu, jeśli nic nie zrobisz?">
 
-Build **wygaśnie po 90 dniach** i w środku badania aplikacja przestanie działać uczestnikom z iPhone'ami. Półroczne badanie wymaga co najmniej jednego nowego buildu, wgranego i zatwierdzonego na czas, oraz krótkiej wiadomości do uczestników. To typowy szczegół, który – jeśli nikt go nie zaplanuje – kończy się kryzysem w zespole wsparcia.
+Build **wygaśnie po 90 dniach** i w połowie badania aplikacja przestanie działać u uczestników korzystających z iPhone'ów. Półroczne badanie wymaga co najmniej jednego nowego buildu, przesłanego i zatwierdzonego z wyprzedzeniem, oraz krótkiej wiadomości do uczestników. To dokładnie ten drobiazg, który – jeśli nikt go nie zaplanuje – zamienia się w kryzys w zespole wsparcia.
 
 </Predict>
 
 ## Co sprawdzają sklepy
 
-Review w sklepie nie dotyczy tylko awarii. W aplikacjach zdrowotnych tekst i dane są równie ważne:
+Review w sklepie nie dotyczy wyłącznie awarii. W aplikacjach zdrowotnych treść i dane mają takie samo znaczenie:
 
-- **Twierdzenia medyczne.** Zgodnie z App Store Review Guidelines Apple'a (pkt 1.4.1) aplikacja medyczna może zostać poproszona o dokumenty potwierdzające dopuszczenie regulacyjne. Twierdzenia, których nie obejmuje intended purpose, to najszybsza droga do odrzucenia.
-- **Deklaracja dotycząca zdrowia.** Google Play wymaga, żeby **każda** aplikacja wypełniła w Play Console deklarację dotyczącą aplikacji zdrowotnych – także taka, która nie ma żadnych funkcji zdrowotnych.
-- **Privacy labels.** Sekcje *App Privacy* u Apple'a i *Data safety* w Google Play muszą się zgadzać z tym, co aplikacja naprawdę zbiera. Wypełniaj je na podstawie inwentaryzacji danych, a nie z pamięci.
-- **Zasady platform.** Na przykład od 31 sierpnia 2026 r. Google Play wymaga, żeby nowe aplikacje i aktualizacje miały jako docelową wersję Androida 16 (API level 36). Takie zasady zmieniają się co roku.
+- **Twierdzenia medyczne.** Zgodnie z App Store Review Guidelines Apple'a (pkt 1.4.1) aplikacja medyczna może zostać poproszona o dokumenty potwierdzające dopuszczenie regulacyjne. Obietnice wykraczające poza intended purpose to najkrótsza droga do odrzucenia.
+- **Deklaracja dotycząca zdrowia.** Google Play wymaga, żeby **każda** aplikacja miała wypełnioną w Play Console deklarację dotyczącą aplikacji zdrowotnych – nawet taka, która nie zawiera żadnych funkcji zdrowotnych.
+- **Privacy labels.** Sekcje *App Privacy* w App Store i *Data safety* w Google Play muszą wiernie oddawać to, co aplikacja naprawdę zbiera. Wypełniaj je na podstawie inwentaryzacji danych, a nie z pamięci.
+- **Zasady platform.** Na przykład od 31 sierpnia 2026 r. Google Play wymaga, aby nowe aplikacje i aktualizacje były budowane pod Androida 16 (docelowy poziom API 36). Takie wymagania zmieniają się co roku.
 
 <Scene
 	title="Wtorek: review bety"
 	messages={[
-		{ who: 'other', name: 'Review w sklepie', text: 'Opis aplikacji zawiera twierdzenia dotyczące zdrowia („wspiera twoje zdrowie psychiczne”). Prześlij dokumentację potwierdzającą dopuszczenie regulacyjne albo popraw opis.' },
-		{ who: 'you', name: 'Ty', text: 'To zdanie napisał Copilot i mi umknęło. 🙈 Zamieniam je na cel z docs/product.md, słowo w słowo.' },
+		{ who: 'other', name: 'Review w sklepie', text: 'Opis aplikacji zawiera twierdzenia dotyczące zdrowia („wspiera twoje zdrowie psychiczne”). Prześlij dokumentację potwierdzającą dopuszczenie regulacyjne albo zmień opis.' },
+		{ who: 'you', name: 'Ty', text: 'To zdanie dopisał Copilot i mi umknęło. 🙈 Zamieniam je na intended purpose z docs/product.md, słowo w słowo.' },
 		{ who: 'client', name: 'Anna', text: 'Szczerze mówiąc, dobrze, że to wyłapali. To zdanie zaniepokoiłoby też naszą komisję.' },
 	]}
 />
 
 ## Wersje i buildy
 
-Każdy release ma **wersję** (to, co widzą użytkownicy, np. `1.3.0`) i **numer buildu** (wskazuje konkretny build, np. `12`). Ekran About z części 2 pokazuje oba, więc zespół wsparcia wie, którego buildu używa uczestnik. Do każdego buildu pisz **release notes**, a jeśli sklep na to pozwala, wypuszczaj aplikację stopniowo (staged rollout w Google Play, phased release w App Store), żeby wadliwy build trafił tylko do niewielu osób.
+Każdy release ma **wersję** (widoczną dla użytkowników, np. `1.3.0`) i **numer buildu** (wskazujący konkretne wydanie, np. `12`). Ekran About z części 2 wyświetla oba, dzięki czemu zespół wsparcia od razu wie, z którego buildu korzysta uczestnik. Do każdego wydania przygotowuj **release notes**, a tam, gdzie sklep na to pozwala, wdrażaj aktualizacje stopniowo (*staged rollout* w Google Play, *phased release* w App Store), żeby wadliwy build dotarł tylko do niewielkiej grupy osób.
 
 ```bash title="Buildy release (Flutter)"
 flutter build appbundle --release --build-name=1.3.0 --build-number=12 \
@@ -57,7 +57,7 @@ flutter build ipa --release --build-name=1.3.0 --build-number=12 \
   --dart-define=APP_VERSION=1.3.0+12 --dart-define=API_BASE_URL=https://…
 ```
 
-Klucze do podpisywania i keystore'y nigdy nie trafiają do repozytorium. Konta deweloperskie też kosztują: w chwili pisania tego tekstu około 99 USD rocznie u Apple'a i jednorazowo 25 USD w Google. Zanim zaplanujesz budżet, sprawdź aktualne ceny.
+Klucze do podpisywania aplikacji i pliki keystore nigdy nie trafiają do repozytorium. Konta deweloperskie również kosztują: w chwili pisania tego tekstu około 99 USD rocznie w Apple i jednorazowo 25 USD w Google. Zanim zaplanujesz budżet, sprawdź aktualne stawki.
 
 ## Checklista release'u mobilnego
 
@@ -66,39 +66,39 @@ Klucze do podpisywania i keystore'y nigdy nie trafiają do repozytorium. Konta d
 	title="Zanim build trafi do uczestników"
 	items={[
 		'Przetestowany jako build <b>release</b> na prawdziwych telefonach: starszym Androidzie i małym iPhonie',
-		'Sprawdzony powiększony tekst i etykiety dla czytnika ekranu; czytelny tryb ciemny',
-		'Tylko te uprawnienia, których aplikacja naprawdę potrzebuje',
-		'W buildzie nie zostały ustawienia debug, konta testowe ani nieszyfrowany ruch',
-		'Raportowanie awarii nie wysyła żadnych danych o zdrowiu',
-		'Zrzuty ekranu do sklepu zrobione wyłącznie na danych syntetycznych',
+		'Sprawdzony powiększony rozmiar tekstu, etykiety dla czytnika ekranu i czytelność trybu ciemnego',
+		'Wyłącznie uprawnienia, których aplikacja naprawdę potrzebuje',
+		'Brak ustawień debug, kont testowych i nieszyfrowanego ruchu (cleartext) w buildzie',
+		'Raportowanie awarii nie wysyła żadnych danych dotyczących zdrowia',
+		'Zrzuty ekranu do sklepu wykonane wyłącznie na danych syntetycznych',
 		'Opis w sklepie mieści się w intended purpose; deklaracja dotycząca zdrowia i privacy labels zgadzają się z inwentaryzacją danych',
-		'Wersja i numer buildu widoczne w aplikacji; release notes napisane',
-		'Termin następnego buildu wpisany do kalendarza, zanim cokolwiek wygaśnie',
+		'Wersja i numer buildu są widoczne w aplikacji; release notes są gotowe',
+		'Termin kolejnego buildu wpisany do kalendarza, zanim obecny wygaśnie',
 	]}
 />
 
 <Quiz
-	question="W sekcji privacy labels podajesz, że aplikacja „nie zbiera danych o zdrowiu”, bo wpisy o nastroju są przechowywane na twoim własnym serwerze. Czy to poprawne?"
+	question="W sekcji privacy labels deklarujesz, że aplikacja „nie zbiera danych o zdrowiu”, ponieważ wpisy o nastroju trafiają wyłącznie na twój własny serwer. Czy to poprawne?"
 	options={[
 		'Tak: w privacy labels liczy się tylko zbieranie danych przez zewnętrzne firmy',
 		'Tak: dane zostają w klinice, więc nie są zbierane',
-		'Nie: deklaracja musi opisywać wszystko, co zbiera aplikacja, łącznie z danymi wysyłanymi na twój własny serwer',
+		'Nie: deklaracja musi opisywać wszystko, co aplikacja zbiera – łącznie z danymi wysyłanymi na twój własny serwer',
 		'To bez znaczenia: nikt nie sprawdza sekcji privacy labels',
 	]}
 	answer={2}
 	why={[
-		'Oba sklepy pytają, co zbiera sama aplikacja, a nie tylko, co trafia do firm zewnętrznych. Zawsze sprawdzaj definicje obowiązujące w danym sklepie.',
-		'Wysyłanie danych z telefonu na jakikolwiek serwer jest zbieraniem danych w rozumieniu privacy labels.',
+		'Oba sklepy pytają o to, co zbiera sama aplikacja, a nie tylko o dane przekazywane firmom zewnętrznym. Zawsze sprawdzaj definicje obowiązujące w danym sklepie.',
+		'Przesyłanie danych z telefonu na jakikolwiek serwer jest zbieraniem danych w rozumieniu privacy labels.',
 		'',
-		'Błędna deklaracja to naruszenie regulaminu sklepu i złamana obietnica wobec użytkowników. Traktuj ją tak samo rygorystycznie jak kod – opieraj się na dowodach.',
+		'Błędna deklaracja to naruszenie zasad sklepu i złamana obietnica wobec użytkowników. Traktuj ją równie rygorystycznie jak kod – opieraj się na dowodach.',
 	]}
-	explain="Sekcje privacy labels opisują, jakie dane aplikacja zbiera i jak je wykorzystuje. Wypełniaj je na podstawie inwentaryzacji danych, tak samo jak dokumentację RODO."
+	explain="Sekcje privacy labels opisują, jakie dane aplikacja zbiera i jak je wykorzystuje. Przygotowuj je na podstawie inwentaryzacji danych – dokładnie tak samo jak dokumentację RODO."
 />
 
-<AtWork>Wypuszczanie aplikacji do sklepów – z podpisywaniem buildów, review, sekcją privacy labels i stopniowym wdrażaniem (staged rollout) – to umiejętność, której wielu programistów uczy się dopiero w pracy. Nawet jeden przeprowadzony release, choćby zamkniętej bety, zasługuje na osobny punkt w CV.</AtWork>
+<AtWork>Wypuszczanie aplikacji do sklepów – z podpisywaniem buildów, review, sekcją privacy labels i stopniowym wdrażaniem (staged rollout) – to umiejętność, którą wielu programistów zdobywa dopiero w pracy. Nawet jeden samodzielnie przeprowadzony release, choćby zamkniętej bety, zasługuje na osobny punkt w CV.</AtWork>
 
 :::tip[Zrób to w swoim projekcie]
-Zdecyduj, jak użytkownicy twojego klienta dostaliby aplikację (TestFlight, closed testing, publiczny sklep), i zapisz dlaczego. Naszkicuj privacy labels na podstawie inwentaryzacji danych i przejdź checklistę release'u dla jednego buildu release na prawdziwym telefonie.
+Zdecyduj, jak użytkownicy twojego klienta powinni otrzymać aplikację (TestFlight, closed testing, publiczny sklep), i uzasadnij wybór. Naszkicuj privacy labels na podstawie inwentaryzacji danych i przejdź checklistę release'u dla jednego buildu release na prawdziwym telefonie.
 :::
 
 <Done />

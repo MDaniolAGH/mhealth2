@@ -1,7 +1,7 @@
 ---
 draft: true
 title: '4. Business case i pilotaż'
-description: Całkowity koszt posiadania, koszt miesięczny na uczestnika, pilotaż z kryteriami sukcesu ustalonymi z góry i decyzja go/no-go, w której „nie” jest realną opcją.
+description: Całkowity koszt posiadania, koszt miesięczny na uczestnika, pilotaż z kryteriami sukcesu ustalonymi z góry oraz decyzja go/no-go, w której „nie” jest realną opcją.
 ---
 
 import CostCalc from '../../../../components/CostCalc.astro';
@@ -12,35 +12,35 @@ import Tldr from '../../../../components/Tldr.astro';
 import AtWork from '../../../../components/AtWork.astro';
 import Done from '../../../../components/Done.astro';
 
-<Tldr minutes={6} items={["Całkowity koszt = praca jednorazowa + koszty bieżące + czas samego klienta.", "Koszt miesięczny na uczestnika pozwala uczciwie porównywać opcje.", "Ustal kryteria sukcesu pilotażu, zanim pilotaż się zacznie. „Nie” to pełnoprawny wynik."]} />
+<Tldr minutes={6} items={["Całkowity koszt = praca jednorazowa + koszty bieżące + czas samego klienta.", "Koszt miesięczny na uczestnika pozwala uczciwie porównywać różne opcje.", "Ustal kryteria sukcesu pilotażu, zanim ten się zacznie. „Nie” to pełnoprawny wynik."]} />
 
 ## Ile to naprawdę kosztuje?
 
-Zbudowanie aplikacji to tylko najbardziej widoczna część wydatków. O kosztach bieżących łatwo zapomnieć – a składają się na nie hosting, wsparcie, aktualizacje po zmianach w Androidzie i iOS, opłaty w sklepach oraz czas pracowników klienta. **Całkowity koszt posiadania** (TCO) sumuje je przez cały okres używania aplikacji, natomiast **koszt miesięczny na uczestnika** pozwala porównać ją z alternatywami z [części 1](../../product/options-and-recommendation/), w tym z rozwiązaniem papierowym.
+Zbudowanie aplikacji to tylko najbardziej widoczna część wydatków. O kosztach bieżących łatwo zapomnieć – a składają się na nie hosting, wsparcie, aktualizacje po zmianach w Androidzie i iOS, opłaty w sklepach oraz czas pracowników klienta. **Całkowity koszt posiadania (TCO)** sumuje je przez cały okres używania aplikacji, a **koszt miesięczny na uczestnika** pozwala porównać ją z alternatywami z [części 1](../../product/options-and-recommendation/), łącznie z rozwiązaniem papierowym.
 
-<Predict id="running" question="Badanie kliniki: 50 uczestników przez pół roku. Jaką część całkowitego kosztu stanowią według ciebie koszty bieżące, ponoszone już po zbudowaniu aplikacji?">
+<Predict id="running" question="Badanie kliniki: 50 uczestników przez pół roku. Jaką część całkowitego kosztu stanowią według ciebie koszty bieżące ponoszone już po zbudowaniu aplikacji?">
 
-Przy przykładowych liczbach poniżej około **40%** – i to tylko przez pół roku. Dłuższe badania, więcej wsparcia albo więcej aktualizacji zwiększają ten udział. Sprawdź: zmień liczbę miesięcy na 24 albo liczbę godzin wsparcia na 15 i zobacz, jak zmieniają się udział i koszt na uczestnika.
+Przy przykładowych liczbach poniżej – około **40%**, i to w zaledwie sześciomiesięcznym badaniu. Dłuższy czas trwania, więcej wsparcia albo częstsze aktualizacje jeszcze ten udział podnoszą. Sprawdź: zmień liczbę miesięcy na 24 albo godzin wsparcia na 15 i zobacz, jak zmieniają się udział kosztów bieżących i koszt na uczestnika.
 
 </Predict>
 
-<CostCalc title="Mood Tracker dla następnej grupy kliniki (przykładowe liczby – zmień je)" oneOff={60} rate={150} hosting={50} support={6} fees={500} people={50} months={6} />
+<CostCalc title="Mood Tracker dla następnej grupy w klinice (przykładowe liczby – zmień je)" oneOff={60} rate={150} hosting={50} support={6} fees={500} people={50} months={6} />
 
-Każda liczba to tutaj założenie i tak ją traktuj: zapisz, skąd się wzięła (wycena, log, strzał), a wynik podaj jako **przedział**, korzystając z estymacji trzypunktowej z części 1. Linijki *Time* w twoim logu agenta to prawdziwe dane do pola „Praca jednorazowa”.
+Każda liczba jest tutaj założeniem – i tak ją traktuj: zapisz jej źródło (wycena, log, szacunek), a wynik podaj jako **przedział**, korzystając z estymacji trzypunktowej z części 1. Linie `Time:` w twoim logu agenta to realne dane do pola „Praca jednorazowa”.
 
 <span id="pilot" class="stage-anchor"></span>
 
 ## Pilotaż: najpierw kryteria
 
-Pilotaż to małe, ograniczone w czasie wdrożenie, które ma odpowiedzieć na jedno pytanie: **czy idziemy dalej?** Daje uczciwą odpowiedź tylko wtedy, gdy kryteria sukcesu uzgodniono, **zanim** ktokolwiek zobaczył wyniki. W przeciwnym razie każdy wynik da się odczytać jako sukces.
+Pilotaż to małe, ograniczone w czasie wdrożenie, które ma odpowiedzieć na jedno pytanie: **czy idziemy dalej?** Uczciwą odpowiedź daje tylko wtedy, gdy kryteria sukcesu uzgodniono, **zanim** ktokolwiek zobaczył wyniki. W przeciwnym razie niemal każdy rezultat da się ogłosić sukcesem.
 
 <Scene
 	title="Poniedziałek: uzgadniamy pilotaż"
 	messages={[
-		{ who: 'you', name: 'Ty', text: 'Zanim pilotaż się zacznie: co sprawi, że po 30 dniach powiesz „idziemy dalej”? A co sprawi, że powiesz „stop”?' },
-		{ who: 'client', name: 'Anna', text: 'Idziemy dalej, jeśli uczestnicy znajdą kontakt bez pytania nas, a Tomek dostanie mniej telefonów w sprawie wersji. Stop przy jakimkolwiek incydencie z danymi.' },
-		{ who: 'other', name: 'Tomek', text: 'Dziś to około pięciu telefonów w sprawie wersji tygodniowo. Mniej niż dwa to byłby sukces.' },
-		{ who: 'you', name: 'Ty', text: 'Zapisuję z datą. Dziesięciu uczestników, 30 dni, te trzy kryteria. Raportujemy według nich, nawet jeśli wyjdzie „nie”.' },
+		{ who: 'you', name: 'Ty', text: 'Zanim zaczniemy pilotaż: co sprawi, że po 30 dniach powiesz „idziemy dalej”? A co sprawi, że powiesz „stop”?' },
+		{ who: 'client', name: 'Anna', text: 'Idziemy dalej, jeśli uczestnicy sami znajdą kontakt, a Tomek dostanie mniej telefonów o wersję aplikacji. Stop – przy jakimkolwiek incydencie z danymi.' },
+		{ who: 'other', name: 'Tomek', text: 'Dziś odbieram około pięciu telefonów o wersję tygodniowo. Poniżej dwóch to byłby sukces.' },
+		{ who: 'you', name: 'Ty', text: 'Zapisuję z datą. Dziesięciu uczestników, 30 dni, te trzy kryteria. Ocenimy wyniki dokładnie według nich – nawet jeśli wyjdzie „nie”.' },
 	]}
 />
 
@@ -51,35 +51,35 @@ Go, jeśli     8 z 10 uczestników znajduje kontakt bez pomocy (krótki telefon 
               pytania o wersję do zespołu wsparcia: mniej niż 2 tygodniowo
 Stop, jeśli   jakikolwiek incydent z danymi osobowymi
 Nie mierzymy  długotrwałego używania; uczestników bez smartfona
-Uzgodnione    Anna (koordynatorka), 2026-11-24
+Uzgodniła     Anna (koordynatorka), 2026-11-24
 ```
 
 ## Go, zmiana czy no-go
 
-Business case mieści się na jednej stronie: zawiera decyzję, całkowity koszt i koszt miesięczny na uczestnika, wyniki pilotażu w odniesieniu do ustalonych kryteriów, a także ryzyka i alternatywy. **„Nie” to pełnoprawny wynik** – jeśli papier sprawdza się tak samo dobrze, a kosztuje mniej, zarekomendowanie papieru jest przejawem dobrej inżynierii, a nie porażką.
+Business case mieści się na jednej stronie: zawiera rekomendowaną decyzję, całkowity koszt i koszt miesięczny na uczestnika, wyniki pilotażu zestawione z ustalonymi kryteriami, a także ryzyka i alternatywy. **„Nie” to pełnoprawny wynik** – jeśli papier spełnia zadanie taniej, zarekomendowanie papieru jest oznaką dobrej inżynierii, a nie porażką.
 
 <Quiz
-	question="Pilotaż się kończy: 6 z 10 uczestników znalazło kontakt bez pomocy (kryterium wynosiło 8), nie było incydentów, a telefonów do wsparcia jest dużo mniej. Co raportujesz?"
+	question="Pilotaż dobiega końca: 6 z 10 uczestników znalazło kontakt bez pomocy (kryterium wynosiło 8), nie było incydentów, a liczba telefonów do wsparcia wyraźnie spadła. Co raportujesz?"
 	options={[
 		'Sukces: pozostałe wyniki były bardzo dobre, więc to się równoważy',
-		'Wyniki dla każdego uzgodnionego kryterium (jedno niespełnione), potem możliwe poprawki; decyzja należy do klienta',
+		'Zestawienie wyników z każdym uzgodnionym kryterium (jedno niespełnione) i propozycje poprawek – decyzja należy do klienta',
 		'Zmianę kryterium na 6 z 10, bo tyle osiąga większość pilotaży',
 		'Na razie nic: powtarzasz pilotaż, aż wyjdzie pozytywnie',
 	]}
 	answer={1}
 	why={[
-		'Uśrednianie dobrych i złych wyników po fakcie to dokładnie to, czemu mają zapobiegać kryteria ustalone z góry.',
+		'Uśrednianie dobrych i słabszych wyników po fakcie to dokładnie to, przed czym mają chronić kryteria ustalone z góry.',
 		'',
-		'Przesuwanie celu po zobaczeniu wyników odbiera pilotażowi sens.',
-		'Powtarzanie do skutku ukrywa wynik. Zaraportuj go, potem zdecydujcie.',
+		'Przesuwanie poprzeczki po zobaczeniu wyników odbiera pilotażowi sens.',
+		'Powtarzanie do skutku ukrywa realny wynik. Najpierw go zaraportuj, potem wspólnie zdecydujcie.',
 	]}
-	explain="Uczciwie zaraportuj wyniki w odniesieniu do kryteriów uzgodnionych z góry, zaproponuj, jak poprawić niespełnione kryterium (na przykład wyraźniej eksponując kontakt), i zostaw decyzję klientowi. Dzięki temu twój następny pilotaż będzie wiarygodny."
+	explain="Uczciwie przedstaw wyniki na tle kryteriów uzgodnionych z góry, zaproponuj poprawkę dla niespełnionego kryterium (na przykład wyraźniejsze wyeksponowanie kontaktu) i zostaw decyzję klientowi. Dzięki temu twój następny pilotaż będzie wiarygodny."
 />
 
-<AtWork>Business case z przedziałem, pilotaż z kryteriami ustalonymi z góry i odwaga, żeby zarekomendować „nie” – to właśnie klienci i menedżerowie zapamiętują u programisty.</AtWork>
+<AtWork>Business case z przedziałem kosztów, pilotaż z kryteriami ustalonymi z góry i odwaga, żeby zarekomendować „nie” – właśnie to klienci i menedżerowie zapamiętują u programisty.</AtWork>
 
 :::tip[Zrób to w swoim projekcie]
-Wpisz do kalkulatora liczby swojego klienta i przy każdej zapisz jej źródło. Naszkicuj pilotaż dla swojego briefu: jedno pytanie, dwa albo trzy kryteria sukcesu, jedno kryterium stopu i to, czego nie będziesz mierzyć. Zanim zrobisz cokolwiek innego, wyślij go klientowi do akceptacji.
+Wpisz do kalkulatora liczby swojego klienta i przy każdej podaj źródło. Naszkicuj pilotaż dla swojego briefu: jedno pytanie, dwa lub trzy kryteria sukcesu, jedno kryterium stopu i listę tego, czego nie będziesz mierzyć. Zanim zrobisz cokolwiek innego, wyślij szkic klientowi do akceptacji.
 :::
 
 <Done />

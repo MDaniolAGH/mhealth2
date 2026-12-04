@@ -52,7 +52,7 @@ Gaps`,
 	},
 	pl: {
 		kicker: 'Test przekazania: 10 minut, tylko README',
-		intro: 'Para B nigdy nie widziała repozytorium twojej pary. Dostaje README i stoper, a na głos mówi o wszystkim, co ją zatrzymuje. Ty tylko notujesz. Oceń każdy moment.',
+		intro: 'Para B nigdy nie widziała repozytorium twojej pary. Dostaje README oraz stoper i głośno mówi o wszystkim, co ją zatrzymuje. Ty tylko notujesz. Oceń każdy z poniższych momentów.',
 		readmeCap: 'README.md (fragment, przykład)',
 		readme: `## Uruchomienie
 flutter run
@@ -67,26 +67,26 @@ Przegląd AI wymaga klucza API (zapytajcie nas).
 
 ## Testy
 flutter test`,
-		kinds: { gap: '📝 Luka w dokumentacji', secret: '🔒 Sekret: napisz, skąd go wziąć, nigdy go nie wpisuj', none: '🌧️ To nie problem dokumentacji' },
+		kinds: { gap: '📝 Luka w dokumentacji', secret: '🔒 Sekret: wskaż, skąd go wziąć – nigdy go nie zapisuj', none: '🌧️ To nie problem dokumentacji' },
 		right: 'Dobrze.', wrong: 'Niezupełnie. To:',
 		logTo: 'Do protokołu luk:',
 		noLog: 'Nic nie trafia do protokołu.',
 		score: 'Dobrze za pierwszym razem: {n} z {t}.',
 		end: '10:00 · Koniec czasu. Serwer działa, testy się uruchamiają, aplikacji nie ma jeszcze na telefonie.',
-		logCap: 'dossier/test-przekazania.md (złożony z powyższych momentów)',
-		logHead: `Test przekazania · testuje para B · tylko README · 10 min
+		logCap: 'dossier/handover-test.md (utworzony z powyższych notatek)',
+		logHead: `Test przekazania · testuje para B · wyłącznie README · 10 min
 Cel        działający serwer i przechodzące testy
 Wynik      serwer: tak, po 5 min · testy: tak, 3 znane błędy
-           aplikacja na telefonie: nie zdążyli
+           aplikacja na telefonie: zabrakło czasu
 Luki`,
-		logFoot: 'Dalej      poprawić luki i poprosić trzecią parę o powtórzenie testu',
+		logFoot: 'Dalej      usunąć luki i poprosić trzecią parę o powtórzenie testu',
 		evs: [
-			{ t: '0:45', said: 'W README jest „flutter run”. Mamy nowszego Fluttera i budowanie kończy się błędem zależności.', kind: 'gap', log: 'Brak wersji Fluttera → README: „Flutter 3.35.x, ta sama co w CI”', why: 'Nowa osoba nie zgadnie wersji. Przypięta w README i w CI sprawia, że budowanie da się powtórzyć.' },
-			{ t: '2:10', said: '„uvicorn: command not found”. W README nie ma ani słowa o środowisku wirtualnym ani o instalacji zależności.', kind: 'gap', log: 'Brak przygotowania środowiska → przed uvicorn: python3 -m venv venv, aktywacja, pip install -r requirements.txt', why: 'Środowisko przygotowuje się raz, kilka tygodni wcześniej, i łatwo o tym zapomnieć. Nowa osoba zaczyna od zera.' },
-			{ t: '3:50', said: '„python seed.py”: nie ma takiego pliku. Skrypt seed znaleźliśmy w scripts/, pod inną nazwą.', kind: 'gap', log: 'Zła ścieżka → python scripts/seed_synthetic_data.py, uruchamiany z mood-tracker-api', why: 'README opisuje starszy układ repozytorium. Polecenia kopiuj z terminala, w którym przed chwilą zadziałały, a nie z pamięci.' },
-			{ t: '5:00', said: 'Przegląd w CI wymaga klucza API. Para A zaproponowała, że wklei swój na czacie.', kind: 'secret', log: 'Klucz proponowany na czacie → README: klucz trafia do sekretów Actions w repozytorium, każdy zespół ma własny', why: 'Sekret nigdy nie trafia do README, do repozytorium ani na czat. README mówi, gdzie jest przechowywany i jak nowa osoba dostaje własny.' },
-			{ t: '6:40', said: 'Na minutę padło uczelniane Wi-Fi.', kind: 'none', log: '', why: 'Żadne README by temu nie zapobiegło. Zanotuj straconą minutę, ale to nie jest luka.' },
-			{ t: '8:30', said: 'flutter test: trzy testy golden nie przechodzą na naszym laptopie z Linuksem. Reszta przechodzi.', kind: 'gap', log: 'Brak informacji o znanym błędzie → README: obrazy golden zapisano na macOS, i jak je wygenerować ponownie', why: 'Znany błąd, o którym nikt nie napisał, wygląda jak zepsuty projekt. Jedna linijka w README oszczędza następnej osobie dziesięć minut.' },
+			{ t: '0:45', said: 'W README jest tylko „flutter run”. Mamy nowszego Fluttera i budowanie zatrzymuje się na błędzie zależności.', kind: 'gap', log: 'Brak wersji Fluttera → README: „Flutter 3.35.x, ta sama wersja co w CI”', why: 'Nowa osoba nie zgadnie wersji. Przypięta w README i w CI sprawia, że build jest powtarzalny.' },
+			{ t: '2:10', said: '„uvicorn: command not found”. W README nie ma ani słowa o środowisku wirtualnym ani o instalacji zależności.', kind: 'gap', log: 'Brak kroków konfiguracji środowiska → przed uvicorn: python3 -m venv venv, aktywacja, pip install -r requirements.txt', why: 'Środowisko konfiguruje się raz, kilka tygodni wcześniej, więc łatwo o nim zapomnieć. Nowa osoba zaczyna od zera.' },
+			{ t: '3:50', said: '„python seed.py”: nie ma takiego pliku. Skrypt seedujący znaleźliśmy w scripts/, pod inną nazwą.', kind: 'gap', log: 'Błędna ścieżka → python scripts/seed_synthetic_data.py, uruchamiany z katalogu mood-tracker-api', why: 'README opisuje starszy układ repozytorium. Polecenia kopiuj z terminala, w którym przed chwilą zadziałały, a nie z pamięci.' },
+			{ t: '5:00', said: 'Przegląd AI w CI wymaga klucza API. Para A zaproponowała, że wklei swój na czacie.', kind: 'secret', log: 'Klucz proponowany na czacie → README: klucz trafia do sekretów Actions w repozytorium, a każdy zespół korzysta z własnego', why: 'Sekret nigdy nie trafia do README, repozytorium ani na czat. README podaje wyłącznie, gdzie umieścić klucz i jak nowa osoba ma wygenerować własny.' },
+			{ t: '6:40', said: 'Na minutę padło uczelniane Wi-Fi.', kind: 'none', log: '', why: 'Żadne README by temu nie zapobiegło. Zanotuj straconą minutę, ale nie jest to luka w dokumentacji.' },
+			{ t: '8:30', said: 'flutter test: trzy testy golden nie przechodzą na naszym laptopie z Linuksem. Reszta jest zielona.', kind: 'gap', log: 'Brak informacji o znanym błędzie → README: obrazy golden zapisano na macOS + instrukcja, jak je wygenerować ponownie', why: 'Znany błąd, o którym nikt nie wspomniał, wygląda jak zepsuty projekt. Jedna linijka w README oszczędza kolejnej osobie dziesięć minut.' },
 		] as Ev[],
 	},
 }[lang];
