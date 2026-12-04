@@ -64,6 +64,18 @@ Trzy tory: **klient**, **ty**, **agent**. Po lewej **dowody**, na których może
 
 Mapa korzysta z kursowych skilli do analizy biznesowej (`/ba-*` w Copilocie) i jednego skilla mHealth (`/mh-intended-purpose`). Każdy etap linkuje do strony, która go wyjaśnia.
 
+## Skąd wziąć skille kursu
+
+Skille są w repozytorium kursu, w folderze [`skills/`](https://github.com/MDaniolAGH/moodtrckr/tree/main/skills): `business-analyst/ba-*` i `mhealth/mh-*`. Skopiuj je do repozytorium swojej pary raz, na początku projektu, i zrób commit – wtedy oboje i agent korzystacie z tej samej wersji. Uruchom to w katalogu głównym repozytorium (na Windowsie w Git Bash):
+
+```bash title="Instalacja skilli kursu"
+git clone --depth 1 https://github.com/MDaniolAGH/moodtrckr.git ../moodtrckr
+mkdir -p .github/skills
+cp -R ../moodtrckr/skills/business-analyst/ba-* ../moodtrckr/skills/mhealth/mh-* .github/skills/
+```
+
+Każdy skill to teraz folder `.github/skills/<nazwa>/SKILL.md`. W Copilot Chat, w trybie Agent, wywołujesz go wprost, np. `/ba-decision-statement docs/brief.md`. Copilot może też sam wczytać skill, gdy prośba pasuje do jego opisu. Żeby sprawdzić, czy naprawdę go użył, rozwiń **References** pod odpowiedzią. Instrukcje są po angielsku, bo są pisane dla agenta.
+
 ## Kto co robi?
 
 <Predict id="sort-before" question="Zanim zaczniesz sortować: jak myślisz, kto z tej czwórki robi <b>najmniej</b> w pracy nad produktem z agentami – agent, ty, klient czy „jeszcze nikt”?">

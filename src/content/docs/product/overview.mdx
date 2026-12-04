@@ -64,6 +64,18 @@ Three lanes: the **client**, **you**, the **agent**. On the left, the **evidence
 
 The map uses the course's business-analysis skills (`/ba-*` in Copilot) and one mHealth skill (`/mh-intended-purpose`). Each stage links to the page that explains it.
 
+## Getting the course skills
+
+The skills live in the course repository, in the [`skills/`](https://github.com/MDaniolAGH/moodtrckr/tree/main/skills) folder: `business-analyst/ba-*` and `mhealth/mh-*`. Copy them into your pair's repository once, at the start of the project, and commit them, so both of you and the agent work with the same version. Run this from the root of your repository (on Windows, in Git Bash):
+
+```bash title="Install the course skills"
+git clone --depth 1 https://github.com/MDaniolAGH/moodtrckr.git ../moodtrckr
+mkdir -p .github/skills
+cp -R ../moodtrckr/skills/business-analyst/ba-* ../moodtrckr/skills/mhealth/mh-* .github/skills/
+```
+
+Each skill is now a folder `.github/skills/<name>/SKILL.md`. In Copilot Chat, in Agent mode, call one directly, for example `/ba-decision-statement docs/brief.md`. Copilot can also load a skill on its own when your request matches its description. To check that it really used the skill, expand **References** under the answer. The instructions are in English, written for the agent.
+
 ## Who does what?
 
 <Predict id="sort-before" question="Before the sorting exercise: which of the four do you think does the <b>least</b> in product work with agents: the agent, you, the client, or &quot;nobody yet&quot;?">
