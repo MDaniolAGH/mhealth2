@@ -57,18 +57,12 @@ Risk management for medical devices, including software (ISO 14971), asks first 
 - **Harm**: injury or damage to health, or, more broadly, to privacy.
 - **Risk control**, in this order: a safer design first, then protective measures, then information. Every control needs a way to **verify** it.
 
-```text title="Risk table (excerpt, About screen, illustrative)"
-# | Hazard                 | Sequence → hazardous situation                 | Harm
-1 | Wrong contact shown    | contact was guessed or outdated → a participant | delayed help in a
-  |                        | in distress calls a number nobody answers       | crisis (serious)
-2 | Purpose claims too     | store text says "helps manage depression" →     | wrong reliance on
-  | much                   | a participant uses the app instead of care      | the app (serious)
+**Risk table** (excerpt, About screen, illustrative)
 
-Controls
-1 | Contact only from the client log; "not yet confirmed" until then (AC-5);
-  | the line "In an emergency, call 112" on the screen        → verified by AC-5 test, review
-2 | Store text copied from the purpose; review checklist item → verified by release checklist
-```
+| # | Hazard | Sequence → hazardous situation | Harm | Risk control | Verification |
+|---|---|---|---|---|---|
+| 1 | Wrong contact shown | contact was guessed or outdated → a participant in distress calls a number nobody answers | delayed help in a crisis (serious) | contact only from the client log; "not yet confirmed" until then (AC-5); the line "In an emergency, call 112" on the screen | AC-5 test, review |
+| 2 | Purpose claims too much | store text says "helps manage depression" → a participant uses the app instead of care | wrong reliance on the app (serious) | store text copied from the purpose; review checklist item | release checklist |
 
 <Predict id="worst" question="Of all the About screen's fields, which one could cause the most serious harm if it were wrong: the app version, the server version, the purpose, or the contact?">
 

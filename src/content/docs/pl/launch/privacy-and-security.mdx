@@ -57,21 +57,12 @@ Zarządzanie ryzykiem w wyrobach medycznych, w tym w oprogramowaniu (ISO 14971),
 - **Szkoda**: uszczerbek na zdrowiu albo – szerzej – naruszenie prywatności.
 - **Sterowanie ryzykiem**, ściśle w tej kolejności: najpierw bezpieczniejszy projekt, potem środki ochronne, na końcu informacja dla bezpieczeństwa. Każdy środek sterowania ryzykiem musi mieć sposób **weryfikacji**.
 
-```text title="Tabela ryzyka (fragment, ekran About, przykład)"
-# | Zagrożenie                 | Sekwencja → sytuacja niebezpieczna              | Szkoda
-1 | Wyświetlony błędny kontakt | kontakt zmyślony albo nieaktualny → uczestnik   | opóźniona pomoc
-  |                            | w kryzysie dzwoni pod numer, którego nikt nie   | w kryzysie
-  |                            | odbiera                                         | (poważna)
-2 | Cel obiecuje za dużo       | opis w sklepie: „pomaga radzić sobie            | nadmierne poleganie
-  |                            | z depresją” → uczestnik korzysta z aplikacji    | na aplikacji
-  |                            | zamiast leczenia                                | (poważna)
+**Tabela ryzyka** (fragment, ekran About, przykład)
 
-Środki sterowania ryzykiem
-1 | Kontakt wyłącznie z dziennika klienta; do tego czasu „not yet confirmed” (AC-5);
-  | linijka „W nagłym wypadku zadzwoń pod 112” na ekranie       → weryfikacja: test AC-5, review
-2 | Opis w sklepie przepisany z intended purpose; punkt na
-  | checkliście review                                          → weryfikacja: checklista release'u
-```
+| # | Zagrożenie | Sekwencja → sytuacja niebezpieczna | Szkoda | Sterowanie ryzykiem | Weryfikacja |
+|---|---|---|---|---|---|
+| 1 | Wyświetlony błędny kontakt | kontakt zmyślony albo nieaktualny → uczestnik w kryzysie dzwoni pod numer, którego nikt nie odbiera | opóźniona pomoc w kryzysie (poważna) | kontakt wyłącznie z dziennika klienta; do tego czasu „not yet confirmed” (AC-5); linijka „W nagłym wypadku zadzwoń pod 112” na ekranie | test AC-5, review |
+| 2 | Cel obiecuje za dużo | opis w sklepie: „pomaga radzić sobie z depresją” → uczestnik korzysta z aplikacji zamiast leczenia | nadmierne poleganie na aplikacji (poważna) | opis w sklepie przepisany z intended purpose; punkt na checkliście review | checklista release'u |
 
 <Predict id="worst" question="Które pole ekranu About mogłoby wyrządzić najpoważniejszą szkodę, gdyby było błędne: wersja aplikacji, wersja serwera, cel czy kontakt?">
 
