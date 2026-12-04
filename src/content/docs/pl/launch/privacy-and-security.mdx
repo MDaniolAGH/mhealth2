@@ -86,7 +86,7 @@ Większość kluczowych obszarów obejmują dwie checklisty OWASP: **MASVS** dla
 | PRIVACY | Czy zbieranie danych jest minimalne, przejrzyste i pod kontrolą użytkownika? |
 
 :::danger[Aplikacja mobilna nie dochowa tajemnicy]
-Wszystko, co trafia do paczki aplikacji (stałe, wartości `--dart-define`, assety), może wyciągnąć każdy, kto ma dostęp do pliku instalacyjnego. Klucze API do płatnych usług, sekret JWT serwera, hasła do bazy danych – nigdy nie mogą znaleźć się w aplikacji. Domyślne ustawienie deweloperskie, które „działa tylko lokalnie”, to realny problem bezpieczeństwa, jeśli nic nie chroni przed tym, by trafiło na produkcję.
+Wszystko, co trafia do paczki aplikacji (stałe, wartości `--dart-define`, assety), może wyciągnąć każdy, kto ma dostęp do pliku instalacyjnego. Klucze API do płatnych usług, JWT secret serwera, hasła do bazy danych – nigdy nie mogą znaleźć się w aplikacji. Domyślne ustawienie deweloperskie, które „działa tylko lokalnie”, to realny problem bezpieczeństwa, jeśli nic nie chroni przed tym, by trafiło na produkcję.
 :::
 
 Testuj API tak, jak zrobiłby to atakujący: wysyłaj żądania jako dwóch syntetycznych użytkowników. Pierwsze pytanie niemal zawsze brzmi: **czy użytkownik A może odczytać albo zmienić dane użytkownika B, podmieniając samo ID?** (API1 – *broken object-level authorisation*, czyli błędna autoryzacja na poziomie obiektu).
